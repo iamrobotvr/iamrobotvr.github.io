@@ -27,17 +27,17 @@
       }
       var head = '<thead><tr><th class="task-col"><button data-k="task"' + (state.sort === 'task' ? ' data-sort="' + state.dir + '"' : '') + '>Task (' + rows.length + ')</button></th>' +
         res.arms.map(function (a) {
-          return '<th><button data-k="' + a.key + '"' + (state.sort === a.key ? ' data-sort="' + state.dir + '"' : '') + ' title="Sort by ' + I.esc(a.label) + '">' + I.esc(a.label.replace(', matched updates', ' · 210k')) + '</button></th>';
+          return '<th class="arm-' + a.key + '"><button data-k="' + a.key + '"' + (state.sort === a.key ? ' data-sort="' + state.dir + '"' : '') + ' title="Sort by ' + I.esc(a.label) + '">' + I.esc(a.label.replace(', matched updates', ' · 210k')) + '</button></th>';
         }).join('') + '</tr></thead>';
       var avg = '<tr class="avg"><td class="task"><b>Average</b></td>' + res.arms.map(function (a) {
         var v = I.mean(rows.map(function (r) { return val(r, a.key); }));
-        return '<td style="' + cellStyle(v) + ';font-weight:700">' + Math.round(v * 100) + '</td>';
+        return '<td class="arm-' + a.key + '" style="' + cellStyle(v) + ';font-weight:700">' + Math.round(v * 100) + '</td>';
       }).join('') + '</tr>';
       var body = rows.map(function (r) {
         return '<tr data-name="' + I.esc(r.name) + '" tabindex="0" aria-label="Open details for ' + I.esc(r.instruction) + '"><td class="task" title="' + I.esc(r.instruction) + '"><small>' + I.esc(r.scene || '') + '</small>' + I.esc(r.instruction) + (r.covered ? '' : '<span class="nov">no VR</span>') + '</td>' +
           res.arms.map(function (a) {
             var v = val(r, a.key);
-            return '<td style="' + cellStyle(v) + '" title="' + I.esc(a.label) + ': ' + r[a.key][state.ev].join(' / ') + ' of ' + per() + ' per seed">' + Math.round(v * 100) + '</td>';
+            return '<td class="arm-' + a.key + '" style="' + cellStyle(v) + '" title="' + I.esc(a.label) + ': ' + r[a.key][state.ev].join(' / ') + ' of ' + per() + ' per seed">' + Math.round(v * 100) + '</td>';
           }).join('') + '</tr>';
       }).join('');
       table.innerHTML = head + '<tbody>' + avg + body + '</tbody>';

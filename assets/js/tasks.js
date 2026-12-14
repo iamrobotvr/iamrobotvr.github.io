@@ -15,13 +15,21 @@
       return '<button class="chip" data-s="' + s + '" aria-pressed="' + (s === 'all') + '">' + labels[s] + ' <span class="n">' + n + '</span></button>';
     }).join('');
 
+    /* search the English fields and, when available, their Chinese translations */
+    var L = window.I18N && window.I18N.lookup;
+    function hay(t) {
+      if (t._hay) return t._hay;
+      var parts = [t.instruction, t.scene || '', t.suite_label, t.task_id];
+      if (L) [t.instruction, t.scene, t.scene ? t.suite_label + ' · ' + t.scene : ''].forEach(function (x) { var z = x && L(x); if (z) parts.push(z); });
+      return (t._hay = parts.join(' ').toLowerCase());
+    }
     function vrScore(t) { return t.results ? I.mean(t.results.vr.heldout) : -1; }
     function render() {
       var q = state.q.trim().toLowerCase();
       var list = tasks.filter(function (t) {
         if (state.suite !== 'all' && t.suite !== state.suite) return false;
         if (!q) return true;
-        return (t.instruction + ' ' + (t.scene || '') + ' ' + t.suite_label + ' ' + t.task_id).toLowerCase().indexOf(q) >= 0;
+        return hay(t).indexOf(q) >= 0;
       });
       list.sort(function (a, b) {
         if (state.sort === 'demos') return b.episodes - a.episodes;

@@ -16,8 +16,8 @@
   function lookup(s) {
     var d = dict(), k = norm(s);
     if (!k || !/[A-Za-z]/.test(k)) return null;
-    if (/^[\w.\-\/:]+$/.test(k) && /[_\/.\-]/.test(k) && !/ /.test(k)) return null; /* ids, paths, file names */
     if (Object.prototype.hasOwnProperty.call(d.strings, k)) return d.strings[k];
+    if (/^[\w.\-\/:]+$/.test(k) && /[_\/.\-]/.test(k) && !/ /.test(k)) return null; /* ids, paths, file names */
     if (d.templates) {
       var nums = [], tk = k.replace(/\d+(?:[.,]\d+)*/g, function (m) { nums.push(m); return '{n}'; });
       if (nums.length && Object.prototype.hasOwnProperty.call(d.templates, tk)) {

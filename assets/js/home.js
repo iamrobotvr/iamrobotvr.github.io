@@ -26,19 +26,53 @@
         v.addEventListener('loadedmetadata', pick);
         document.addEventListener('langchange', pick);
       }
-      card.innerHTML = '';
-      card.appendChild(v);
+      var yt = null;
       if (card.dataset.yt) {
-        var yt = document.createElement('a');
+        yt = document.createElement('a');
         yt.className = 'yt-alt'; yt.href = 'https://www.youtube.com/watch?v=' + card.dataset.yt; yt.target = '_blank'; yt.rel = 'noopener';
         yt.textContent = 'YouTube ↗';
-        card.appendChild(yt);
       }
+      if (card.classList.contains('split')) { openModal(card, v, yt, btn); return; }
+      card.innerHTML = '';
+      card.appendChild(v);
+      if (yt) card.appendChild(yt);
       card.classList.add('playing');
       var p = v.play(); if (p && p.catch) p.catch(function () {});
       v.focus();
     });
   });
+
+  /* the hero card holds the interactive comparison, so its trailer plays in an overlay and the card stays as it was */
+  function openModal(card, v, yt, opener) {
+    var bg = card.querySelectorAll('video');
+    var was = [];
+    bg.forEach(function (x) { was.push(!x.paused); x.pause(); });
+    var m = document.createElement('div');
+    m.className = 'vmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', card.dataset.title || 'Video');
+    var box = document.createElement('div'); box.className = 'vmodal-box';
+    var close = document.createElement('button'); close.type = 'button'; close.className = 'vmodal-close'; close.textContent = 'Close ✕';
+    box.appendChild(v); box.appendChild(close); if (yt) box.appendChild(yt);
+    m.appendChild(box); document.body.appendChild(m);
+    document.body.style.overflow = 'hidden';
+    function shut() {
+      v.pause(); m.remove(); document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      bg.forEach(function (x, i) { if (was[i]) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } });
+      if (opener) opener.focus({ preventScroll: true });
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); shut(); return; }
+      if (e.key !== 'Tab') return;
+      var f = [v, close].concat(yt ? [yt] : []), i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+    close.addEventListener('click', shut);
+    m.addEventListener('click', function (e) { if (e.target === m) shut(); });
+    v.addEventListener('ended', shut);
+    document.addEventListener('keydown', onKey);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    v.focus();
+  }
 
   /* feature tabs */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('#ftabs [role="tab"]'));

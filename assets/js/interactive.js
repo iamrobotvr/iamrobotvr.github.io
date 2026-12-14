@@ -149,6 +149,10 @@
       var n = per[s.key], step = list.length / n;
       for (var i = 0; i < n; i++) pick.push(list[Math.floor(i * step + step / 2)]);
     });
+    function wedgeLabel(t, s) {
+      var tr = window.I18N ? window.I18N.t : function (x) { return x; };
+      return tr(t.instruction) + ' (' + s.label + ', ' + tr(t.episodes + ' VR demos') + ')';
+    }
     var N = pick.length, C = 500, RO = 455, RI = 300, RA = 478, GAP = 0.012, SGAP = 0.045;
     var groups = SUITES.length, total = Math.PI * 2 - SGAP * groups, slot = total / N;
     var s0 = svg('svg', { viewBox: '0 0 1000 1000', class: 'wheel-svg', role: 'group', 'aria-label': 'Sample missions' });
@@ -168,10 +172,10 @@
         var xs = [pt(RI, a0), pt(RI, a1), pt(RO, a0), pt(RO, a1), pt(RO, mid)];
         var x0 = Math.min.apply(null, xs.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, xs.map(function (p) { return p[0]; }));
         var y0 = Math.min.apply(null, xs.map(function (p) { return p[1]; })), y1 = Math.max.apply(null, xs.map(function (p) { return p[1]; }));
-        var g = svg('g', { class: 'wedge', tabindex: '0', role: 'button', 'aria-label': t.instruction + ' (' + s.label + ', ' + t.episodes + ' VR demos)' });
+        var g = svg('g', { class: 'wedge', tabindex: '0', role: 'button', 'aria-label': wedgeLabel(t, s) });
         g.style.setProperty('--dx', (Math.sin(mid) * 14).toFixed(1) + 'px');
         g.style.setProperty('--dy', (-Math.cos(mid) * 14).toFixed(1) + 'px');
-        var im = svg('image', { href: I.posterUrl(t), x: x0, y: y0, width: x1 - x0, height: y1 - y0, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#wc' + idx + ')' });
+        var im = svg('image', { 'data-href': I.posterUrl(t), x: x0, y: y0, width: x1 - x0, height: y1 - y0, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#wc' + idx + ')' });
         g.appendChild(im);
         g.appendChild(svg('path', { d: sector(a0, a1, RI, RO), class: 'wedge-edge', style: '--c:' + s.color }));
         s0.appendChild(g); wedges.push({ g: g, t: t, s: s });
@@ -194,10 +198,18 @@
       a += SGAP;
     });
     host.appendChild(s0);
+    /* thumbnails load only when the wheel comes near the screen */
+    var imgsOn = false;
+    onVisible(host, function (on) {
+      if (!on || imgsOn) return; imgsOn = true;
+      s0.querySelectorAll('image[data-href]').forEach(function (im) { im.setAttribute('href', im.getAttribute('data-href')); im.removeAttribute('data-href'); });
+    }, { rootMargin: '800px 0px' });
+    /* SVG text is not swept by the page translator: relabel on language change */
+    document.addEventListener('langchange', function () { wedges.forEach(function (w) { w.g.setAttribute('aria-label', wedgeLabel(w.t, w.s)); }); });
 
     var center = document.createElement('div'); center.className = 'wheel-center';
     center.innerHTML = '<video muted loop playsinline preload="none" aria-hidden="true"></video>' +
-      '<div class="wc-idle"><b>113</b><span>robot tasks</span><em>Point at a mission</em></div>' +
+      '<div class="wc-idle"><b>113</b><span>robot tasks</span><em>' + (window.matchMedia && matchMedia('(hover: none)').matches ? 'Tap a mission' : 'Point at a mission') + '</em></div>' +
       '<div class="wc-cap"><span class="wc-suite"></span><span class="wc-title"></span><span class="wc-meta"></span></div>' +
       '<span class="wc-speed" aria-hidden="true">Hold to fast-forward</span>';
     host.appendChild(center);

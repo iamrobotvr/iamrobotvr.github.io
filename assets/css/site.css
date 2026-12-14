@@ -384,7 +384,7 @@ details.limits ul { color: var(--ink-2); font-size: 14.5px; padding-left: 20px; 
 /* hero */
 .hero-product::before { display: none; }
 .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding-top: 84px; padding-bottom: 72px; }
-.hero-product h1 { font-size: clamp(42px, 5vw, 66px); line-height: 1; letter-spacing: -.03em; font-weight: 800; }
+.hero-product h1 { font-size: clamp(42px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
 .hero-product .lede { font-size: clamp(17px, 1.5vw, 20px); max-width: 560px; margin-top: 24px; }
 .hero-product .hero-ctas { margin-top: 30px; }
 .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 14px; margin: 0 0 22px; }
@@ -903,3 +903,60 @@ body.drawer-open { overflow: hidden; }
 /* Chinese hero title: one clause per line, never split a word */
 .lang-zh .hero-product h1 { font-size: clamp(32px, 3.5vw, 50px); word-break: keep-all; line-height: 1.15; }
 .lang-zh .hero-product h1 .h1-hl { display: block; }
+
+/* ---------- 2026-12-14 review fixes ---------- */
+/* How it works: the explainer leads, the six-step chart folds away */
+#how .explainer-solo { margin-top: 8px; }
+.flow-more { margin-top: 28px; }
+.flow-more > summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin: 0 auto; padding: 10px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); font-weight: 600; font-size: 15px; text-align: center; }
+.flow-more > summary::-webkit-details-marker { display: none; }
+.flow-more > summary::after { content: " ↓"; color: var(--ink-3); }
+.flow-more[open] > summary::after { content: " ↑"; }
+.flow-more > summary:hover { background: var(--surface-2); }
+.flow-more[open] .flow { margin-top: 18px; }
+
+/* ~91% chart links to the research results */
+.gc-more { font: 600 13px var(--font); color: #ffb08f; text-decoration: none; margin-top: 2px; }
+.gc-more:hover { text-decoration: underline; }
+
+/* hover vs touch wording */
+.hint-touch { display: none; }
+@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+
+/* phones: the side cards shrink to one line each so the comparison reaches the first screen */
+@media (max-width: 560px) {
+  .hero-product .pill { margin-bottom: 14px; font-size: 13px; }
+  .hero-product h1 { font-size: 36px; line-height: 1.04; }
+  .hero-product .lede { font-size: 16px; margin-top: 14px; }
+  .sides { margin-top: 18px; gap: 8px; }
+  .side { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 12px 12px 16px; gap: 12px; }
+  .side p { display: none; }
+  .side .btn { padding: 10px 16px; font-size: 15px; flex: none; }
+  .hero-grid { gap: 20px; }
+  .lang-zh .hero-product h1 { font-size: 30px; }
+}
+
+/* the trailer plays in an overlay so the comparison stays in place */
+.vmodal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(6,8,12,.86); padding: 16px; }
+.vmodal-box { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; max-height: calc(100vh - 32px); }
+.vmodal video { width: 100%; height: 100%; border-radius: 14px; background: #000; display: block; }
+.vmodal-close { position: absolute; top: -14px; right: -6px; transform: translateY(-100%); border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: 600 14px var(--font); padding: 8px 14px; cursor: pointer; }
+.vmodal .yt-alt { position: absolute; top: -14px; left: 0; transform: translateY(-100%); font: 600 13px var(--font); color: #fff; text-decoration: none; opacity: .8; }
+@media (max-width: 560px) { .vmodal-close { top: auto; bottom: -12px; transform: translateY(100%); } .vmodal .yt-alt { top: auto; bottom: -18px; transform: translateY(100%); } }
+
+/* tasks page: keep "Sort" with its options */
+.sort-group { display: inline-flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+.sort-group .seg-label { margin-right: 0; }
+
+/* results heat table on phones: wrapping task names, VR-only and full-standard columns only */
+@media (max-width: 640px) {
+  table.heat { min-width: 0; table-layout: fixed; }
+  .heat th.task-col { width: auto; }
+  .heat td.task { white-space: normal; max-width: none; padding: 6px 8px; line-height: 1.3; font-size: 13px; }
+  .heat td.task small { display: block; margin: 0 0 2px; }
+  .heat td { height: auto; min-height: 32px; }
+  .heat thead th:not(.task-col) { width: 62px; }
+  .heat .arm-mix, .heat .arm-std25, .heat .arm-vr_210k, .heat .arm-std25_210k { display: none; }
+  .heat-note-m { display: block; }
+}
+.heat-note-m { display: none; font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }

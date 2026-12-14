@@ -2,6 +2,16 @@
    strings: exact English → Chinese. templates: numbers in the English become {n}; {1},{2}… insert them in order. */
 window.I18N_ZH = (function () {
   var strings = {
+ "Held-out": "留出集",
+ "Tap a square to see its task and watch a demonstration of it.": "点一下方格，查看对应任务并观看示范。",
+ "VR demonstrations alone reach 91% of the teleop baseline": "仅用 VR 示范，成功率就达到遥操作基线的 91%",
+ "On a phone you see VR only and Standard 100%. Open the page on a wider screen for all six training recipes.": "手机上只显示“仅 VR”和“标准 100%”两列，换到宽屏可以看到全部六种训练配方。",
+ "Close ✕": "关闭 ✕",
+ "Tap a mission": "点一个任务",
+ "See every step, from data request to trained robot": "展开完整流程：从提出数据需求到训练出机器人",
+ "Tap a mission to watch a player complete it.": "点一下任务，看玩家怎么完成它。",
+ "Hover over a mission to watch a player complete it.": "把鼠标移到任务上，看玩家怎么完成它。",
+ "See the results →": "查看完整结果 →",
  "RoboTrainerXR · Robot missions in mixed reality on Meta Quest": "RoboTrainerXR · 在 Meta Quest 上用混合现实完成机器人任务",
  "Skip to content": "跳到正文",
  "New": "新",
@@ -183,8 +193,8 @@ window.I18N_ZH = (function () {
  "Hold to fast-forward": "按住快进",
  "All": "全部",
  "Test": "测试集",
- "Held-out states": "留出状态",
- "Official states": "官方状态",
+ "Held-out states": "留出集状态",
+ "Official states": "官方集状态",
  "Standard data only": "仅标准数据",
  "Uses VR data": "使用 VR 数据",
  "One seed": "单个种子",
@@ -204,7 +214,7 @@ window.I18N_ZH = (function () {
  "Success by task": "各任务成功率",
  "Every task, every training recipe": "每个任务，每种训练配方",
  "Mean success over four seeds. Click a column to sort, or a task to see its VR demonstration and the per-seed outcomes.": "四个种子的平均成功率。点击列标题排序，点击任务查看其 VR 示范和各种子的结果。",
- "Official": "官方",
+ "Official": "官方集",
  "Protocol": "实验设置",
  "<b>Data.</b> Standard: LIBERO-90 official HDF5 demonstrations (40 training per task; the remaining 10 are held out as the test set). VR: 1,310 game-collected demonstrations from 21 pre-release players covering 66 LIBERO-90 tasks (~20 per task), converted to LIBERO's 20 Hz OSC action format.": "<b>数据。</b>标准：LIBERO-90 官方 HDF5 示范（每任务 40 条用于训练，其余 10 条留作测试集）。VR：来自 21 位上线前玩家的 1,310 条游戏采集示范，覆盖 66 个 LIBERO-90 任务（每任务约 20 条），已转换为 LIBERO 的 20 Hz OSC 动作格式。",
  "<b>Policy.</b> LeRobot ACT with a task-ID input, two 128×128 cameras, 9-D state, 100-step action chunks; randomly initialised, 10 epochs, final checkpoint evaluated without selection.": "<b>策略。</b>LeRobot ACT，输入任务 ID、两路 128×128 相机和 9 维状态，动作块长度 100 步；随机初始化，训练 10 个 epoch，直接评测最终检查点，不做挑选。",
@@ -214,7 +224,7 @@ window.I18N_ZH = (function () {
  "Simulation only, one policy architecture, four seeds. No physical-robot transfer is claimed.": "仅在仿真中，只有一种策略架构、四个种子。不声称可迁移到真实机器人。",
  "VR has about twice as many episodes per task as the 25% arm, and conversion slows the arm and pauses it during gripper motion, so execution timing also differs.": "VR 组每任务的示范条数约为 25% 组的两倍；转换过程会放慢机械臂，并在夹爪动作时暂停，因此执行节奏也不同。",
  "VR episodes lack full simulator states; exact overlap between VR layouts and held-out initial states cannot be ruled out.": "VR 示范没有完整的仿真器状态；无法排除 VR 场景布局与留出初始状态完全重合的可能。",
- "The public datasets on the Data page are a later, separately curated release; these results use the 1,310-episode training set described in the paper.": "数据页上的公开数据集是之后另行整理的发布版本；这些结果使用的是论文中描述的 1,310 条训练集。",
+ "The public datasets on the Data page are a later, separately curated release; these results use the 1,310-episode training set described in the paper.": "数据页上的公开数据集是之后另行整理发布的；这里的结果来自论文实验使用的 1,310 条训练示范。",
  "Full details: <a href=\"../research/robojackvr/\">RoboJackVR paper page</a>.": "完整细节：<a href=\"../research/robojackvr/\">RoboJackVR 论文页</a>。",
  "Sort by VR only": "按 仅 VR 排序",
  "VR only": "仅 VR",
@@ -569,6 +579,7 @@ window.I18N_ZH = (function () {
  "A VR platform for robot data: gamers teach robots, robot teams get the data. Made by CosmicFlow Technology.": "VR 机器人数据平台：玩家教机器人，团队拿数据。由 CosmicFlow Technology 出品。"
 };
   var templates = {
+ "{n} VR demos": "{1} 条 VR 示范",
  "~{n}% <span>of teleop-data success</span>": "~{1}% <span>的遥操作数据效果</span>",
  "~{n}% <span>of the standard result</span>": "~{1}% <span>相对标准数据</span>",
  "<a class=\"btn btn-ghost\" href=\"../tasks/\">Browse all {n} tasks →</a>": "<a class=\"btn btn-ghost\" href=\"../tasks/\">浏览全部 {1} 个任务 →</a>",
@@ -662,7 +673,7 @@ window.I18N_ZH = (function () {
  "Std {n}% · {n}k": "标准 {1}% · {2}k",
  "Each square is one training seed ({n}, {n}, {n}, {n}); the number is successes out of {n} held-out or {n} official initial states.": "每个方格代表一个训练种子（{1}、{2}、{3}、{4}）；数字是在 {5} 个留出或 {6} 个官方初始状态中的成功次数。",
  "Open data · LeRobot v{n} · CC BY-NC {n}": "开放数据 · LeRobot v{1} · CC BY-NC {2}",
- "Two datasets of VR demonstrations recorded in RoboTrainerXR, published on Hugging Face in LeRobotDataset v{n} format. Each independent capture contributes one selected successful episode.": "两个在 RoboTrainerXR 中录制的 VR 示范数据集，以 LeRobotDataset v{1} 格式发布在 Hugging Face。每次独立采集贡献一条选定的成功示范。",
+ "Two datasets of VR demonstrations recorded in RoboTrainerXR, published on Hugging Face in LeRobotDataset v{n} format. Each independent capture contributes one selected successful episode.": "两个在 RoboTrainerXR 中录制的 VR 示范数据集，以 LeRobotDataset v{1} 格式发布在 Hugging Face。每次独立采集选取一条成功示范。",
  "Franka Panda on LIBERO-{n}, -{n}, -Spatial, -Object and -Goal tasks.": "Franka Panda，LIBERO-{1}、-{2}、-Spatial、-Object 和 -Goal 任务。",
  "Load with the LeRobot library (tested with {n}). Actions are already causally aligned with observations — do not shift them again.": "用 LeRobot 库加载（已在 {1} 版测试）。动作已与观测按因果对齐——不要再做偏移。",
  "{n} float{n}: {n} joint angles + {n} finger positions": "{1} 个 float{2}：{3} 个关节角 + {4} 个手指位置",

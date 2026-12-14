@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoboTrainerXR · Gamers teach robots, you get the data</title>
 <link rel="canonical" href="https://robotrainerxr.github.io/">
+<link rel="alternate" hreflang="en" href="https://robotrainerxr.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://robotrainerxr.github.io/zh/">
 <meta name="description" content="RoboTrainerXR is the VR robot-training platform. Meta Quest players teach robots through missions; robot companies and labs get the demonstrations as training data. 2,795 VR demonstrations from 113 robot tasks are open on Hugging Face.">
 <meta property="og:title" content="RoboTrainerXR — players teach robots in VR, robot teams get the data">
 <meta property="og:description" content="The VR robot-training platform: Meta Quest players teach robots, robot companies and labs get ready-to-train demonstrations.">
@@ -79,6 +81,7 @@
             <div class="gc-big">~91% <span>of teleop-data success</span></div>
             <div class="gc-row"><span class="gc-lbl">Teleop data</span><span class="gc-bar"><i style="width:76.6%"></i></span><span class="gc-v">76.6%</span></div>
             <div class="gc-row gc-vr"><span class="gc-lbl">VR game data only</span><span class="gc-bar"><i style="width:69.6%"></i></span><span class="gc-v">69.6%</span></div>
+            <a class="gc-more" href="research/#results">See the results →</a>
           </div>
           <div class="glance-body"><span class="glance-n">3</span><div><h3>Your robot learns</h3><p>VR data alone gets a policy to ~91% of what teleop data does.</p></div></div>
         </li>
@@ -116,6 +119,19 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- Missions wheel -->
+<section class="section" id="missions">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">Missions</p>
+      <h2>113 robot tasks, all played in VR</h2>
+      <p class="lede"><span class="hint-hover">Hover over a mission to watch a player complete it.</span><span class="hint-touch">Tap a mission to watch a player complete it.</span></p>
+    </div>
+    <div class="wheel" id="wheel"></div>
+    <p class="wheel-more"><a class="btn btn-ghost" href="tasks/">Browse all 113 tasks →</a></p>
   </div>
 </section>
 
@@ -171,6 +187,15 @@
       <h2>From a robot task to training data</h2>
           </div>
 
+    <div class="explainer-solo">
+      <div class="media-card media-wide" id="explainer" data-video="assets/video/explainer.mp4" data-poster="assets/product/explainer-poster.webp" data-captions="assets/video/explainer" data-yt="FjeyN6d79TE" data-title="How robots learn from you in VR">
+        <img class="media-fill" src="assets/product/explainer-poster.webp" alt="Animated explainer: a player in a headset teaching a robot arm" loading="lazy">
+        <button type="button" class="play" aria-label="Play the 34-second explainer"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>How robots learn from you <span class="muted-on-dark">0:34</span></button>
+      </div>
+    </div>
+
+    <details class="flow-more">
+      <summary>See every step, from data request to trained robot</summary>
     <figure class="flow card" aria-labelledby="flow-cap">
       <svg class="flow-svg" viewBox="0 -4 1235 418" role="img" aria-labelledby="flow-title flow-desc">
         <title id="flow-title">RoboTrainerXR platform flow</title>
@@ -198,13 +223,23 @@
       </ol>
       <figcaption id="flow-cap"><span class="st st-live">Live</span> today · <span class="st st-next">Next</span> in development</figcaption>
     </figure>
+    </details>
 
-    <div class="explainer-solo">
-      <div class="media-card media-wide" id="explainer" data-video="assets/video/explainer.mp4" data-poster="assets/product/explainer-poster.webp" data-captions="assets/video/explainer" data-yt="FjeyN6d79TE" data-title="How robots learn from you in VR">
-        <img class="media-fill" src="assets/product/explainer-poster.webp" alt="Animated explainer: a player in a headset teaching a robot arm" loading="lazy">
-        <button type="button" class="play" aria-label="Play the 34-second explainer"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>How robots learn from you <span class="muted-on-dark">0:34</span></button>
+  </div>
+</section>
+
+<!-- Research teaser (details live on research/) -->
+<section class="section" id="research">
+  <div class="wrap">
+    <article class="card paper-card teaser-card">
+      <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
+      <div class="body">
+        <p class="tagline" style="margin:0">Research</p>
+        <h3 style="font-size:24px">Can game data really train a robot?</h3>
+        <p style="margin:0;color:var(--ink-2);font-size:15px">See the results, 3D replays and our paper.</p>
+        <div class="links"><a class="btn btn-primary" href="research/">See the research →</a><a class="btn btn-ghost" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a></div>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -229,8 +264,6 @@
         <dl><div><dt>Episodes</dt><dd>943</dd></div><div><dt>Tasks</dt><dd>7</dd></div><div><dt>Frames</dt><dd>54,223</dd></div><div><dt>Cameras</dt><dd>5</dd></div></dl>
       </a>
     </div>
-    <div class="code cmd"><button type="button" class="copy" data-target="hero-cmd">Copy</button><pre id="hero-cmd"><span class="k">from</span> lerobot.datasets.lerobot_dataset <span class="k">import</span> LeRobotDataset
-ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</pre></div>
   </div>
 </section>
 
@@ -258,34 +291,6 @@ ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- Missions wheel -->
-<section class="section" id="missions">
-  <div class="wrap">
-    <div class="head-center">
-      <p class="tagline">Missions</p>
-      <h2>113 robot tasks, all played in VR</h2>
-      <p class="lede">Hover over a mission to watch a real player run.</p>
-    </div>
-    <div class="wheel" id="wheel"></div>
-    <p class="wheel-more"><a class="btn btn-ghost" href="tasks/">Browse all 113 tasks →</a></p>
-  </div>
-</section>
-
-<!-- Research teaser (details live on research/) -->
-<section class="section" id="research">
-  <div class="wrap">
-    <article class="card paper-card teaser-card">
-      <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
-      <div class="body">
-        <p class="tagline" style="margin:0">Research</p>
-        <h3 style="font-size:24px">Can game data really train a robot?</h3>
-        <p style="margin:0;color:var(--ink-2);font-size:15px">See the results, 3D replays and our paper.</p>
-        <div class="links"><a class="btn btn-primary" href="research/">See the research →</a><a class="btn btn-ghost" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a></div>
-      </div>
-    </article>
   </div>
 </section>
 

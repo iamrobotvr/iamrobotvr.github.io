@@ -172,6 +172,7 @@
     if (drawerEl) return drawerEl;
     var bd = document.createElement('div'); bd.className = 'drawer-backdrop';
     drawerEl = document.createElement('aside'); drawerEl.className = 'drawer'; drawerEl.setAttribute('role', 'dialog'); drawerEl.setAttribute('aria-modal', 'true'); drawerEl.setAttribute('aria-label', 'Task details');
+    drawerEl.inert = true; drawerEl.setAttribute('aria-hidden', 'true');
     document.body.appendChild(bd); document.body.appendChild(drawerEl);
     bd.addEventListener('click', closeDrawer);
     document.addEventListener('keydown', function (e) {
@@ -192,7 +193,7 @@
   function closeDrawer() {
     if (!document.body.classList.contains('drawer-open')) return;
     document.body.classList.remove('drawer-open');
-    if (drawerEl) drawerEl.setAttribute('aria-hidden', 'true');
+    if (drawerEl) { drawerEl.setAttribute('aria-hidden', 'true'); drawerEl.inert = true; }
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
     if (drawerEl) { var v = drawerEl.querySelector('video'); if (v) v.pause(); }
     if (location.hash.indexOf('#task=') === 0) history.replaceState(null, '', location.pathname + location.search);
@@ -241,7 +242,7 @@
     d.innerHTML = html;
     d.querySelector('.drawer-close').addEventListener('click', closeDrawer);
     document.body.classList.add('drawer-open');
-    d.removeAttribute('aria-hidden');
+    d.removeAttribute('aria-hidden'); d.inert = false;
     d.setAttribute('aria-label', 'Task details: ' + title);
     d.scrollTop = 0;
     var id = (task && task.id) || (row && row.name);
