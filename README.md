@@ -1,6 +1,6 @@
-# RoboTrainerXR — website
+# I Am Robot — website
 
-Static site (no build step) for RoboTrainerXR, the mixed-reality Meta Quest game that turns players' actions into robot demonstration data.
+Static site (no build step) for I Am Robot, the mixed-reality Meta Quest game that turns players' actions into robot demonstration data.
 Served at https://robotrainerxr.github.io/ by GitHub Pages from the `main` branch root.
 The homepage follows the section order of AstroWind's product landing page (announcement, hero, note, features, steps, feature tabs, content, stats, timeline, FAQ, call to action), written as plain HTML/CSS; no AstroWind code is copied. All data and media here are our own.
 

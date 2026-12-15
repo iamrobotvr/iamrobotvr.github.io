@@ -1,4 +1,4 @@
-/* RoboTrainerXR — one-click English / 中文 switch.
+/* I Am Robot — one-click English / 中文 switch.
    Pages are written in English. When Chinese is on, text is swapped in place from the
    dictionary in i18n-zh.js (window.I18N_ZH), including text that scripts add later.
    The English originals are kept, so switching back restores the page exactly. */

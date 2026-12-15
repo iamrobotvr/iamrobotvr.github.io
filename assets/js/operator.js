@@ -1,4 +1,4 @@
-/* RoboTrainerXR: the headset operator, rebuilt from tracking data.
+/* I Am Robot: the headset operator, rebuilt from tracking data.
    Head and both Touch Plus controllers (Quest 3) are measured (player_inputs.jsonl);
    the standing body around them is an estimate.
    mount(host, url, clock) draws into host and follows clock() (seconds on the

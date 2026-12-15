@@ -1,4 +1,4 @@
-/* RoboTrainerXR — interactive homepage modules (original code):
+/* I Am Robot — interactive homepage modules (original code):
    1. hero split: the headset view next to the same kind of task as stored in the dataset, with its real recorded actions
    2. mission wheel: a ring of task thumbnails; point at one to play its VR demonstration
    3. demo field: one square per released demonstration, filterable by suite */

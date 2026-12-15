@@ -1,4 +1,4 @@
-/* RoboTrainerXR — home "Anyone, anywhere" network map.
+/* I Am Robot — home "Anyone, anywhere" network map.
    An illustration, not live data: headsets around the world light up, send demonstrations
    up to the platform, and the platform passes them on to robot companies and labs.
    Map projection matches scripts/make_world_dots.py: x = (lon+180)/360*1000, y = (78-lat)/360*1000. */
