@@ -960,3 +960,10 @@ body.drawer-open { overflow: hidden; }
   .heat-note-m { display: block; }
 }
 .heat-note-m { display: none; font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
+
+/* 2026-12-15 download page */
+.data-card .dl-name { font: 700 20px var(--display); letter-spacing: -.01em; }
+[data-page="download"] .section { padding-top: 72px; padding-bottom: 24px; }
+[data-page="download"] .prose ol li, [data-page="download"] .prose ul li { margin-bottom: 4px; }
+[data-page="download"] .prose code { overflow-wrap: anywhere; }
+[data-page="download"] #sha { white-space: pre-wrap; word-break: break-all; padding-right: 84px; }

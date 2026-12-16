@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="download">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download · I Am Robot</title>
+<meta name="description" content="Get the free I Am Robot demo for Meta Quest: sideload the ZIP (856 MB) or join the Meta Quest test channel. Install steps and SHA-256 checksum.">
+<meta property="og:title" content="Download I Am Robot for Meta Quest">
+<meta property="og:description" content="Free Meta Quest demo. Sideload the ZIP or join the test channel. Install steps for Windows, macOS and Linux.">
+<link rel="canonical" href="https://robotrainerxr.github.io/download/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robotrainerxr.github.io/download/">
+<meta property="og:image" content="https://robotrainerxr.github.io/assets/product/og.jpg?v=20261215">
+<meta property="og:image:alt" content="I Am Robot: a hand guides a robot on glowing strings">
+<meta property="og:site_name" content="I Am Robot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png?v=20261215">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261215">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="wrap page-head">
+  <p class="eyebrow">Meta Quest · free demo · pre-release</p>
+  <h1>Play I Am Robot</h1>
+  <p class="lede">Guide robots with your hands on Meta Quest. Pick one of two ways to get the free demo. In your headset the app still shows our earlier name, RoboTrainerXR.</p>
+</section>
+
+<section class="wrap" style="padding-top:28px">
+  <div class="data-cards">
+    <article class="card data-card" id="zip">
+      <div class="head"><span class="name dl-name">Sideload the ZIP</span><span class="tag">Recommended</span></div>
+      <dl><div><dt>Version</dt><dd data-i18n-skip>0.8.111</dd></div><div><dt>Build</dt><dd data-i18n-skip>code151</dd></div><div><dt>Size</dt><dd data-i18n-skip>856 MB</dd></div><div><dt>Tested on</dt><dd data-i18n-skip>Quest 3S</dd></div></dl>
+      <p>The APK, its game data (OBB), an install guide and a one-click Windows installer. You need a computer, a USB cable and developer mode on the headset.</p>
+      <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/FacedancerM/RoboTrainerXR-Downloads/releases/download/v0.8.111-code151/RoboTrainerXR-0.8.111-code151-Quest.zip">Download ZIP · 856 MB</a><a class="btn btn-ghost" href="https://github.com/FacedancerM/RoboTrainerXR-Downloads/releases/tag/v0.8.111-code151" target="_blank" rel="noopener">Release notes ↗</a></div>
+    </article>
+    <article class="card data-card" id="channel">
+      <div class="head"><span class="name dl-name">Meta Quest test channel</span><span class="tag">No computer</span></div>
+      <p>Join the test channel with your Meta account, then install from the headset like any other app. The link opens a Meta sign-in page first.</p>
+      <p>Pick this if you would rather not set up developer mode or use a cable.</p>
+      <div class="links" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><a class="btn btn-primary" href="https://www.meta.com/s/296noXm9v6" target="_blank" rel="noopener">Open the test channel ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow prose">
+    <h2>What you need</h2>
+    <ul style="padding-left:20px">
+      <li><p>A Meta Quest headset. The demo is tested on Quest 3S.</p></li>
+      <li><p>For the ZIP: a Windows, macOS or Linux computer, a USB data cable, and <a href="https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/" target="_blank" rel="noopener">developer mode</a> turned on for your headset.</p></li>
+      <li><p>No physical robot. Robot physics runs on the headset.</p></li>
+    </ul>
+
+    <h2>Install on Windows</h2>
+    <ol style="padding-left:20px">
+      <li><p>Download the ZIP and extract it.</p></li>
+      <li><p>Connect the Quest by USB, put it on and allow USB debugging.</p></li>
+      <li><p>Double-click <code>Install-on-Windows.cmd</code>. It installs the APK and copies the game data. If it says ADB is missing, extract <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android Platform-Tools</a> next to the script and run it again.</p></li>
+      <li><p>In the headset, open <b>Library → Unknown Sources</b> and start RoboTrainerXR.</p></li>
+    </ol>
+
+    <h2>Install on macOS or Linux</h2>
+    <ol style="padding-left:20px">
+      <li><p>Install <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android Platform-Tools</a> (ADB), then extract the ZIP.</p></li>
+      <li><p>Connect the Quest by USB and allow USB debugging. <code>adb devices</code> should list it.</p></li>
+      <li><p>Install the APK and copy the OBB folder to <code>/sdcard/Android/obb/</code> on the headset. <code>INSTALL.txt</code> in the ZIP has the exact commands.</p></li>
+      <li><p>In the headset, open <b>Library → Unknown Sources</b> and start RoboTrainerXR.</p></li>
+    </ol>
+
+    <h2>Check the download</h2>
+    <p>The ZIP's SHA-256 checksum should match:</p>
+    <div class="code"><button class="copy" type="button" data-target="sha">Copy</button>
+<pre id="sha">3a1001942f46ec67910c1eee27c59585b3f77e5afaf15543cd12ea5b3324bcb6</pre></div>
+    <p style="margin-top:14px">macOS or Linux: <code>shasum -a 256 RoboTrainerXR-0.8.111-code151-Quest.zip</code><br>Windows: <code>certutil -hashfile RoboTrainerXR-0.8.111-code151-Quest.zip SHA256</code></p>
+
+    <h2>Good to know</h2>
+    <ul style="padding-left:20px">
+      <li><p>The free demo does not record demonstrations. Only research builds do.</p></li>
+      <li><p>This is a pre-release build. To remove it, uninstall RoboTrainerXR from <b>Unknown Sources</b> in the headset.</p></li>
+      <li><p>Problems or questions: <a href="mailto:hi@cosmicflow.world?subject=I%20Am%20Robot%20demo">hi@cosmicflow.world</a>.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/i18n-zh.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>
