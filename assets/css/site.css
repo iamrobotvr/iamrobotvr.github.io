@@ -1187,3 +1187,4 @@ body.drawer-open { overflow: hidden; }
 .cta-clip::before { background: linear-gradient(90deg, #030b19 0%, rgba(3,11,25,.94) 36%, rgba(3,11,25,.45) 60%, rgba(3,11,25,.15) 82%); }
 .news-list time { white-space: nowrap; }
 .v3 .v3-proof .teaser-card img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.hud-head .rec, .hud-head .hud-meta { white-space: nowrap; }
