@@ -131,3 +131,32 @@
 })();
 /* 2026-12-17: lazy-play the illustrated loop behind the contact call to action */
 (function () { var v = document.querySelector('.cta-video'); if (v && window.IAR) IAR.lazyVideo(v); })();
+/* 2026-12-17 v3: hero video source by orientation, trailer button, reveal on scroll */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hv = document.querySelector('.v3-hero-bg');
+  if (hv && !reduced) {
+    var narrow = window.matchMedia('(max-width: 760px)').matches;
+    hv.src = narrow ? hv.getAttribute('data-portrait') : hv.getAttribute('data-landscape');
+    var p = hv.play(); if (p && p.catch) p.catch(function () {});
+  }
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.querySelector(b.getAttribute('data-open') + ' .play');
+      if (t) t.click();
+    });
+  });
+  if (!('IntersectionObserver' in window) || reduced) return;
+  document.querySelectorAll('.v3 .pain, .v3 .glance-step, .v3 .labs, .v3 .net, .v3-proof > *, .v3 .ftabs, .v3 .cta, .v3 .wheel, .v3 .explainer-solo, .v3-two > div').forEach(function (el) { el.classList.add('reveal'); });
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        var el = e.target, sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+        el.style.transitionDelay = Math.min(sib, 4) * 80 + 'ms';
+        el.classList.add('in'); io.unobserve(el);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();

@@ -25,49 +25,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body class="v3">
 <a class="skip-link" href="#main">Skip to content</a>
-<!-- Announcement -->
-<div class="announce"><div class="wrap"><span class="announce-tag">New</span> 2,795 VR robot demonstrations are now open on Hugging Face. <a href="data/">Get the data →</a></div></div>
 
 <header id="site-header"></header>
 <main id="main">
 
-<!-- Hero -->
-<section class="hero hero-product gridpaper">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="pill"><span class="dot"></span>A VR platform for robot data</p>
-      <h1>Gamers teach robots in VR. <span class="h1-hl">You get the training data.</span></h1>
-      <p class="lede">I Am Robot turns robot tasks into Meta Quest games. Players complete them from home, and every run comes back to you as a robot demonstration.</p>
-      <div class="sides">
-        <div class="side side-b">
-          <span class="side-tag">For robot companies &amp; labs</span>
-          <p>Tell us the task. Players around the world collect the demonstrations, no teleop rig needed.</p>
-          <a class="btn btn-light" href="#contact">Contact us</a>
-        </div>
-        <div class="side side-c">
-          <span class="side-tag">For players</span>
-          <p>Pick a mission, reach out and steer the robot with your hands. Free on Quest.</p>
-          <a class="btn btn-ghost" href="download/">Download the demo</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-media">
-      <div class="media-card" id="trailer" data-video="assets/video/trailer.mp4" data-poster="assets/video/trailer-poster.webp" data-yt="I6XUdWWr7qo" data-title="I Am Robot trailer">
-        <video class="media-fill" autoplay muted loop playsinline poster="assets/product/gameplay-poster.webp" src="assets/product/gameplay-loop.mp4" aria-label="Gameplay: guiding a robot arm with your hands in mixed reality"></video>
-        <button type="button" class="loop-toggle" aria-label="Pause gameplay video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
-        <button type="button" class="play" aria-label="Play the I Am Robot trailer with sound"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
-      </div>
-      <p class="hero-cap">Left: what the player sees. Right: a run saved as robot data. Drag to compare.</p>
+<!-- Hero: cinematic, illustrated key art; real footage follows in the next section -->
+<section class="v3-hero band-dark" aria-labelledby="hero-title">
+  <video class="v3-hero-bg" autoplay muted loop playsinline poster="assets/product/puppet-loop-poster.jpg" data-landscape="assets/product/puppet-loop.mp4" data-portrait="assets/product/puppet-loop-portrait.mp4" aria-hidden="true"></video>
+  <div class="v3-hero-shade" aria-hidden="true"></div>
+  <div class="wrap v3-hero-inner">
+    <p class="v3-kicker reveal"><span class="dot"></span>A VR platform for robot data</p>
+    <h1 id="hero-title" class="reveal">Gamers teach robots in VR. <span class="hl">You get the training data.</span></h1>
+    <p class="lede reveal">I Am Robot turns robot tasks into Meta Quest games. Players complete them from home, and every run comes back to you as a robot demonstration.</p>
+    <div class="hero-ctas reveal">
+      <a class="btn btn-light btn-lg" href="#contact">Get robot data</a>
+      <a class="btn btn-outline-light btn-lg" href="download/">Play free on Quest</a>
+      <button type="button" class="v3-watch" data-open="#trailer"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
     </div>
   </div>
+  <div class="wrap v3-stats reveal" aria-label="Key numbers">
+    <div class="v3-stat"><b>2,795</b><span>VR demonstrations, free to download</span></div>
+    <div class="v3-stat"><b>113</b><span>robot tasks</span></div>
+    <div class="v3-stat"><b>~91%</b><span>of teleop-data success</span></div>
+    <div class="v3-stat"><b>1</b><span>headset is all it takes</span></div>
+  </div>
+  <span class="v3-illus">Illustration</span>
 </section>
 
 <!-- What's new -->
-<section class="news-wrap" aria-label="What's new">
+<section class="v3-news band-dark" aria-label="What's new">
   <div class="wrap">
-    <div class="news card">
+    <div class="news">
       <span class="news-tag">What's new</span>
       <ul class="news-list">
         <li><time datetime="2026-12-17">Dec 17</time><a href="samples/">Watch 7 real episodes, or download a sample pack</a></li>
@@ -79,61 +69,33 @@
   </div>
 </section>
 
-<!-- At a glance: what the platform does -->
-<section class="glance" id="glance" aria-labelledby="glance-title">
-  <div class="wrap">
-    <div class="glance-card card">
-      <h2 class="glance-title" id="glance-title">In three steps</h2>
-      <ol class="glance-steps">
-        <li class="glance-step">
-          <div class="glance-media"><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm on a virtual table" loading="lazy"></div>
-          <div class="glance-body"><span class="glance-n">1</span><div><h3>Gamers play</h3><p>They steer a robot with their hands, wherever they are.</p></div></div>
-        </li>
-        <li class="glance-step">
-          <div class="glance-media"><video src="assets/clips/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.mp4" poster="assets/posters/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.jpg" autoplay muted loop playsinline aria-label="A recorded VR run, re-rendered: the robot puts a wine bottle on the rack"></video><span class="glance-badge">REC · 20 Hz</span></div>
-          <div class="glance-body"><span class="glance-n">2</span><div><h3>Every run is recorded</h3><p>Each one is saved as a demonstration you can train on.</p></div></div>
-        </li>
-        <li class="glance-step">
-          <div class="glance-media glance-chart" role="img" aria-label="ACT policy success on 66 LIBERO-90 tasks: 76.6% with standard teleoperation data, 69.6% with VR game data only">
-            <div class="gc-big">~91% <span>of teleop-data success</span></div>
-            <div class="gc-row"><span class="gc-lbl">Teleop data</span><span class="gc-bar"><i style="width:76.6%"></i></span><span class="gc-v">76.6%</span></div>
-            <div class="gc-row gc-vr"><span class="gc-lbl">VR game data only</span><span class="gc-bar"><i style="width:69.6%"></i></span><span class="gc-v">69.6%</span></div>
-            <a class="gc-more" href="research/#results">See the results →</a>
-          </div>
-          <div class="glance-body"><span class="glance-n">3</span><div><h3>Your robot learns</h3><p>VR data alone gets a policy to ~91% of what teleop data does.</p></div></div>
-        </li>
-      </ol>
+<!-- Real footage: the same run as the player sees it and as robot data -->
+<section class="v3-show band-dark" id="showcase" aria-labelledby="show-title">
+  <div class="wrap v3-show-grid">
+    <div class="v3-show-copy reveal">
+      <p class="tagline">Real footage</p>
+      <h2 id="show-title">One run, two views</h2>
+      <p class="lede">Left: what the player sees. Right: a run saved as robot data. Drag to compare.</p>
+      <ul class="v3-points">
+        <li><b>Hands, not controllers.</b> Players reach out and steer the robot arm in mixed reality.</li>
+        <li><b>Recorded at 20 Hz.</b> Camera images, robot states and actions, ready for imitation learning.</li>
+        <li><b>Standard format.</b> LeRobot v3, the same as the open datasets.</li>
+      </ul>
     </div>
-    <div class="stats" aria-label="Key numbers">
-      <div class="stat"><div class="num">2,795</div><div class="lbl">VR demonstrations, free to download</div></div>
-      <div class="stat"><div class="num">113</div><div class="lbl">robot tasks</div></div>
-      <div class="stat"><div class="num">2</div><div class="lbl">robot types</div></div>
-      <div class="stat"><div class="num">1</div><div class="lbl">headset is all it takes</div></div>
+    <div class="v3-show-media reveal">
+      <div class="media-card" id="trailer" data-video="assets/video/trailer.mp4" data-poster="assets/video/trailer-poster.webp" data-yt="I6XUdWWr7qo" data-title="I Am Robot trailer">
+        <video class="media-fill" autoplay muted loop playsinline poster="assets/product/gameplay-poster.webp" src="assets/product/gameplay-loop.mp4" aria-label="Gameplay: guiding a robot arm with your hands in mixed reality"></video>
+        <button type="button" class="loop-toggle" aria-label="Pause gameplay video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="play" aria-label="Play the I Am Robot trailer with sound"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- For robot teams -->
-<section class="section" id="labs">
+<!-- Why: the data bottleneck, answered with real numbers -->
+<section class="v3-section" id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="labs card">
-      <div class="labs-copy">
-        <p class="tagline">For robot companies &amp; labs</p>
-        <h2>Robot data, crowdsourced from gamers</h2>
-        <ul class="checks">
-          <li><b>No rigs, no operators.</b> Anyone with a Quest can collect for you.</li>
-          <li><b>113 tasks, ready now.</b> Single-arm Franka and dual-arm robots, with more on the way.</li>
-          <li><b>Drops into your pipeline.</b> Standard LeRobot format, with images, states and actions.</li>
-        </ul>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://iamrobot.world/#apply" target="_blank" rel="noopener">Start a pilot</a>
-          <a class="btn btn-ghost" href="tasks/">Browse 113 tasks</a>
-        </div>
-              </div>
-      <div class="labs-media">
-        <div class="mosaic mosaic-card" id="mosaic" aria-hidden="true"></div>
-      </div>
-    </div>
+    <h2 class="v3-statement reveal" id="why-title">Robots learn from demonstrations. <span>Collecting them by teleop doesn't scale.</span></h2>
     <div class="pains">
       <article class="pain">
         <p class="pain-q">Teleop needs a rig and an operator for every demo.</p>
@@ -152,14 +114,67 @@
       </article>
     </div>
     <p class="pain-note">ACT policies, 66 LIBERO-90 tasks, mean of 4 seeds. <a href="results/">Full results →</a></p>
+  </div>
+</section>
 
+<!-- How: three steps -->
+<section class="v3-section v3-tight" id="glance" aria-labelledby="glance-title">
+  <div class="wrap">
+    <div class="v3-head reveal">
+      <p class="tagline">How it works</p>
+      <h2 id="glance-title">In three steps</h2>
+    </div>
+    <ol class="glance-steps">
+        <li class="glance-step">
+          <div class="glance-media"><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm on a virtual table" loading="lazy"></div>
+          <div class="glance-body"><span class="glance-n">1</span><div><h3>Gamers play</h3><p>They steer a robot with their hands, wherever they are.</p></div></div>
+        </li>
+        <li class="glance-step">
+          <div class="glance-media"><video src="assets/clips/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.mp4" poster="assets/posters/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.jpg" autoplay muted loop playsinline aria-label="A recorded VR run, re-rendered: the robot puts a wine bottle on the rack"></video><span class="glance-badge">REC · 20 Hz</span></div>
+          <div class="glance-body"><span class="glance-n">2</span><div><h3>Every run is recorded</h3><p>Each one is saved as a demonstration you can train on.</p></div></div>
+        </li>
+        <li class="glance-step">
+          <div class="glance-media glance-chart" role="img" aria-label="ACT policy success on 66 LIBERO-90 tasks: 76.6% with standard teleoperation data, 69.6% with VR game data only">
+            <div class="gc-big">~91% <span>of teleop-data success</span></div>
+            <div class="gc-row"><span class="gc-lbl">Teleop data</span><span class="gc-bar"><i style="width:76.6%"></i></span><span class="gc-v">76.6%</span></div>
+            <div class="gc-row gc-vr"><span class="gc-lbl">VR game data only</span><span class="gc-bar"><i style="width:69.6%"></i></span><span class="gc-v">69.6%</span></div>
+            <a class="gc-more" href="research/#results">See the results →</a>
+          </div>
+          <div class="glance-body"><span class="glance-n">3</span><div><h3>Your robot learns</h3><p>VR data alone gets a policy to ~91% of what teleop data does.</p></div></div>
+        </li>
+      </ol>
+  </div>
+</section>
+
+<!-- For robot teams -->
+<section class="v3-section" id="labs">
+  <div class="wrap">
+    <div class="labs card">
+      <div class="labs-copy">
+        <p class="tagline">For robot companies &amp; labs</p>
+        <h2>Robot data, crowdsourced from gamers</h2>
+        <ul class="checks">
+          <li><b>No rigs, no operators.</b> Anyone with a Quest can collect for you.</li>
+          <li><b>113 tasks, ready now.</b> Single-arm Franka and dual-arm robots, with more on the way.</li>
+          <li><b>Drops into your pipeline.</b> Standard LeRobot format, with images, states and actions.</li>
+        </ul>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://iamrobot.world/#apply" target="_blank" rel="noopener">Start a pilot</a>
+          <a class="btn btn-ghost" href="tasks/">Browse 113 tasks</a>
+          <a class="btn btn-ghost" href="samples/">See data samples</a>
+        </div>
+      </div>
+      <div class="labs-media">
+        <div class="mosaic mosaic-card" id="mosaic" aria-hidden="true"></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Missions wheel -->
-<section class="section" id="missions">
+<section class="v3-section" id="missions">
   <div class="wrap">
-    <div class="head-center">
+    <div class="v3-head v3-center reveal">
       <p class="tagline">Missions</p>
       <h2>113 robot tasks, all played in VR</h2>
       <p class="lede"><span class="hint-hover">Hover over a mission to watch a player complete it.</span><span class="hint-touch">Tap a mission to watch a player complete it.</span></p>
@@ -169,10 +184,10 @@
   </div>
 </section>
 
-<!-- Global network: anyone with a Quest can join -->
-<section class="section" id="network">
+<!-- Global network -->
+<section class="v3-section band-dark v3-net" id="network">
   <div class="wrap">
-    <div class="head-center">
+    <div class="v3-head v3-center reveal">
       <p class="tagline">Anyone, anywhere</p>
       <h2>Every Quest is a robot training station</h2>
       <p class="lede">There are tens of millions of Quest headsets out there. Any of them can teach a robot from someone's living room.</p>
@@ -213,14 +228,13 @@
   </div>
 </section>
 
-<!-- How it works: flowchart + steps -->
-<section class="section" id="how">
+<!-- How it works: explainer + full flow -->
+<section class="v3-section" id="how">
   <div class="wrap">
-    <div class="head-center">
+    <div class="v3-head v3-center reveal">
       <p class="tagline">How it works</p>
       <h2>From a robot task to training data</h2>
-          </div>
-
+    </div>
     <div class="explainer-solo">
       <div class="media-card media-wide" id="explainer" data-video="assets/video/explainer.mp4" data-poster="assets/product/explainer-poster.webp" data-captions="assets/video/explainer" data-yt="FjeyN6d79TE" data-title="How robots learn from you in VR">
         <img class="media-fill" src="assets/product/explainer-poster.webp" alt="Animated explainer: a player in a headset teaching a robot arm" loading="lazy">
@@ -258,14 +272,18 @@
       <figcaption id="flow-cap"><span class="st st-live">Live</span> today · <span class="st st-next">Next</span> in development</figcaption>
     </figure>
     </details>
-
   </div>
 </section>
 
-<!-- Research teaser (details live on research/) -->
-<section class="section" id="research">
+<!-- Proof and data -->
+<section class="v3-section v3-tight" id="research">
   <div class="wrap">
-    <article class="card paper-card teaser-card">
+    <div class="v3-head reveal">
+      <p class="tagline">Research &amp; open data</p>
+      <h2>Tested in a paper, open on Hugging Face</h2>
+    </div>
+    <div class="v3-proof">
+      <article class="card paper-card teaser-card">
       <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
       <div class="body">
         <p class="tagline" style="margin:0">Research</p>
@@ -274,21 +292,8 @@
         <div class="links"><a class="btn btn-primary" href="research/">See the research →</a><a class="btn btn-ghost" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a></div>
       </div>
     </article>
-  </div>
-</section>
-
-<!-- Open data -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="tagline">Open data</p>
-        <h2>Download the demonstrations</h2>
-        <p class="lede">Free on Hugging Face for non-commercial use.</p>
-      </div>
-      <a class="more" href="data/">Format &amp; quickstart →</a>
-    </div>
-    <div class="data-cards">
+      <div class="v3-proof-data">
+        <div class="data-cards">
       <a class="card data-card" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="head"><span class="name">iamrobot-libero-vr</span><span class="tag">Franka · 7-D OSC</span></div>
         <dl><div><dt>Episodes</dt><dd>1,852</dd></div><div><dt>Tasks</dt><dd>106</dd></div><div><dt>Frames</dt><dd>282,547</dd></div><div><dt>Cameras</dt><dd>2</dd></div></dl>
@@ -298,16 +303,19 @@
         <dl><div><dt>Episodes</dt><dd>943</dd></div><div><dt>Tasks</dt><dd>7</dd></div><div><dt>Frames</dt><dd>54,223</dd></div><div><dt>Cameras</dt><dd>5</dd></div></dl>
       </a>
     </div>
+        <div class="v3-proof-links"><a class="btn btn-primary" href="samples/">See data samples</a><a class="btn btn-ghost" href="data/">Format &amp; quickstart →</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- Game features (tabs) -->
-<section class="section" id="game">
+<!-- For players -->
+<section class="v3-section" id="game">
   <div class="wrap">
-    <div class="head-center">
+    <div class="v3-head v3-center reveal">
       <p class="tagline">For players</p>
       <h2>It feels like a game, because it is one</h2>
-          </div>
+    </div>
     <div class="ftabs" id="ftabs">
       <div class="ftab-list" role="tablist" aria-label="Game features" aria-orientation="vertical">
         <button role="tab" id="tab-mr" aria-controls="pane-mr" aria-selected="true"><b>Mixed reality</b></button>
@@ -324,18 +332,16 @@
         <div role="tabpanel" id="pane-rewards" aria-labelledby="tab-rewards" hidden><img src="assets/product/task-basket.webp" alt="Packing a basket with a level and progress bar shown under the hand" loading="lazy"><p class="pane-cap">Rewards and ranks</p></div>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- Progress / timeline -->
-<section class="section" id="progress">
-  <div class="wrap">
-    <div class="head-center">
+<!-- Progress + FAQ -->
+<section class="v3-section v3-tight" id="progress">
+  <div class="wrap v3-two">
+    <div>
       <p class="tagline">Progress</p>
       <h2>Where we are</h2>
-    </div>
-    <ol class="timeline">
+      <ol class="timeline">
       <li class="done"><span class="when">Nov 2026</span><div><b>Entered the Meta VR Start Developer Competition 2026</b></div></li>
       <li class="done"><span class="when">Nov 23, 2026</span><div><b>Free Quest demo is out</b></div></li>
       <li class="done"><span class="when">Nov 24, 2026</span><div><b>First datasets go public</b></div></li>
@@ -343,35 +349,30 @@
       <li class="done"><span class="when">Now</span><div><b>Live on Meta Quest</b></div></li>
       <li><span class="when">Next</span><div><b>Robot teams post their own tasks</b></div></li>
     </ol>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="wrap faq-wrap">
-    <div>
+    </div>
+    <div id="faq">
       <p class="tagline">FAQ</p>
       <h2>Good questions</h2>
-          </div>
-    <div class="faq">
+      <div class="faq">
       <details open><summary>What do I need to play?</summary><p>A Meta Quest headset (tested on Quest 3S), no physical robot. <a href="download/">Get the free demo</a>: sideload it from a computer, or join the Meta Quest test channel and install it right in the headset.</p></details>
       <details><summary>Is it free?</summary><p>Yes, the Quest demo is a free download.</p></details>
       <details><summary>Does the game record my data?</summary><p>The free demo does not record demonstrations; only research builds do. Questions or deletion requests: <a href="mailto:hi@cosmicflow.world">hi@cosmicflow.world</a>.</p></details>
       <details><summary>Do players get paid?</summary><p>No. Today you earn in-game rewards and ranks.</p></details>
       <details><summary>How does my company or lab get data?</summary><p><a href="https://iamrobot.world/#apply" target="_blank" rel="noopener">Apply for a pilot</a> or write to <a href="mailto:hi@cosmicflow.world">hi@cosmicflow.world</a>.</p></details>
     </div>
+    </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section class="section" id="contact">
+<section class="v3-section" id="contact">
   <div class="wrap">
-    <div class="cta cta-art">
-      <video class="cta-video" muted loop playsinline preload="none" poster="assets/product/puppet-loop-poster.jpg" data-src="assets/product/puppet-loop.mp4" aria-hidden="true"></video>
-      <span class="cta-illus">Illustration</span>
+    <div class="cta cta-art cta-clip">
+      <video class="cta-video" muted loop playsinline preload="none" poster="assets/product/clipwall-poster.jpg" data-src="assets/product/clipwall.mp4" aria-hidden="true"></video>
+      <span class="cta-illus">Real VR demonstrations</span>
       <h2>Need data for your robot?</h2>
       <p>Tell us about your robot and tasks, and we'll set up a pilot.</p>
-      <div class="hero-ctas" style="justify-content:center">
+      <div class="hero-ctas">
         <a class="btn btn-light btn-lg" href="mailto:hi@cosmicflow.world?subject=I%20Am%20Robot%20inquiry">Email hi@cosmicflow.world</a>
         <a class="btn btn-outline-light btn-lg" href="https://iamrobot.world/#apply" target="_blank" rel="noopener">Apply for a pilot</a>
       </div>

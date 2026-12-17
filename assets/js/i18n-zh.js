@@ -618,7 +618,7 @@ window.I18N_ZH = (function () {
  "Dec 17": "12月17日",
  "Dec 16": "12月16日",
  "Nov 24": "11月24日",
- "Dec 2026": "2026年12月",
+ "Dec 2026": "2026 年 12 月",
  "Watch 7 real episodes, or download a sample pack": "在线看 7 条真实示范，或下载样例包",
  "RoboTrainerXR is now I Am Robot, with a new home at iamrobotvr.github.io": "RoboTrainerXR 更名为 I Am Robot，新网址 iamrobotvr.github.io",
  "2,795 VR demonstrations go public on Hugging Face": "2,795 条 VR 示范在 Hugging Face 公开",
@@ -688,7 +688,22 @@ window.I18N_ZH = (function () {
  "Meta Quest is a trademark of Meta Platforms, Inc. I Am Robot is not made or endorsed by Meta.": "Meta Quest 是 Meta Platforms, Inc. 的商标。I Am Robot 并非 Meta 出品，也未获 Meta 背书。",
  "<a class=\"btn btn-ghost\" href=\"../samples/\">Try 7 sample episodes first (67 MB) →</a>": "<a class=\"btn btn-ghost\" href=\"../samples/\">先试试 7 条样例示范（67 MB）→</a>",
  "Paper white": "纸白",
- "Illustration": "示意图"
+ "Illustration": "示意图",
+  /* 2026-12-17 v3 homepage */
+ "Gamers teach robots in VR. <span class=\"hl\">You get the training data.</span>": "玩家在 VR 里教机器人，<span class=\"hl\">训练数据直接交给你。</span>",
+ "Get robot data": "获取机器人数据",
+ "Play free on Quest": "在 Quest 上免费玩",
+ "of teleop-data success": "遥操作数据的成功率",
+ "Real footage": "真实画面",
+ "One run, two views": "同一局，两种视角",
+ "<b>Hands, not controllers.</b> Players reach out and steer the robot arm in mixed reality.": "<b>用手，不用手柄。</b>玩家在混合现实里伸手引导机械臂。",
+ "<b>Recorded at 20 Hz.</b> Camera images, robot states and actions, ready for imitation learning.": "<b>20 Hz 录制。</b>相机图像、机器人状态和动作，可直接用于模仿学习。",
+ "<b>Standard format.</b> LeRobot v3, the same as the open datasets.": "<b>标准格式。</b>LeRobot v3，与公开数据集一致。",
+ "Robots learn from demonstrations. <span>Collecting them by teleop doesn't scale.</span>": "机器人靠示范学习。<span>靠遥操作采集，规模上不去。</span>",
+ "See data samples": "查看数据样例",
+ "Research &amp; open data": "研究与开放数据",
+ "Tested in a paper, open on Hugging Face": "论文验证过，数据在 Hugging Face 开放",
+ "Real VR demonstrations": "真实 VR 示范"
 };
   var templates = {
  "{n} VR demos": "{1} 条 VR 示范",
