@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="samples">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data samples · I Am Robot</title>
+<meta name="description" content="Seven real VR robot demonstrations from the I Am Robot datasets. Watch them, or download a 67 MB sample pack in LeRobot v3 format.">
+<meta property="og:title" content="I Am Robot data samples: 7 VR robot demonstrations">
+<meta property="og:description" content="Watch real player-recorded robot demonstrations, or download a 67 MB sample pack with states, actions and camera images.">
+<link rel="canonical" href="https://iamrobotvr.github.io/samples/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamrobotvr.github.io/samples/">
+<meta property="og:image" content="https://iamrobotvr.github.io/assets/product/og.jpg?v=20261215">
+<meta property="og:image:alt" content="I Am Robot: a hand guides a robot on glowing strings">
+<meta property="og:site_name" content="I Am Robot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png?v=20261215">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261215">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="wrap page-head">
+  <p class="eyebrow">Data samples · 7 episodes · CC BY-NC 4.0</p>
+  <h1>See the data before you download it</h1>
+  <p class="lede">Seven real episodes recorded by players, straight from our public datasets: five LIBERO suites on a Franka Panda and two dual-arm RoboEval tasks. Watch them here, or grab the sample pack and open them in Python.</p>
+</section>
+
+<section class="wrap" style="padding-top:28px">
+  <div class="data-cards">
+    <article class="card data-card" id="pack">
+      <div class="head"><span class="name dl-name">Sample pack</span><span class="tag" data-i18n-skip>66.6 MB</span></div>
+      <dl><div><dt>Episodes</dt><dd data-i18n-skip>7</dd></div><div><dt>Format</dt><dd data-i18n-skip>LeRobot v3</dd></div><div><dt>Rate</dt><dd data-i18n-skip>20 Hz</dd></div><div><dt>Cameras</dt><dd data-i18n-skip>2–5</dd></div></dl>
+      <p>Every frame with robot states, actions and camera images, unchanged from the datasets. Also inside: preview clips, the datasets' feature schema and a short loading example.</p>
+      <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/iamrobotvr/iamrobotvr.github.io/releases/download/samples-v1/IAmRobot-VR-sample-pack.zip">Download sample pack · 66.6 MB</a><a class="btn btn-ghost" href="../data/">Full datasets →</a></div>
+      <p class="sha-line">SHA-256 <code data-i18n-skip>dcab2b3d42c38de6aa2856de653ccbb76a5c34b9e2eb2866c64dbfad5c7b34f0</code></p>
+    </article>
+    <article class="card data-card">
+      <div class="head"><span class="name dl-name">Open it in Python</span><span class="tag">2 minutes</span></div>
+      <div class="code"><button class="copy" type="button" data-target="qs">Copy</button>
+<pre id="qs">unzip IAmRobot-VR-sample-pack.zip -d iamrobot-samples
+cd iamrobot-samples
+pip install pandas pyarrow pillow
+python load_example.py libero_ep0616_libero_90</pre></div>
+      <p>Prints the task, frame count and state and action sizes, and saves the first camera frame as an image. To train, load the full datasets with LeRobot.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>The seven episodes</h2>
+    <p class="lede" style="margin-bottom:22px">Each clip is the episode in the pack, re-rendered from its recorded robot and object states. Open a task to see its other episodes and results.</p>
+    <div class="sample-grid">
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it.jpg" data-src="../assets/clips/libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it.mp4" aria-label="VR demonstration: Turn on the stove and put the moka pot on it"></video><span class="badge">LIBERO-10</span></div>
+      <div class="body">
+        <div class="scene">Kitchen 3</div>
+        <div class="title">Turn on the stove and put the moka pot on it</div>
+        <div class="meta"><span>Franka Panda</span><span data-i18n-skip>243 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>libero_ep0016_libero_10</code></span><a href="../tasks/#task=libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it">Task details →</a></div>
+      </div>
+    </article>
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.jpg" data-src="../assets/clips/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.mp4" aria-label="VR demonstration: Put the wine bottle on the wine rack"></video><span class="badge">LIBERO-90</span></div>
+      <div class="body">
+        <div class="scene">Kitchen 4</div>
+        <div class="title">Put the wine bottle on the wine rack</div>
+        <div class="meta"><span>Franka Panda</span><span data-i18n-skip>134 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>libero_ep0616_libero_90</code></span><a href="../tasks/#task=libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack">Task details →</a></div>
+      </div>
+    </article>
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/libero-goal-open-the-middle-drawer-of-the-cabinet.jpg" data-src="../assets/clips/libero-goal-open-the-middle-drawer-of-the-cabinet.mp4" aria-label="VR demonstration: Open the middle drawer of the cabinet"></video><span class="badge">LIBERO-Goal</span></div>
+      <div class="body">
+        <div class="scene">Goal variation</div>
+        <div class="title">Open the middle drawer of the cabinet</div>
+        <div class="meta"><span>Franka Panda</span><span data-i18n-skip>178 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>libero_ep1291_libero_goal</code></span><a href="../tasks/#task=libero-goal-open-the-middle-drawer-of-the-cabinet">Task details →</a></div>
+      </div>
+    </article>
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/libero-object-pick-up-the-alphabet-soup-and-place-it-in-the-basket.jpg" data-src="../assets/clips/libero-object-pick-up-the-alphabet-soup-and-place-it-in-the-basket.mp4" aria-label="VR demonstration: Pick up the alphabet soup and place it in the basket"></video><span class="badge">LIBERO-Object</span></div>
+      <div class="body">
+        <div class="scene">Object variation</div>
+        <div class="title">Pick up the alphabet soup and place it in the basket</div>
+        <div class="meta"><span>Franka Panda</span><span data-i18n-skip>155 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>libero_ep1494_libero_object</code></span><a href="../tasks/#task=libero-object-pick-up-the-alphabet-soup-and-place-it-in-the-basket">Task details →</a></div>
+      </div>
+    </article>
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/libero-spatial-pick-up-the-black-bowl-between-the-plate-and-the-ramekin-and-place-it-on-the-plate.jpg" data-src="../assets/clips/libero-spatial-pick-up-the-black-bowl-between-the-plate-and-the-ramekin-and-place-it-on-the-plate.mp4" aria-label="VR demonstration: Pick up the black bowl between the plate and the ramekin and place it on the plate"></video><span class="badge">LIBERO-Spatial</span></div>
+      <div class="body">
+        <div class="scene">Spatial layout</div>
+        <div class="title">Pick up the black bowl between the plate and the ramekin and place it on the plate</div>
+        <div class="meta"><span>Franka Panda</span><span data-i18n-skip>108 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>libero_ep1679_libero_spatial</code></span><a href="../tasks/#task=libero-spatial-pick-up-the-black-bowl-between-the-plate-and-the-ramekin-and-place-it-on-the-plate">Task details →</a></div>
+      </div>
+    </article>
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/liftpot.jpg" data-src="../assets/clips/liftpot.mp4" aria-label="VR demonstration: Lift pot"></video><span class="badge">RoboEval</span></div>
+      <div class="body">
+        <div class="scene">Bimanual</div>
+        <div class="title">Lift pot</div>
+        <div class="meta"><span>Dual-arm</span><span data-i18n-skip>49 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>roboeval_ep0009_roboeval</code></span><a href="../tasks/#task=liftpot">Task details →</a></div>
+      </div>
+    </article>
+    <article class="task-card sample-card">
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/picksinglebookfromtablepositionandorientation.jpg" data-src="../assets/clips/picksinglebookfromtablepositionandorientation.mp4" aria-label="VR demonstration: Pick single book from table position and orientation"></video><span class="badge">RoboEval</span></div>
+      <div class="body">
+        <div class="scene">Bimanual</div>
+        <div class="title">Pick single book from table position and orientation</div>
+        <div class="meta"><span>Dual-arm</span><span data-i18n-skip>94 × 20 Hz</span></div>
+        <div class="meta"><span data-i18n-skip><code>roboeval_ep0891_roboeval</code></span><a href="../tasks/#task=picksinglebookfromtablepositionandorientation">Task details →</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/i18n-zh.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/common.js"></script>
+<script>document.querySelectorAll('.sample-card video').forEach(function (v) { window.IAR && IAR.lazyVideo(v); });</script>
+</body>
+</html>

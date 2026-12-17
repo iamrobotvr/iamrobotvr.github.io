@@ -74,8 +74,9 @@
       '<div>' + logo(ROOT + './') +
       '<p>A VR platform for robot data: gamers teach robots, robot teams get the data. Made by CosmicFlow Technology.</p></div>' +
       '<div><h4>Play</h4><a href="' + DEMO + '">Download the Quest demo</a><a href="' + STORE + '" target="_blank" rel="noopener">Meta Quest test channel</a><a href="' + ROOT + './#how">How it works</a><a href="' + ROOT + './#faq">FAQ</a><a href="' + YT + '" target="_blank" rel="noopener">YouTube</a><a href="https://devpost.com/software/robotrainerxr" target="_blank" rel="noopener">Devpost</a></div>' +
-      '<div><h4>For teams</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'data/">Data</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
+      '<div><h4>For teams</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'data/">Data</a><a href="' + ROOT + 'samples/">Data samples</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
       '<div><h4>Research</h4><a href="' + ROOT + 'research/">Research overview</a><a href="' + ROOT + 'results/">Per-task results</a><a href="' + ROOT + 'research/robojackvr/">RoboJackVR paper</a><a href="' + ROOT + 'research/robojackvr/#bibtex">Citation</a><a href="' + ROOT + 'v1/">Previous homepage</a></div>' +
+      '<div><h4>Press</h4><a href="' + ROOT + 'press/">Media kit</a></div>' +
       '<div><h4>Contact</h4><a href="mailto:' + MAIL + '">' + MAIL + '</a><a href="' + PILOT + '" target="_blank" rel="noopener">Discuss a data collection pilot</a><a href="mailto:' + MAIL + '?subject=I%20Am%20Robot%20investor%20inquiry">Investor inquiries</a></div>' +
       '</div>' +
       '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. Meta Quest is a trademark of Meta Platforms, Inc.</div>';

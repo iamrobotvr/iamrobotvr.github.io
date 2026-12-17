@@ -129,3 +129,5 @@
     var b = document.getElementById('board'); if (b) b.innerHTML = '<p class="empty">The results chart could not be loaded. See the <a href="' + I.ROOT + 'results/">results page</a> or the <a href="https://arxiv.org/abs/2611.33731">preprint</a>.</p>';
   });
 })();
+/* 2026-12-17: lazy-play the illustrated loop behind the contact call to action */
+(function () { var v = document.querySelector('.cta-video'); if (v && window.IAR) IAR.lazyVideo(v); })();

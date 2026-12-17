@@ -64,6 +64,21 @@
   </div>
 </section>
 
+<!-- What's new -->
+<section class="news-wrap" aria-label="What's new">
+  <div class="wrap">
+    <div class="news card">
+      <span class="news-tag">What's new</span>
+      <ul class="news-list">
+        <li><time datetime="2026-12-17">Dec 17</time><a href="samples/">Watch 7 real episodes, or download a sample pack</a></li>
+        <li><time datetime="2026-12-16">Dec 16</time><span>RoboTrainerXR is now I Am Robot, with a new home at iamrobotvr.github.io</span></li>
+        <li><time datetime="2026-11-24">Nov 24</time><a href="data/">2,795 VR demonstrations go public on Hugging Face</a></li>
+      </ul>
+      <a class="news-all" href="#progress">All updates →</a>
+    </div>
+  </div>
+</section>
+
 <!-- At a glance: what the platform does -->
 <section class="glance" id="glance" aria-labelledby="glance-title">
   <div class="wrap">
@@ -109,7 +124,6 @@
           <li><b>No rigs, no operators.</b> Anyone with a Quest can collect for you.</li>
           <li><b>113 tasks, ready now.</b> Single-arm Franka and dual-arm robots, with more on the way.</li>
           <li><b>Drops into your pipeline.</b> Standard LeRobot format, with images, states and actions.</li>
-          <li><b>It works.</b> Policies trained on VR data alone reach ~91% of the teleop baseline.</li>
         </ul>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="https://iamrobot.world/#apply" target="_blank" rel="noopener">Start a pilot</a>
@@ -120,6 +134,24 @@
         <div class="mosaic mosaic-card" id="mosaic" aria-hidden="true"></div>
       </div>
     </div>
+    <div class="pains">
+      <article class="pain">
+        <p class="pain-q">Teleop needs a rig and an operator for every demo.</p>
+        <div class="pain-num">1 headset</div>
+        <p class="pain-a">Players record from home on Meta Quest. 2,795 demos across 113 tasks so far.</p>
+      </article>
+      <article class="pain">
+        <p class="pain-q">Can game data really train a robot?</p>
+        <div class="pain-num">~91%</div>
+        <p class="pain-a">VR data alone gets a policy to 69.6% success, against 76.6% with teleop data.</p>
+      </article>
+      <article class="pain">
+        <p class="pain-q">Only have a small teleop set?</p>
+        <div class="pain-num">+11 pts</div>
+        <p class="pain-a">VR data alone beats a quarter-size teleop set: 69.6% vs 58.2%.</p>
+      </article>
+    </div>
+    <p class="pain-note">ACT policies, 66 LIBERO-90 tasks, mean of 4 seeds. <a href="results/">Full results →</a></p>
 
   </div>
 </section>
@@ -307,6 +339,7 @@
       <li class="done"><span class="when">Nov 2026</span><div><b>Entered the Meta VR Start Developer Competition 2026</b></div></li>
       <li class="done"><span class="when">Nov 23, 2026</span><div><b>Free Quest demo is out</b></div></li>
       <li class="done"><span class="when">Nov 24, 2026</span><div><b>First datasets go public</b></div></li>
+      <li class="done"><span class="when">Dec 2026</span><div><b>Renamed I Am Robot; data samples and media kit online</b></div></li>
       <li class="done"><span class="when">Now</span><div><b>Live on Meta Quest</b></div></li>
       <li><span class="when">Next</span><div><b>Robot teams post their own tasks</b></div></li>
     </ol>
@@ -333,7 +366,9 @@
 <!-- CTA -->
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="cta">
+    <div class="cta cta-art">
+      <video class="cta-video" muted loop playsinline preload="none" poster="assets/product/puppet-loop-poster.jpg" data-src="assets/product/puppet-loop.mp4" aria-hidden="true"></video>
+      <span class="cta-illus">Illustration</span>
       <h2>Need data for your robot?</h2>
       <p>Tell us about your robot and tasks, and we'll set up a pilot.</p>
       <div class="hero-ctas" style="justify-content:center">
