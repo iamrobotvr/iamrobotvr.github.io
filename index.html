@@ -18,8 +18,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=20261215">
-<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261215">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=20261219">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261219">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
     <div class="hero-ctas reveal">
       <a class="btn btn-light btn-lg" href="#contact">Get robot data</a>
       <a class="btn btn-outline-light btn-lg" href="download/">Play free on Quest</a>
-      <button type="button" class="v3-watch" data-open="#trailer"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
+      <button type="button" class="v3-watch" data-open="#trailer"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:50</span></button>
     </div>
   </div>
   <div class="wrap v3-stats reveal" aria-label="Key numbers">
@@ -60,8 +60,8 @@
     <div class="news">
       <span class="news-tag">What's new</span>
       <ul class="news-list">
+        <li><time datetime="2026-12-19">Dec 19</time><a href="#game">New trailer and a tour of the game</a></li>
         <li><time datetime="2026-12-17">Dec 17</time><a href="samples/">Watch 7 real episodes, or download a sample pack</a></li>
-        <li><time datetime="2026-12-16">Dec 16</time><span>RoboTrainerXR is now I Am Robot, with a new home at iamrobotvr.github.io</span></li>
         <li><time datetime="2026-11-24">Nov 24</time><a href="data/">2,795 VR demonstrations go public on Hugging Face</a></li>
       </ul>
       <a class="news-all" href="#progress">All updates →</a>
@@ -83,10 +83,10 @@
       </ul>
     </div>
     <div class="v3-show-media reveal">
-      <div class="media-card" id="trailer" data-video="assets/video/trailer.mp4" data-poster="assets/video/trailer-poster.webp" data-yt="I6XUdWWr7qo" data-title="I Am Robot trailer">
+      <div class="media-card" id="trailer" data-video="assets/video/trailer-v2.mp4" data-poster="assets/video/trailer-v2-poster.webp" data-title="I Am Robot trailer">
         <video class="media-fill" autoplay muted loop playsinline poster="assets/product/gameplay-poster.webp" src="assets/product/gameplay-loop.mp4" aria-label="Gameplay: guiding a robot arm with your hands in mixed reality"></video>
         <button type="button" class="loop-toggle" aria-label="Pause gameplay video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
-        <button type="button" class="play" aria-label="Play the I Am Robot trailer with sound"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
+        <button type="button" class="play" aria-label="Play the I Am Robot trailer with sound"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:50</span></button>
       </div>
     </div>
   </div>
@@ -212,7 +212,7 @@
             <circle r="30" class="net-hub-ring net-hub-ring-a"/>
             <circle r="30" class="net-hub-ring net-hub-ring-b"/>
             <circle r="27" class="net-hub-core"/>
-            <image href="assets/brand/icon-64.png?v=20261215" x="-19" y="-19" width="38" height="38" clip-path="url(#net-hubclip)"/>
+            <image href="assets/brand/icon-64.png?v=20261219" x="-19" y="-19" width="38" height="38" clip-path="url(#net-hubclip)"/>
           </g>
           <rect x="-20" y="-160" width="1040" height="545" fill="url(#net-vign)" pointer-events="none"/>
         </svg>
@@ -309,29 +309,47 @@
   </div>
 </section>
 
-<!-- For players -->
+<!-- For players: copy and clips from the Meta Horizon Store listing (2026-12-19) -->
 <section class="v3-section" id="game">
   <div class="wrap">
     <div class="v3-head v3-center reveal">
       <p class="tagline">For players</p>
-      <h2>It feels like a game, because it is one</h2>
+      <h2>Learn to control robots with your own hands</h2>
+      <p class="lede">Take on challenges, earn medals and see if you can beat AI scores on the global leaderboard.</p>
     </div>
-    <div class="ftabs" id="ftabs">
-      <div class="ftab-list" role="tablist" aria-label="Game features" aria-orientation="vertical">
-        <button role="tab" id="tab-mr" aria-controls="pane-mr" aria-selected="true"><b>Mixed reality</b></button>
-        <button role="tab" id="tab-hands" aria-controls="pane-hands" aria-selected="false" tabindex="-1"><b>Your hands are the controller</b></button>
-        <button role="tab" id="tab-missions" aria-controls="pane-missions" aria-selected="false" tabindex="-1"><b>Real robot tasks</b></button>
-        <button role="tab" id="tab-duck" aria-controls="pane-duck" aria-selected="false" tabindex="-1"><b>MicroDuck, your guide</b></button>
-        <button role="tab" id="tab-rewards" aria-controls="pane-rewards" aria-selected="false" tabindex="-1"><b>Rewards and ranks</b></button>
-      </div>
-      <div class="ftab-panes">
-        <div role="tabpanel" id="pane-mr" aria-labelledby="tab-mr"><img src="assets/product/welcome.webp" alt="Mixed-reality welcome screen in a living room: 'Welcome Trainer!'" loading="lazy"><p class="pane-cap">Mixed reality</p></div>
-        <div role="tabpanel" id="pane-hands" aria-labelledby="tab-hands" hidden><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm, with blue arrows showing the motion" loading="lazy"><p class="pane-cap">Your hands are the controller</p></div>
-        <div role="tabpanel" id="pane-missions" aria-labelledby="tab-missions" hidden><img src="assets/product/task-drawer.webp" alt="Robot arm placing a bowl into a drawer on a virtual table" loading="lazy"><p class="pane-cap">Real robot tasks</p></div>
-        <div role="tabpanel" id="pane-duck" aria-labelledby="tab-duck" hidden><img src="assets/product/duck-forest.webp" alt="MicroDuck, a small robot character, in a forest world" loading="lazy"><p class="pane-cap">MicroDuck, your guide</p></div>
-        <div role="tabpanel" id="pane-rewards" aria-labelledby="tab-rewards" hidden><img src="assets/product/task-basket.webp" alt="Packing a basket with a level and progress bar shown under the hand" loading="lazy"><p class="pane-cap">Rewards and ranks</p></div>
+    <div class="gfeats">
+      <article class="gf reveal">
+        <div class="gf-copy"><span class="gf-n">01</span><h3>Take control in VR</h3><p>Move your hand and the robot follows. Pinch to grip. Open your fingers to let go.</p></div>
+        <div class="gf-media"><video muted loop playsinline preload="none" poster="assets/game/store/control-poster.webp" data-src="assets/game/store/control.mp4" aria-label="Pinching to grip a book with the robot gripper, moving it and letting go"></video></div>
+      </article>
+      <article class="gf reveal">
+        <div class="gf-copy"><span class="gf-n">02</span><h3>Meet Coach Ducky</h3><p>Give Ducky an energy orb, then follow your robot coach through your first lesson.</p></div>
+        <div class="gf-media"><video muted loop playsinline preload="none" poster="assets/game/store/ducky-poster.webp" data-src="assets/game/store/ducky.mp4" aria-label="Ducky, a small robot coach, appears in a forest"></video></div>
+      </article>
+      <article class="gf reveal">
+        <div class="gf-copy"><span class="gf-n">03</span><h3>Can you beat AI?</h3><p>Earn medals and compare your scores with other players and AI benchmarks.</p></div>
+        <div class="gf-media"><video muted loop playsinline preload="none" poster="assets/game/store/ai-poster.webp" data-src="assets/game/store/ai.mp4" aria-label="A finished run with the player score shown next to an AI model score"></video></div>
+      </article>
+      <article class="gf reveal">
+        <div class="gf-copy"><span class="gf-n">04</span><h3>Build your own Ducky</h3><p>Spend your coins on parts, pick your colors and bring your companion to life.</p></div>
+        <div class="gf-media"><video muted loop playsinline preload="none" poster="assets/game/store/workshop-poster.webp" data-src="assets/game/store/workshop.mp4" aria-label="Fitting parts onto Ducky at the workshop; Ducky hops down and reacts"></video></div>
+      </article>
+      <article class="gf reveal">
+        <div class="gf-copy"><span class="gf-n">05</span><h3>Train for the future</h3><p>Earn an in-game certificate in simulated robot teleoperation.</p></div>
+        <div class="gf-media"><video muted loop playsinline preload="none" poster="assets/game/store/certificate-poster.webp" data-src="assets/game/store/certificate.mp4" aria-label="Opening the player profile and an in-game training certificate with sample scores"></video></div>
+      </article>
+    </div>
+    <div class="gshots reveal" aria-label="Screenshots">
+      <p class="gshots-label">Screenshots</p>
+      <div class="gshots-rail">
+        <a href="assets/game/store/shot-grocery-grab.webp" target="_blank" rel="noopener"><img src="assets/game/store/shot-grocery-grab.webp" alt="The robot gripper lifts a can while the other hand reaches for the basket" loading="lazy" width="1600" height="900"></a>
+        <a href="assets/game/store/shot-ducky-energy.webp" target="_blank" rel="noopener"><img src="assets/game/store/shot-ducky-energy.webp" alt="Ducky catches a blue energy orb" loading="lazy" width="1600" height="900"></a>
+        <a href="assets/game/store/shot-ducky-workshop.webp" target="_blank" rel="noopener"><img src="assets/game/store/shot-ducky-workshop.webp" alt="Ducky on the workshop stand, next to the Shop and Tricks buttons" loading="lazy" width="1600" height="900"></a>
+        <a href="assets/game/store/shot-drawer-precision.webp" target="_blank" rel="noopener"><img src="assets/game/store/shot-drawer-precision.webp" alt="Lining up a bowl with the glowing target inside a drawer" loading="lazy" width="1600" height="900"></a>
+        <a href="assets/game/store/shot-forest-visitor.webp" target="_blank" rel="noopener"><img src="assets/game/store/shot-forest-visitor.webp" alt="Looking up at Ducky in the forest" loading="lazy" width="1600" height="900"></a>
       </div>
     </div>
+    <div class="gcta reveal"><a class="btn btn-primary btn-lg" href="download/">Play free on Quest</a></div>
   </div>
 </section>
 

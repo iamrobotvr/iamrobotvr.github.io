@@ -97,6 +97,24 @@
     });
   });
 
+  /* store clips in the player section: load and play only while on screen */
+  var clips = document.querySelectorAll('.gf-media video[data-src]');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function arm(v) { if (!v.src) v.src = I.ROOT + v.dataset.src; }
+  if (still) {
+    clips.forEach(function (v) { v.controls = true; v.preload = 'none'; v.addEventListener('play', function () { arm(v); }, { once: true }); arm(v); });
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { arm(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '120px 0px', threshold: 0.25 });
+    clips.forEach(function (v) { io.observe(v); });
+  } else {
+    clips.forEach(function (v) { arm(v); v.autoplay = true; });
+  }
+
   /* hero loop: pause control; start paused under reduced motion */
   var hv = document.querySelector('#trailer video'), lt = document.querySelector('#trailer .loop-toggle');
   function setLoop(play) {
