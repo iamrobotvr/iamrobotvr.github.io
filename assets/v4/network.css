@@ -1,5 +1,6 @@
 /* Compact continuation of the platform story */
 #network {
+  --pass:4.8s; --flow-color:var(--mint);
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);
   order:2; align-items:center; gap:6%; margin-top:clamp(30px,3.2vw,50px);
   padding-top:clamp(28px,3vw,46px); border-top:1px solid #cce9ff26;
@@ -10,24 +11,28 @@
   font-weight:550; line-height:1.13; letter-spacing:-.035em; text-wrap:balance;
 }
 .lang-zh .network-copy h3 { line-height:1.3; letter-spacing:-.02em; }
-.flow-options { display:flex; gap:26px; width:fit-content; border-bottom:1px solid #ffffff30; }
-.flow-options button {
-  display:flex; align-items:center; gap:9px; min-height:44px; padding-block:9px;
-  color:#aebfd0; margin-bottom:-1px; border-bottom:2px solid transparent;
-  font-weight:550; font-size:15px;
+#network[data-flow=demos] { --flow-color:var(--gold); }
+.flow-status {
+  display:flex; align-items:center; gap:14px; margin-top:22px;
+  font-size:15px; font-weight:550; color:#aebfd0;
 }
-.flow-options svg { width:18px; height:18px; }
-.flow-options button:hover { color:#fff; }
-.flow-options button[aria-pressed=true] { color:var(--mint); border-color:currentColor; }
-.flow-options button[data-route=demos][aria-pressed=true] { color:var(--gold); }
-.flow-options [data-route=demos] svg,
+#network[data-flow=tasks] .outgoing, #network[data-flow=demos] .incoming { color:var(--flow-color); }
+.flow-track { width:clamp(56px,6.5vw,96px); height:2px; background:#cce9ff38; color:var(--flow-color); }
+.flow-dot { display:block; animation:flow-pass var(--pass) linear infinite alternate; }
+.flow-dot::before {
+  content:""; display:block; width:7px; height:7px; border-radius:50%;
+  background:currentColor; box-shadow:0 0 11px; transform:translate(-50%,-35%);
+}
+@keyframes flow-pass { to { transform:translateX(100%); } }
 #network[data-flow=demos] .route-arrow { transform:rotate(180deg); }
 .network-caption {
   display:grid; color:#c6d6e6; max-width:48ch; margin-top:16px;
   font-size:clamp(15px,1.14vw,17px); line-height:1.65; text-wrap:pretty;
 }
-.network-caption p { grid-area:1 / 1; }
-.network-caption [hidden] { display:block; visibility:hidden; }
+/* Both descriptions remain readable to assistive technology and reserve the same space. */
+.network-caption p { grid-area:1 / 1; transition:opacity .2s; }
+#network[data-flow=tasks] [data-caption=demos],
+#network[data-flow=demos] [data-caption=tasks] { opacity:0; pointer-events:none; user-select:none; }
 .network-art {
   width:100%; max-width:600px; margin:0 auto;
   background:radial-gradient(ellipse at 46% 44%,#13525f50,transparent 66%);
@@ -39,7 +44,7 @@
   color:white; font-size:clamp(12px,1.02vw,15px); font-weight:500; margin-top:6px;
 }
 .network-art figcaption span { display:flex; align-items:center; gap:7px; }
-.network-art .route-arrow { width:18px; color:#9db3c0; }
+.network-art .route-arrow { width:18px; color:var(--flow-color); }
 .world { display:block; width:100%; height:auto; stroke:none; overflow:visible; }
 .world .rail { stroke:currentColor; stroke-width:1.75; opacity:.49; }
 .world .place-icon { fill:#05121f; stroke:currentColor; stroke-width:2; }
@@ -48,22 +53,33 @@
 .world .packet { stroke:currentColor; }
 .world .trail { stroke-dasharray:10 140; stroke-width:5; opacity:.8; }
 .world .spark { stroke:#fff; stroke-dasharray:.2 149.8; stroke-width:6; }
+/* Each leg uses 20% of the cycle for travel and 5% for staggered starts. */
 .world .packet path {
-  animation:route-trip 4.8s linear infinite;
-  animation-delay:calc(var(--lag) - .7s);
+  animation:team-trip calc(var(--pass) * 2) linear infinite backwards;
+  animation-delay:calc(var(--pass) * var(--lag) / 30);
 }
-.world .players .packet path { animation-delay:calc(var(--lag) - 3.1s); }
-.world .hub-pulse { animation:hub-echo 2.4s ease-out infinite; }
-@keyframes route-trip {
-  0% { stroke-dashoffset:11; }
-  40%,100% { stroke-dashoffset:-101; }
+.world .players .packet path { animation-name:player-trip; }
+.world .hub-pulse { animation:hub-echo calc(var(--pass) / 2) ease-out infinite; }
+@keyframes team-trip {
+  0%,95%,100% { stroke-dashoffset:11; }
+  20%,75% { stroke-dashoffset:-101; }
+}
+@keyframes player-trip {
+  0%,25%,70%,100% { stroke-dashoffset:11; }
+  45%,50% { stroke-dashoffset:-101; }
 }
 @keyframes hub-echo {
   0% { r:41px; opacity:1; }
   70%,100% { r:73px; opacity:0; }
 }
-#network[data-flow=demos] .packet path { animation-direction:reverse; }
-#network:not(.in-view) .world * { animation-play-state:paused; }
+#network:not(.in-view) * { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) {
+  .motion-off #network .flow-status { visibility:hidden; height:0; margin:0; }
+  .motion-off #network .network-caption { gap:8px; }
+  .motion-off #network .network-caption p[data-caption] {
+    grid-area:auto; opacity:1; pointer-events:auto; user-select:auto; transition:none;
+  }
+}
 @media (max-width:1000px) {
   #network { gap:4%; }
   .network-art figcaption { gap:9px; }
@@ -74,7 +90,7 @@
   #network { grid-template-columns:1fr; gap:20px; margin-top:32px; }
   .network-copy h3 { font-size:clamp(23px,5.5vw,29px); }
   .network-caption { margin-top:12px; max-width:none; font-size:14px; }
-  .flow-options button { font-size:14px; }
+  .flow-status { margin-top:16px; font-size:14px; gap:11px; }
   .network-art { max-width:480px; }
   .network-art figcaption { font-size:12px; gap:clamp(5px,2.3vw,15px); }
   .network-art .world .place-icon, .network-art .hub-art {

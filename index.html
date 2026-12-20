@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="assets/v4/motion.css">
   <link rel="stylesheet" href="assets/v4/films.css?v=copy1">
   <link rel="stylesheet" href="assets/v4/brief.css?v=night1">
-  <link rel="stylesheet" href="assets/v4/network.css?v=night1">
+  <link rel="stylesheet" href="assets/v4/network.css?v=flow2">
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -177,17 +177,14 @@
         <div class="network-copy">
           <p class="eyebrow">Global task network</p>
           <h3 id="network-title">One task, players around the world</h3>
-          <div class="flow-options" role="group" aria-label="Map direction">
-            <button type="button" data-route="tasks" aria-pressed="true">
-              <span>Send tasks</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-            </button>
-            <button type="button" data-route="demos" aria-pressed="false">
-              <svg aria-hidden="true"><use href="#arrow"/></svg><span>Return data</span>
-            </button>
+          <div class="flow-status" aria-hidden="true">
+            <span class="outgoing">Sending tasks</span>
+            <span class="flow-track"><span class="flow-dot"></span></span>
+            <span class="incoming">Returning data</span>
           </div>
-          <div class="network-caption" aria-live="polite" aria-atomic="true">
+          <div class="network-caption">
             <p data-caption="tasks">Robotics companies and labs set the goal. I Am Robot brings the challenge to Quest players around the world.</p>
-            <p data-caption="demos" hidden>With player consent, the research build records each action. Robotics teams get successful demonstrations for training.</p>
+            <p data-caption="demos">With player consent, the research build records each action. Robotics teams get successful demonstrations for training.</p>
           </div>
         </div>
         <figure class="network-art">
@@ -374,7 +371,7 @@
 </dialog>
 
 <script src="assets/js/i18n-zh.js?v=copy1"></script>
-<script src="assets/v4/i18n-zh.js?v=copy1"></script>
+<script src="assets/v4/i18n-zh.js?v=flow2"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/v4/films.js?v=goal1"></script>
 <script src="assets/v4/home.js?v=copy1"></script>
@@ -382,6 +379,6 @@
 <script src="assets/v4/brief.js?v=copy1"></script>
 <script src="assets/v4/training.js?v=copy1"></script>
 <script src="assets/v4/motion.js?v=network1"></script>
-<script src="assets/v4/network.js"></script>
+<script src="assets/v4/network.js?v=flow2"></script>
 </body>
 </html>

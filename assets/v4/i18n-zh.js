@@ -134,9 +134,8 @@ Object.assign(window.I18N_ZH.strings, {
 Object.assign(window.I18N_ZH.strings, {
   'Global task network': '全球任务网络',
   'One task, players around the world': '让全球玩家挑战你的任务',
-  'Map direction': '切换地图上的流向',
-  'Send tasks': '分发任务',
-  'Return data': '回传示范',
+  'Sending tasks': '分发任务',
+  'Returning data': '回传示范',
   'Robotics companies and labs set the goal. I Am Robot brings the challenge to Quest players around the world.': '企业和实验室定目标，I Am Robot 把挑战发给世界各地的 Quest 玩家。',
   'With player consent, the research build records each action. Robotics teams get successful demonstrations for training.': '经玩家同意，研究版记录操作过程。机器人团队拿到成功示范，就能用来训练模型。',
   'Teams &amp; labs': '企业与实验室',
