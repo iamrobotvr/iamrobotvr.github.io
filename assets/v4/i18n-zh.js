@@ -81,7 +81,7 @@ Object.assign(window.I18N_ZH.strings, {
   'Can my lab publish a task in the game?': '实验室能把自己的任务放进游戏吗？',
   "Task publishing for robotics teams is coming soon. For now, you can tell us which task you'd like to study.": '团队自助发布任务的功能即将推出。现在可以先告诉我们，你想研究什么任务。',
   'What should your robot learn?': '想让机器人学会什么？',
-  'Tell us about the task, the robot and how you plan to use the data.': '来信说说你的任务、机器人型号，以及打算怎么用这些数据。',
+  'Tell us about the task, the robot and how you plan to use the data.': '告诉我们任务目标、机器人型号和数据用途。',
   'Quest demo': 'Quest 试玩',
   'Back to top': '回到顶部'
 });
@@ -133,4 +133,17 @@ Object.assign(window.I18N_ZH.strings, {
   'Unable to play this clip. Please close it and try again.': '短片暂时无法播放，请关闭后重试。',
   'Request a similar task': '提出类似任务',
   'Close': '关闭'
+});
+
+Object.assign(window.I18N_ZH.strings, {
+  'Global network · Illustration': '全球任务网络 · 示意图',
+  'One task, players around the world': '让全球玩家挑战你的任务',
+  'Map direction': '切换地图上的流向',
+  'Send tasks': '分发任务',
+  'Return demos': '回传示范',
+  'Robotics companies and labs worldwide propose tasks. I Am Robot turns them into challenges for Quest players around the globe.': '各地的机器人公司和实验室提出需求，I Am Robot 把任务做成关卡，分发给世界各地的 Quest 玩家。',
+  'With players’ consent, the research build records their actions. I Am Robot brings successful demonstrations back to robotics teams for training.': '经玩家同意，研究版会记录他们的操作。I Am Robot 把成功的示范交给机器人团队，用于训练模型。',
+  'Teams &amp; labs': '企业与实验室',
+  'Quest players': 'Quest 玩家',
+  'Illustration': '创意动画'
 });

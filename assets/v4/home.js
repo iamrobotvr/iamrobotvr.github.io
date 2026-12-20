@@ -172,7 +172,7 @@
   // Incoming bookmarks and the navigation on older research pages.
   const sections = new Map([
     ['#showcase','play'], ['#game','play'], ['#why','platform'], ['#how','platform'],
-    ['#network','platform'], ['#explainer','platform'], ['#glance','data'], ['#labs','data'],
+    ['#explainer','platform'], ['#glance','data'], ['#labs','data'],
     ['#missions','data'], ['#research','results'], ['#progress','results']
   ]);
   function route() {

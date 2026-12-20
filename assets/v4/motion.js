@@ -8,7 +8,7 @@
   const scrub = $('.sequence input'), chapters = [...document.querySelectorAll('.chapters button')];
   const game = $('#game-stage'), toggle = $('#clip-toggle');
   const options = [...document.querySelectorAll('#game-selector button')];
-  const loops = [...document.querySelectorAll('.hero video[data-loop]')];
+  const loops = [...document.querySelectorAll('video[data-loop]')];
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => preferences.matches || !!navigator.connection?.saveData;
   let motion = !reduced(), lastMotion;

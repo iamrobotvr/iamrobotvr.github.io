@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/v4/motion.css">
   <link rel="stylesheet" href="assets/v4/films.css">
   <link rel="stylesheet" href="assets/v4/brief.css">
+  <link rel="stylesheet" href="assets/v4/network.css">
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -173,6 +174,55 @@
         </div>
       </div>
       <p class="note">Tell us about a task by email. Self-service posting is coming soon. Only the research build records demonstrations.</p>
+      <section id="network" aria-labelledby="network-title" data-flow="tasks">
+        <div class="network-copy">
+          <p class="eyebrow">Global network · Illustration</p>
+          <h3 id="network-title">One task, players around the world</h3>
+          <div class="flow-options" role="group" aria-label="Map direction">
+            <button type="button" data-route="tasks" aria-pressed="true">
+              <span>Send tasks</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button type="button" data-route="demos" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#arrow"/></svg><span>Return demos</span>
+            </button>
+          </div>
+          <div class="network-caption" aria-live="polite" aria-atomic="true">
+            <p data-caption="tasks">Robotics companies and labs worldwide propose tasks. I Am Robot turns them into challenges for Quest players around the globe.</p>
+            <p data-caption="demos" hidden>With players’ consent, the research build records their actions. I Am Robot brings successful demonstrations back to robotics teams for training.</p>
+          </div>
+        </div>
+        <figure class="network-art">
+          <svg class="world" viewBox="0 -12 1000 404" aria-hidden="true" focusable="false">
+            <defs>
+              <symbol id="team-icon" viewBox="0 0 24 24">
+                <path d="M3 21h18M5 21V4h10v17m0-12h5v12M9 8h2m-2 4h2m-2 4h2"/>
+              </symbol>
+              <radialGradient id="hub-light">
+                <stop stop-color="#55f6dd" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#55f6dd" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <image href="assets/figures/world-dots.svg" width="1000" height="372.2" opacity=".79"/>
+            <g class="routes"></g>
+            <g class="places"></g>
+            <g transform="translate(434 179)" class="platform-hub">
+              <g class="hub-art">
+                <circle r="88" fill="url(#hub-light)"/>
+                <circle class="hub-pulse" r="40"/>
+                <circle r="40" fill="#081727" stroke="#8afbe0" stroke-width="2"/>
+                <image href="assets/brand/icon-64.png" x="-30" y="-30" width="60" height="60"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="team"><svg aria-hidden="true"><use href="#team-icon"/></svg><span>Teams &amp; labs</span></span>
+            <svg aria-hidden="true" class="route-arrow"><use href="#arrow"/></svg>
+            <span data-i18n-skip>I Am Robot</span>
+            <svg aria-hidden="true" class="route-arrow"><use href="#arrow"/></svg>
+            <span class="players"><svg aria-hidden="true"><use href="#headset"/></svg><span>Quest players</span></span>
+          </figcaption>
+        </figure>
+      </section>
     </div>
   </section>
 
@@ -288,11 +338,15 @@
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div>
+      <div class="contact-copy">
         <h2 id="contact-title">What should your robot learn?</h2>
         <p>Tell us about the task, the robot and how you plan to use the data.</p>
+        <a class="button" href="#request"><span>Request a task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <a class="button" href="#request"><span>Request a task</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      <div class="contact-art" aria-hidden="true">
+        <video muted loop playsinline preload="none" data-loop="assets/product/puppet-loop.mp4" poster="assets/product/puppet-loop-poster.jpg"></video>
+        <small>Illustration</small>
+      </div>
     </div>
   </section>
 </main>
@@ -323,13 +377,14 @@
 </dialog>
 
 <script src="assets/js/i18n-zh.js"></script>
-<script src="assets/v4/i18n-zh.js"></script>
+<script src="assets/v4/i18n-zh.js?v=network1"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/v4/films.js"></script>
-<script src="assets/v4/home.js"></script>
+<script src="assets/v4/home.js?v=network1"></script>
 <script src="assets/v4/catalog.js"></script>
 <script src="assets/v4/brief.js"></script>
 <script src="assets/v4/training.js"></script>
-<script src="assets/v4/motion.js"></script>
+<script src="assets/v4/motion.js?v=network1"></script>
+<script src="assets/v4/network.js"></script>
 </body>
 </html>
