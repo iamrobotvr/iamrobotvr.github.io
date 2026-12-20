@@ -22,13 +22,13 @@
   <link rel="icon" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/v4/palette.css">
-  <link rel="stylesheet" href="assets/v4/home.css?v=copy1">
+  <link rel="stylesheet" href="assets/v4/home.css?v=playpilot1">
   <link rel="stylesheet" href="assets/v4/catalog.css?v=night1">
   <link rel="stylesheet" href="assets/v4/training.css">
-  <link rel="stylesheet" href="assets/v4/motion.css">
+  <link rel="stylesheet" href="assets/v4/motion.css?v=playpilot1">
   <link rel="stylesheet" href="assets/v4/films.css?v=copy1">
-  <link rel="stylesheet" href="assets/v4/brief.css?v=night1">
-  <link rel="stylesheet" href="assets/v4/network.css?v=flow2">
+  <link rel="stylesheet" href="assets/v4/brief.css?v=playpilot1">
+  <link rel="stylesheet" href="assets/v4/network.css?v=playpilot1">
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -104,7 +104,7 @@
         </div>
         <div class="links">
           <a class="button blue" href="#request"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button outline" href="#play"><svg aria-hidden="true"><use href="#headset"/></svg><span>Free Quest demo</span></a>
+          <a class="button outline quest-install" href="download/#install"><svg aria-hidden="true"><use href="#headset"/></svg><span>Free Quest demo</span></a>
         </div>
         <button class="trailer-teaser" type="button" data-watch="V16" aria-haspopup="dialog" aria-labelledby="trailer-label trailer-length">
           <span class="teaser-art" aria-hidden="true">
@@ -124,10 +124,10 @@
     </div>
     <button type="button" class="lens" id="reveal">
       <span class="rank-art" aria-hidden="true">
-        <span class="rank-line"><svg><use href="#cup"/></svg><strong>Leaderboard</strong><svg><use href="#external"/></svg></span>
-        <span class="rank-line"><i></i><b>You</b><em></em></span>
-        <span class="rank-line"><i></i><b data-i18n-skip>AI</b><em></em></span>
-        <span class="rank-line"><i></i><b data-i18n-skip>AI</b><em></em></span>
+        <span class="rank-line"><svg><use href="#cup"/></svg><strong>Round results</strong><svg><use href="#external"/></svg></span>
+        <span class="rank-line"><i></i><b>You</b><em></em><span class="rank-score" data-i18n-skip>100%</span></span>
+        <span class="rank-line"><i></i><b data-i18n-skip>AI</b><em></em><span class="rank-score" data-i18n-skip>60%</span></span>
+        <span class="rank-line"><i></i><b data-i18n-skip>AI</b><em></em><span class="rank-score" data-i18n-skip>54%</span></span>
       </span>
       <span class="reticle" aria-hidden="true"></span><span id="lens-hint">See the scores</span>
     </button>
@@ -138,9 +138,12 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">I Am Robot · How it works</p>
-          <h2 id="platform-title">Turn robot tasks into high-score challenges</h2>
+          <h2 id="platform-title">Turn your robot task into a level players replay</h2>
         </div>
-        <div id="request"><a href="#request" class="button ink" aria-haspopup="dialog"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <div id="request">
+          <a href="#request" class="button ink" aria-haspopup="dialog"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="#contact"><span>How pilots work</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
       <div class="sequence">
         <div class="player">
@@ -227,17 +230,17 @@
       <div class="showcase">
         <div class="chapter">
           <p class="eyebrow">Play on Meta Quest</p>
-          <h2 id="play-title">One more round?</h2>
-          <p class="body-copy">Use your hands to control the robot on Quest. Beat the AI score, earn medals and spend your coins on a new look for Coach Ducky.</p>
+          <h2 id="play-title">Can you beat AI on this level?</h2>
+          <p class="body-copy">Pinch to grab the bottle. Set it upright on the cabinet and let go. Beat the AI score, win medals and spend your coins on gear for Ducky.</p>
           <div class="links">
-            <a class="button blue" href="download/"><svg aria-hidden="true"><use href="#headset"/></svg><span>Free demo</span></a>
+            <a class="button blue quest-install" href="download/#install"><svg aria-hidden="true"><use href="#headset"/></svg><span>Play free on Quest</span></a>
             <button type="button" class="text-link" id="trailer" data-watch="V15" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play-icon"/></svg><span>Watch trailer</span></button>
           </div>
-          <p class="note">The free demo does not record robot demonstrations.</p>
+          <p class="note">No PC needed. The free demo does not record robot demonstrations.</p>
         </div>
         <div class="player" role="group" aria-labelledby="clip-title">
           <div class="screen">
-            <video id="game-stage" aria-hidden="true" playsinline muted preload="none" poster="assets/v4/films/v12.webp"></video>
+            <video id="game-stage" aria-hidden="true" playsinline muted preload="none" poster="assets/v4/films/v12.webp?v=score1"></video>
             <button type="button" class="open-clip" aria-haspopup="dialog" aria-label="Open clip in player"><svg aria-hidden="true"><use href="#expand"/></svg></button>
           </div>
           <div class="player-bar" data-i18n-skip>
@@ -265,7 +268,7 @@
         <h2 id="results-title">Train robots directly on player demonstrations</h2>
         <p class="body-copy">The research build captures camera views, robot states and actions in sync at 20 Hz. Load the successful runs in LeRobot v3 for imitation learning.</p>
         <div class="links">
-          <a class="text-link" href="#data"><span>Get the datasets</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="data/#samples"><span>Try 7 sample runs</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="text-link" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener"><span>Read the paper</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -298,7 +301,7 @@
       <div id="examples" class="examples" aria-live="polite"></div>
       <div class="data-actions">
         <a class="button blue" id="hub" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener"><span>Get LIBERO on Hugging Face</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a class="text-link" href="data/#samples"><span>Data samples</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="text-link" href="data/#samples"><span>Explore 7 samples</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="text-link" href="data/"><span>Format and quickstart</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <p class="note">Selected successful demonstrations · CC BY-NC 4.0 · Noncommercial use with attribution</p>
@@ -322,11 +325,11 @@
       </details>
       <details>
         <summary>Can my company use the public data commercially?</summary>
-        <p>The public datasets use a noncommercial license (CC BY-NC 4.0). For commercial use, <a href="#request">contact the team</a> first.</p>
+        <p>The public datasets are for noncommercial use under CC BY-NC 4.0. For <a href="#request">custom data</a>, we agree on commercial training rights with your team before the pilot.</p>
       </details>
       <details>
         <summary>How can my team request a custom task?</summary>
-        <p>Send us your <a href="#request">task and success criteria</a> by email. Self-service task posting is coming soon.</p>
+        <p>Describe your <a href="#request">robot task</a> and send the email draft. We work with you to define success and review a pilot batch. Self-service task posting is coming soon.</p>
       </details>
     </div>
   </section>
@@ -334,9 +337,17 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-copy">
-        <h2 id="contact-title">What should your robot learn?</h2>
-        <p>Describe the task, your robot and what counts as success.</p>
-        <a class="button" href="#request"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="eyebrow">For robotics teams</div>
+        <h2 id="contact-title">Start with a pilot batch</h2>
+        <ol class="pilot-steps">
+          <li><strong>Define the task</strong><span>Share your MuJoCo environment, robot and reset conditions. Together we define success.</span></li>
+          <li><strong>Review the first batch</strong><span>We turn the task into a Quest challenge. Check the first runs for success, camera coverage and complete action data.</span></li>
+          <li><strong>Scale up</strong><span>Once you approve the samples, we collect the agreed number of demonstrations in your chosen format.</span></li>
+        </ol>
+        <div class="links">
+          <a class="button" href="#request" aria-haspopup="dialog"><span>Request a pilot</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="data/#samples"><span>Explore 7 samples</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
       <div class="contact-art" aria-hidden="true">
         <video muted loop playsinline preload="none" data-loop="assets/product/puppet-loop.mp4" poster="assets/product/puppet-loop-poster.jpg"></video>
@@ -349,7 +360,7 @@
   <a href="mailto:hi@cosmicflow.world" data-i18n-skip>hi@cosmicflow.world</a>
   <a href="data/#research">Research</a>
   <a href="press/">Media kit</a>
-  <a href="download/">Quest demo</a>
+  <a href="download/#install">Quest demo</a>
   <a class="up" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </footer>
 
@@ -371,14 +382,14 @@
 </dialog>
 
 <script src="assets/js/i18n-zh.js?v=copy1"></script>
-<script src="assets/v4/i18n-zh.js?v=flow2"></script>
+<script src="assets/v4/i18n-zh.js?v=playpilot1"></script>
 <script src="assets/js/i18n.js"></script>
-<script src="assets/v4/films.js?v=goal1"></script>
-<script src="assets/v4/home.js?v=copy1"></script>
+<script src="assets/v4/films.js?v=playpilot1"></script>
+<script src="assets/v4/home.js?v=playpilot1"></script>
 <script src="assets/v4/catalog.js"></script>
-<script src="assets/v4/brief.js?v=copy1"></script>
+<script src="assets/v4/brief.js?v=playpilot1"></script>
 <script src="assets/v4/training.js?v=copy1"></script>
-<script src="assets/v4/motion.js?v=network1"></script>
+<script src="assets/v4/motion.js?v=playpilot1"></script>
 <script src="assets/v4/network.js?v=flow2"></script>
 </body>
 </html>

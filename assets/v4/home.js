@@ -33,14 +33,14 @@
   });
   matchMedia('(min-width: 901px)').addEventListener('change', () => toggleMenu(false));
 
-  // The player and miniature leaderboard are illustrations. The scoreboard and workshop use local Quest store clips.
+  // The miniature scoreboard shows the final top three scores from the V12 round.
   const hero = $('.hero');
   const copy = $('#story-copy');
   const views = [
     ['I Am Robot · VR training platform', 'Players compete.', 'Robots learn.',
       'We turn your robot task into a Quest challenge. Players keep coming back to win medals and climb the leaderboard. You get demonstrations ready for training.', 'See the scores'],
-    ['Global leaderboard', 'One more try.', 'Can you beat AI?',
-      'Beat the AI score. Then see how far you can climb on the global leaderboard.', 'Visit the workshop'],
+    ['Round results', 'One more try.', 'Can you beat AI?',
+      'Stand the bottle on the cabinet. Can you take the top spot on the scoreboard?', 'Visit the workshop'],
     ['Ducky’s workshop', 'Earn coins.', 'Style Ducky.',
       'Spend your coins on new parts for Coach Ducky. Pick a look and take it into the next round.', 'How it works']
   ];
@@ -172,7 +172,7 @@
   // Incoming bookmarks and the navigation on older research pages.
   const sections = new Map([
     ['#showcase','play'], ['#game','play'], ['#why','platform'], ['#how','platform'],
-    ['#explainer','platform'], ['#glance','data'], ['#labs','data'],
+    ['#explainer','platform'], ['#glance','data'], ['#labs','contact'],
     ['#missions','data'], ['#research','results'], ['#progress','results']
   ]);
   function route() {

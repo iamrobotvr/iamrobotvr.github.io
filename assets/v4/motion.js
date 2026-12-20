@@ -116,8 +116,10 @@
     button.prepend(img);
     button.addEventListener('click',()=>{
       enabled.set(game,true);
-      if (button.dataset.slot === current.id) sync();
-      else select(button.dataset.slot);
+      if (button.dataset.slot === current.id) {
+        game.currentTime = 0;
+        sync();
+      } else select(button.dataset.slot);
     });
     button.addEventListener('keydown',e=>{
       if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;

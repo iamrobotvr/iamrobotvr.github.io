@@ -30,7 +30,7 @@
   var STORE = 'https://www.meta.com/s/296noXm9v6';            /* Meta Quest test channel */
   var DEMO = ROOT + 'download/';
   var MAIL = 'hi@cosmicflow.world';
-  var PILOT = 'https://iamrobot.world/#apply';
+  var PILOT = ROOT + './#request';
   function logo(home, cls) {
     return '<a class="logo' + (cls || '') + '" href="' + home + '" aria-label="I Am Robot home"><img class="logo-icon" src="' + ROOT + 'assets/brand/icon-64.png?v=20261219" alt="" width="28" height="28"><img class="logo-word" src="' + ROOT + 'assets/brand/wordmark-ink.png?v=20261215" alt="I Am Robot" width="616" height="56"></a>';
   }
@@ -77,7 +77,7 @@
       '<div><h4>For teams</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'data/">Data</a><a href="' + ROOT + 'samples/">Data samples</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
       '<div><h4>Research</h4><a href="' + ROOT + 'research/">Research overview</a><a href="' + ROOT + 'results/">Per-task results</a><a href="' + ROOT + 'research/robojackvr/">RoboJackVR paper</a><a href="' + ROOT + 'research/robojackvr/#bibtex">Citation</a><a href="' + ROOT + 'v1/">Previous homepage</a></div>' +
       '<div><h4>Press</h4><a href="' + ROOT + 'press/">Media kit</a></div>' +
-      '<div><h4>Contact</h4><a href="mailto:' + MAIL + '">' + MAIL + '</a><a href="' + PILOT + '" target="_blank" rel="noopener">Discuss a data collection pilot</a><a href="mailto:' + MAIL + '?subject=I%20Am%20Robot%20investor%20inquiry">Investor inquiries</a></div>' +
+      '<div><h4>Contact</h4><a href="mailto:' + MAIL + '">' + MAIL + '</a><a href="' + PILOT + '">Discuss a data collection pilot</a><a href="mailto:' + MAIL + '?subject=I%20Am%20Robot%20investor%20inquiry">Investor inquiries</a></div>' +
       '</div>' +
       '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. Meta Quest is a trademark of Meta Platforms, Inc.</div>';
   }

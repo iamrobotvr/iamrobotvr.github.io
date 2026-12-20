@@ -65,6 +65,13 @@ html:has(#task-brief[open]) { overflow: hidden; }
   border: 1px solid var(--edge);
   border-radius: 50%;
 }
+#task-brief #brief-process {
+  color: var(--hint);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 21px;
+  text-wrap: pretty;
+}
 #task-brief label, #task-brief .brief-label {
   display: block;
   margin: 17px 0 7px;
@@ -75,6 +82,39 @@ html:has(#task-brief[open]) { overflow: hidden; }
 #task-brief .brief-label label { margin: 0; }
 #task-brief [data-fill] { color: var(--link); font-size: 13px; }
 #task-brief [data-fill]::before { content: '+ '; }
+#task-brief details { margin-top: 5px; border-bottom: 1px solid var(--edge); }
+#task-brief summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  min-height: 46px;
+  color: var(--hint);
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+#task-brief summary::-webkit-details-marker { display: none; }
+#task-brief summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--link);
+  border-bottom: 2px solid var(--link);
+  transform: rotate(45deg);
+  margin: 0 5px 4px;
+}
+#task-brief details[open] { padding-bottom: 17px; }
+#task-brief details[open] summary, #task-brief summary:hover { color: var(--link); }
+#task-brief details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+#task-brief .brief-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+#task-brief .brief-pair label { margin-top: 0; }
 #task-brief :is(input, textarea) {
   display: block;
   width: 100%;
@@ -122,4 +162,7 @@ html:has(#task-brief[open]) { overflow: hidden; }
   #task-brief .brief-label { gap: 4px 8px; }
   #task-brief .brief-actions > * { font-size: 14px; padding-inline: 8px; }
   #task-brief .brief-contact { font-size: 13px; }
+}
+@media (max-width: 374px) {
+  #task-brief .brief-pair { grid-template-columns: 1fr; }
 }

@@ -112,21 +112,34 @@
 .contact .wrap { position:relative; min-height:clamp(328px,28vw,420px); gap:0; align-items:center; flex-direction:row; }
 .contact-copy { position:relative; z-index:1; padding:52px 0; width:55%; }
 .contact-copy h2 { text-wrap:balance; }
-.contact-copy p { color:var(--muted); max-width:48ch; text-wrap:pretty; }
-.contact .button { margin-top:28px; background:var(--mint); }
+.pilot-steps { list-style:none; padding:0; margin:28px 0; display:grid; gap:18px; max-width:62ch; counter-reset:step; }
+.pilot-steps li { display:grid; grid-template-columns:2.2em 1fr; gap:2px 12px; align-items:baseline; counter-increment:step; }
+.pilot-steps li::before {
+  content:counter(step,decimal-leading-zero); grid-row:span 2; align-self:start;
+  font:600 14px/32px var(--mono); text-align:center; color:var(--mint);
+  border-radius:50%; border:1px solid #78f6cf57; background:#4cdbaa0d;
+}
+.pilot-steps strong { font-size:18px; line-height:1.6; }
+.pilot-steps span { color:var(--muted); text-wrap:pretty; }
+.contact .links { gap:8px 22px; }
+.contact .text-link { color:var(--mint); }
+.contact .button { background:var(--mint); }
 .contact .button:hover { background:#acfbe0; }
 .contact-art { position:absolute; inset:0; pointer-events:none; }
 .contact-art video {
-  position:absolute; left:77%; top:0; transform:translateX(-72%);
-  height:100%; width:auto; aspect-ratio:16/9;
+  position:absolute; left:77%; top:50%; transform:translate(-72%,-50%);
+  height:min(100%,34vw,560px); width:auto; aspect-ratio:16/9;
   mix-blend-mode:lighten;
   mask-image:linear-gradient(90deg, transparent 20%, black 55%, black 91%, transparent);
 }
 @media (max-width:740px) {
   .contact .wrap { flex-direction:column; align-items:stretch; }
   .contact-copy { width:auto; padding:42px 0 0; }
-  .contact-copy p { margin-top:12px; }
-  .contact .button { margin-top:20px; min-height:46px; font-size:14px; }
+  .pilot-steps { margin:22px 0; font-size:15px; }
+  .pilot-steps strong { font-size:17px; }
+  .contact .links { column-gap:14px; }
+  .contact .button, .contact .text-link { min-height:46px; font-size:14px; gap:6px; }
+  .contact .button { padding-inline:14px; }
   .contact-art { position:relative; height:clamp(216px,64vw,300px); margin-top:14px; }
-  .contact-art video { left:50%; mask-image:linear-gradient(0deg,black 93%,transparent); }
+  .contact-art video { left:50%; height:100%; mask-image:linear-gradient(0deg,black 93%,transparent); }
 }

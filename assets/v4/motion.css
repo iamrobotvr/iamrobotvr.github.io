@@ -26,13 +26,13 @@
   94%,100% { stroke-dasharray:100 0; opacity:0; }
 }
 .hero[data-view="0"] .rank-line:nth-child(2) em::before {
-  animation:chase 7.2s ease-in-out infinite; transform-origin:left;
+  background-size:240% 100%;
+  background-image:linear-gradient(100deg,#31dcc2 24%,#9effe0 42%,white 50%,#9effe0 58%,#31dcc2 76%);
+  animation:chase 7.2s ease-in-out infinite;
 }
 @keyframes chase {
-  0%,100% { transform:scaleX(.63); }
-  24% { transform:scaleX(.79); }
-  49% { transform:scaleX(.88); }
-  70%,92% { transform:scaleX(1); filter:brightness(1.24); }
+  0%,48% { background-position:100% 0; }
+  73%,100% { background-position:0 0; }
 }
 .hero[data-view="0"] .rank-line:first-child svg:first-child {
   animation:trophy 7.2s cubic-bezier(.2,.8,.15,1) infinite;

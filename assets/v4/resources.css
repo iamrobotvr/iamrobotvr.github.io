@@ -80,26 +80,36 @@ a[data-down]::after { content: "↓"; }
 body[data-page="press"] .res-art { width: 58%; }
 body[data-page="press"] .res-intro { width: 49%; }
 .res-band { background: radial-gradient(ellipse at 86% 45%, #103047, transparent 65%), var(--surface); }
-.res-choice { display: flex; flex-direction: column; align-items: start; gap: 16px; }
-.res-choice .links { margin-top: auto; padding-top: 12px; }
-.res-choice p:not(.note) { color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 52ch; }
-.res-choice h2 { font-size: clamp(30px, 2.65vw, 42px); }
-.res-choice > strong { color: var(--mint); font: 600 13px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
-.res-choice .note { background: var(--raised); border-radius: 5px; width: fit-content; padding: 4px 11px; }
+/* Quest installation */
+body[data-page="download"] #install { scroll-margin-top: 78px; }
+body[data-page="download"] .res-help h2 { font-size: clamp(24px, 2vw, 32px); }
+.quest-steps { list-style: none; padding: 0; margin: 24px 0; max-width: 52ch; }
+.quest-steps li { position: relative; padding-left: 36px; color: #d3dfec; text-wrap: pretty; }
+.quest-steps li + li { margin-top: 12px; }
+.quest-steps li::before {
+  content: counter(list-item); position: absolute; left: 0; width: 24px; text-align: center;
+  font: 600 13px/24px var(--mono); color: var(--mint); background: #81f5d31a; border-radius: 50%;
+}
+.quest-steps b { color: white; }
+body[data-page="download"] .res-intro .note { margin-top: 16px; }
+.usb-install .res-instructions { padding: 8px 0 48px; }
+.usb-install .res-choice > strong { color: var(--mint); font: 600 13px var(--mono); letter-spacing: .05em; }
+.usb-install .res-choice p:not(.note) { color: var(--muted); font-size: 16px; line-height: 1.65; margin-top: 14px; }
+.usb-install .links { margin: 20px 0; }
 .res-instructions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 9%; }
 .res-instructions p + p { margin-top: 14px; }
 .res-instructions details { border-top: 1px solid var(--edge); }
 .res-instructions details:last-child { border-bottom: 1px solid var(--edge); }
-.res-instructions summary { display: flex; cursor: pointer; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 550; padding: 21px 0; gap: 12px; }
-.res-instructions summary:hover, .res-instructions details[open] summary { color: var(--mint); }
-.res-instructions summary::-webkit-details-marker { display: none; }
-.res-instructions summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--mint); }
-.res-instructions details[open] summary::after { content: "−"; }
+.res-instructions summary, .usb-install > summary { display: flex; cursor: pointer; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 550; padding: 21px 0; gap: 12px; }
+.usb-install summary:hover, .usb-install details[open] summary, .usb-install[open] > summary { color: var(--mint); }
+.usb-install summary::-webkit-details-marker { display: none; }
+.usb-install summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--mint); }
+.usb-install details[open] summary::after, .usb-install[open] > summary::after { content: "−"; }
 .res-instructions details > :last-child { margin-bottom: 24px; }
 .res-instructions ol { margin: 0; padding-left: 20px; }
 .res-instructions li { padding-left: 6px; margin-bottom: 12px; line-height: 1.65; }
 .res-instructions li::marker { color: var(--mint); font-weight: 600; }
-.res-instructions a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+.res-instructions p a, .res-instructions li a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
 .res-instructions code, .res-instructions pre { font: 14px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .res-instructions pre { margin-top: 8px; border-radius: 6px; padding: 12px; background: var(--deep); }
 .res-instructions .res-hash { margin: 10px 0 16px; border-top: 1px solid var(--edge); padding-top: 18px; }
@@ -169,10 +179,8 @@ body[data-page="press"] .res-intro { width: 49%; }
   .res-art, body[data-page="press"] .res-art { width: 100%; top: auto; height: min(60vw, 360px); mask-image: linear-gradient(transparent, #000 38%); }
   .res-intro, body[data-page="press"] .res-intro { width: 100%; }
   .res-intro .links { margin-top: 20px; }
-  .res-choice + .res-choice { padding-top: 30px; border-top: 1px solid var(--edge); }
-  .res-choice .links { padding-top: 2px; }
-  .res-choice { gap: 12px; }
-  .res-choice p:not(.note) { font-size: 16px; }
+  .quest-steps { margin: 16px 0; font-size: 15px; }
+  .quest-steps li { padding-left: 32px; }
   .res-groups { gap: 28px; }
   .res-index { gap: 12px 22px; font-size: 14px; }
   .res-grid { gap: 24px 14px; }
@@ -192,7 +200,10 @@ body[data-page="press"] .res-intro { width: 49%; }
   .res-intro .button { padding-inline: 16px; min-height: 46px; }
   .res-index { gap: 10px 14px; }
   .res-instructions code, .res-instructions pre { font-size: 13px; }
-  .res-instructions summary { font-size: 18px; }
+  .usb-install summary { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  body[data-page="download"] .res-brand img:last-child { width: 108px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
