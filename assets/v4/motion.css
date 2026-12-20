@@ -1,0 +1,150 @@
+/* Traces are in the original still's coordinates. The artwork and SVG scale together. */
+.signal { position:absolute; inset:0; width:100%; height:100%; color:#87fff4; stroke-width:2.6; }
+.signal g { transform-box:fill-box; }
+.signal circle { transform-origin:center; transform-box:fill-box; }
+.from-hand circle { animation:ping 3.6s ease-out infinite; }
+.at-grip circle { animation:ping 3.6s .98s ease-out infinite; }
+.transfer { filter:drop-shadow(0 0 7px #46ffff); }
+.transfer path { stroke:#eeffff; stroke-width:5; stroke-dasharray:11 110; animation:pulse 3.6s ease-in-out infinite; }
+.at-grip path { animation:lock 3.6s ease-in-out infinite; }
+.drop-target { stroke:#8ffff8; stroke-width:2; animation:target 3.6s ease-in-out infinite; filter:drop-shadow(0 0 9px #0ff); }
+@keyframes pulse {
+  0%,8% { stroke-dashoffset:12; opacity:0; }
+  13%,32% { opacity:1; }
+  41%,100% { stroke-dashoffset:-101; opacity:0; }
+}
+@keyframes ping {
+  0% { transform:scale(.45); opacity:.2; }
+  6% { opacity:.97; }
+  33%,100% { transform:scale(2.1); opacity:0; }
+}
+@keyframes lock { 0%,27%,72%,100% { opacity:0; } 38%,50% { opacity:1; } }
+@keyframes target {
+  0%,40% { stroke-dasharray:0 100; opacity:0; }
+  47% { opacity:.94; }
+  71% { stroke-dasharray:100 0; opacity:.8; }
+  94%,100% { stroke-dasharray:100 0; opacity:0; }
+}
+.hero[data-view="0"] .rank-line:nth-child(2) em::before {
+  animation:chase 7.2s ease-in-out infinite; transform-origin:left;
+}
+@keyframes chase {
+  0%,100% { transform:scaleX(.63); }
+  24% { transform:scaleX(.79); }
+  49% { transform:scaleX(.88); }
+  70%,92% { transform:scaleX(1); filter:brightness(1.24); }
+}
+.hero[data-view="0"] .rank-line:first-child svg:first-child {
+  animation:trophy 7.2s cubic-bezier(.2,.8,.15,1) infinite;
+}
+@keyframes trophy {
+  0%,69%,94%,100% { transform:none; }
+  76% { transform:scale(1.25) rotate(-12deg); filter:drop-shadow(0 0 4px gold); }
+  83% { transform:rotate(5deg); }
+}
+.hero:not([data-view="0"]) .signal { display:none; }
+.motion-off .signal { visibility:hidden; }
+.motion-off *, .motion-off *::before, .motion-off *::after,
+.hero.offscreen *, .hero.offscreen *::before { animation-play-state:paused!important; }
+.motion-control, .open-clip {
+  display:grid; place-items:center; width:38px; height:38px; flex:none;
+  color:white; border:1px solid #ffffff47; background:#08142055; border-radius:50%;
+}
+.motion-control svg, .open-clip svg { width:18px; height:18px; }
+.motion-control:hover,.open-clip:hover { background:#092c34; color:var(--mint); border-color:var(--mint); }
+.actions .motion-control { margin-right:-8px; }
+.trailer-teaser {
+  position:absolute; bottom:33px; right:80px; display:grid; grid-template-columns:auto auto;
+  align-items:center; gap:0 15px; font-size:15px; text-align:left; z-index:1;
+}
+.teaser-art {
+  grid-row:span 2; display:grid; place-items:center; position:relative;
+  width:clamp(98px,9vw,152px); aspect-ratio:2.1; border-radius:8px; overflow:hidden;
+  border:1px solid #f4ffff59; transition:border-color .25s;
+}
+.teaser-art video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.teaser-art svg { position:relative; padding:7px; width:33px; height:33px; border-radius:50%; background:#01111cca; transition:transform .25s; }
+.trailer-teaser span:nth-child(2) { align-self:end; }
+.trailer-teaser time { align-self:start; font:13px/1.7 var(--mono); color:#c7d7e0; }
+.trailer-teaser:hover .teaser-art { border-color:var(--mint); }
+.trailer-teaser:hover svg { transform:scale(1.12); }
+/* Quest highlights */
+.play { background:radial-gradient(ellipse at 72% 39%,#143541,transparent 63%),#07121f; }
+.showcase { display:grid; grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr); align-items:center; gap:5.5%; }
+.play .chapter { padding-block:12px; }
+.play .text-link svg { width:17px; height:17px; }
+.player { overflow:hidden; background:#030911; border-radius:14px; box-shadow:0 12px 60px #02060e55; border:1px solid #b4ffeb33; }
+.screen { isolation:isolate; position:relative; overflow:hidden; aspect-ratio:16/9; }
+#game-stage { display:block; width:100%; height:100%; object-fit:contain; }
+.open-clip { position:absolute; top:14px; right:14px; background:#04121ec9; }
+.player-bar { display:flex; align-items:center; gap:16px; min-height:60px; padding:0 22px 0 10px; }
+.player-bar strong { font-size:15px; font-weight:500; }
+#clip-toggle { display:grid; place-items:center; width:42px; height:44px; }
+.playback-track { flex:1; height:3px; border-radius:2px; background:#73879a50; }
+.playback-track i { display:block; height:100%; transform-origin:left; background:var(--mint); box-shadow:0 0 9px #65ffcc66; }
+#game-selector { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(8px,1.25vw,22px); margin-top:clamp(26px,3.7vw,56px); }
+#game-selector button { display:grid; gap:12px; text-align:left; color:#adbdcc; font-weight:500; }
+#game-selector img { width:100%; aspect-ratio:2.35; object-fit:cover; opacity:.62; border-radius:8px; transition:opacity .26s; }
+#game-selector button:is(:hover,[aria-pressed=true]) { color:var(--mint); }
+#game-selector button:is(:hover,[aria-pressed=true]) img { opacity:1; }
+#game-selector button[aria-pressed=true] img { outline:2px solid var(--mint); outline-offset:3px; }
+#game-selector button[data-slot="V12"] img { object-position:58% center; }
+#cinema { width:min(1120px,94vw,149dvh); max-width:none; color:white; background:#071321; border:1px solid #3c515f; padding:0; border-radius:15px; }
+#cinema::backdrop { background:#010711dc; backdrop-filter:blur(10px); }
+#cinema .dialog-head { gap:18px; }
+#film-title { font-size:20px; letter-spacing:-.01em; }
+#cinema .close { flex:none; background:#132536; }
+#cinema .close:hover { color:var(--mint); }
+#cinema video { display:block; width:100%; max-height:calc(100dvh - 104px); background:#000; }
+#results { background:#0b121c; }
+.lang-zh #results-title { white-space:pre-line; }
+@media(max-width:1120px) {
+  .actions { gap:14px; }
+  #navigation { gap:17px; }
+  .actions .motion-control { margin-right:0; }
+  .directions { gap:16px; }
+  .directions button { width:18.5%; }
+  .trailer-teaser { right:70px; bottom:39px; gap:0 10px; }
+  .showcase { gap:4%; }
+  .player-bar { gap:10px; }
+}
+@media(max-width:940px) {
+  .showcase { grid-template-columns:1fr; gap:24px; }
+  .play .chapter { padding:0; }
+  .trailer-teaser { font-size:14px; }
+  .teaser-art { width:86px; }
+  .directions button { gap:7px; font-size:14px; }
+}
+@media(max-width:740px) {
+  .trailer-teaser { position:static; float:right; margin-top:15px; font-size:13px; gap:0 9px; }
+  .trailer-teaser time { font-size:11px; }
+  .teaser-art { width:73px; aspect-ratio:1.85; }
+  .teaser-art svg { width:25px; height:25px; padding:5px; }
+  .hero .data-jump { margin-top:16px; min-height:39px; }
+  .directions { clear:both; width:100%; margin-top:22px; }
+  .directions button { font-size:13px; }
+  #game-selector { gap:9px; }
+  #game-selector button { gap:9px; font-size:12px; text-align:center; }
+  #game-selector img { aspect-ratio:1.28; border-radius:5px; }
+  #game-selector button[aria-pressed=true] img { outline-offset:1px; }
+  .open-clip { top:8px; right:8px; width:34px; height:34px; }
+  .player-bar { min-height:48px; gap:8px; padding:0 12px 0 3px; }
+  #clip-toggle { width:33px; }
+  .player-bar strong { font-size:13px; }
+  #film-title { font-size:16px; }
+  #cinema .dialog-head { gap:8px; padding:6px 10px; }
+  #cinema .close { width:34px; height:34px; }
+}
+@media(max-width:375px) {
+  .brand { gap:6px; }
+  .actions { gap:6px; }
+  .teaser-art { width:50px; aspect-ratio:1.3; }
+  .trailer-teaser { font-size:12px; gap:5px; }
+  .hero .data-jump { font-size:12px; }
+  .directions button { font-size:12px; }
+  #game-selector button { font-size:11px; }
+  #game-selector { gap:7px; }
+  .player-bar { gap:5px; }
+  #cinema .dialog-head { padding-inline:7px; }
+  #film-title { font-size:14px; }
+}

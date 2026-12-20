@@ -1,0 +1,83 @@
+.data-intro, .data-pair {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.data-intro { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+.data-intro h1 { font-size: clamp(45px, 4.4vw, 68px); }
+.lang-zh .data-intro h1 { font-size: clamp(38px, 4.1vw, 64px); }
+.demo-view {
+  display: block;
+  background: #101f32;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #34465a;
+  box-shadow: 0 22px 60px #02081280;
+}
+.demo-view img { height: auto; width: 100%; }
+.demo-view:hover { border-color: var(--mint); }
+.demo-play { display: flex; align-items: center; gap: 12px; padding: 15px 19px; font-weight: 550; }
+.demo-play::before { content: ""; border-left: 12px solid var(--mint); border-block: 8px solid transparent; }
+.demo-play time { margin-left: auto; font: 14px var(--mono); color: var(--mint); }
+
+.data-pair .links { margin-top: 22px; }
+.data-pair .note, #quickstart .text-link { margin-top: 16px; }
+#research { border-top: 1px solid var(--line); }
+.checksum { margin-top: 14px; font-size: 14px; }
+.checksum summary, .features summary { color: var(--blue); font-weight: 550; cursor: pointer; padding-block: 10px; }
+.checksum code { display: block; font: 14px/1.6 var(--mono); overflow-wrap: anywhere; color: var(--body); }
+.data-code { border-radius: 12px; background: var(--navy); color: #edf6ff; }
+.data-code > div { display: flex; align-items: center; justify-content: space-between; padding-inline: 24px; border-bottom: 1px solid #283443; font-size: 14px; }
+.data-code > div span { color: #b7cadb; font: 13px var(--mono); }
+.data-code button { color: var(--mint); min-height: 48px; font-weight: 550; }
+.data-code button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.data-code pre { padding: 22px 24px 26px; font: 14px/1.72 var(--mono); overflow-x: auto; }
+.data-code pre b { color: var(--mint); font-weight: 400; }
+.data-code pre span { color: #9bc5ff; }
+
+.dataset-heading { display: flex; justify-content: space-between; align-items: end; gap: 8px 22px; flex-wrap: wrap; }
+.dataset-heading + p { margin: 14px 0 32px; }
+.dataset-row {
+  display: grid;
+  grid-template-columns: 108px 1.1fr 2fr max-content;
+  gap: clamp(16px, 3.3vw, 52px);
+  align-items: center;
+  border-top: 1px solid #cfd6d4;
+  padding-block: 22px;
+}
+.dataset-row img { width: 100%; height: auto; border-radius: 8px; }
+.dataset-row p { margin-top: 6px; font-size: 15px; }
+.dataset-row dl { display: grid; grid-template-columns: 1fr .85fr 1.2fr; column-gap: 12px; }
+.dataset-row dt { font-size: 14px; color: var(--body); }
+.dataset-row dd { font-variant-numeric: tabular-nums; font-size: clamp(25px, 2.15vw, 34px); letter-spacing: -.025em; line-height: 1.35; }
+.features { border-top: 1px solid #cfd6d4; padding-top: 10px; }
+.features table { margin: 16px 0; width: 100%; border-collapse: collapse; text-align: left; }
+.features th, .features td { border-bottom: 1px solid #d2dad7; padding: 14px 10px; }
+.features th { font-weight: 550; }
+.features tbody th { font: 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+
+@media (max-width: 960px) {
+  .data-intro h1 { font-size: 40px; }
+  .data-intro .links { gap: 8px 12px; }
+  .dataset-row { grid-template-columns: 82px 1fr 1.8fr max-content; gap: 18px; }
+}
+@media (max-width: 845px) {
+  .data-intro, .data-pair { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .data-intro .links { margin-top: 20px; }
+  .data-intro h1 { font-size: clamp(36px, 10vw, 56px); }
+  .lang-zh .data-intro h1 { font-size: clamp(32px, 10.8vw, 56px); }
+  .dataset-row { grid-template-columns: 78px 1fr; gap: 16px; padding-block: 22px 14px; }
+  .dataset-row :is(dl, a) { grid-column: 1/-1; }
+  .dataset-row dl { grid-template-columns: 1.1fr .8fr 1fr; }
+}
+@media (max-width: 540px) {
+  .data-intro :is(.button, .text-link) { font-size: 14px; }
+  .data-intro .button { padding-inline: 16px; }
+  .demo-play { padding: 13px 14px; font-size: 14px; }
+  .data-code pre { font-size: 13px; padding: 18px 16px; }
+  .data-code > div { padding-inline: 16px; }
+  .features table { font-size: 14px; table-layout: fixed; }
+  .features th, .features td { padding: 12px 3px; }
+  .features tbody th { font-size: 12px; }
+}
