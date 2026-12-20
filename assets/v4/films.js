@@ -25,13 +25,14 @@ window.IARFilms = (() => {
     const [seconds,title,description] = byId[id];
     const translated = ['V01','V02','V03','V16'].includes(id);
     const square = id >= 'V04' && id <= 'V09';
+    const version = id === 'V16' ? '?v=goal1' : '';
     const base = id === 'V16' ? 'assets/v4/v16/platform-' + lang() :
       id === 'V15' ? 'assets/video/trailer-v2' :
       'assets/v4/films/' + id.toLowerCase() + (translated ? '-' + lang() : '');
     return {
       id, seconds, title:t(title), description: square ? description + ' · ' + t('Player demonstration') + ' · ' + (id < 'V07' ? '1×' : id === 'V08' ? '0.5×' : '0.75×') : description && t(description),
       square, translated, sound:id === 'V15',
-      url:base + '.mp4', poster:base + (id === 'V15' ? '-poster.webp' : '.webp')
+      url:base + '.mp4' + version, poster:base + (id === 'V15' ? '-poster.webp' : '.webp') + version
     };
   }
 
