@@ -40,6 +40,9 @@ window.IARFilms = (() => {
   // on localhost, and keep native streaming for hosts such as GitHub Pages.
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const loads = new WeakMap();
+  // A language switch can happen while the previous translation is still
+  // loading. The browser reports time zero until it can seek to the cue.
+  const playhead = video => loads.get(video)?.pendingPosition ?? video.currentTime;
   function release(video) {
     const job = loads.get(video);
     job?.controller.abort();
@@ -56,7 +59,7 @@ window.IARFilms = (() => {
     video.poster = media.poster;
     const controller = new AbortController();
     const {signal} = controller;
-    const job = {url:media.url,controller};
+    const job = {url:media.url,controller,pendingPosition:position > 0 ? position : null};
     loads.set(video,job);
     job.ready = (async () => {
       try {
@@ -70,6 +73,7 @@ window.IARFilms = (() => {
         video.src = job.blob || media.url;
         if (position > 0) video.addEventListener('loadedmetadata', () => {
           video.currentTime = Math.min(position, video.duration);
+          job.pendingPosition = null;
         },{once:true,signal});
         video.preload = 'auto';
         return true;
@@ -144,8 +148,8 @@ window.IARFilms = (() => {
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-watch]');
     if (!trigger) return;
-    const position = trigger.closest('.screen')?.querySelector('video').currentTime || 0;
-    watch(trigger.dataset.watch,position);
+    const inline = trigger.closest('.screen')?.querySelector('video');
+    watch(trigger.dataset.watch,inline ? playhead(inline) : 0);
   });
   $('.close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
@@ -182,7 +186,7 @@ window.IARFilms = (() => {
   video.addEventListener('webkitendfullscreen',restoreControls);
   language.addEventListener('click',()=>I18N.set(lang()==='zh'?'en':'zh'));
   document.addEventListener('langchange',()=>{
-    if (dialog.open && current?.translated) present(clip(current.id),video.currentTime,!video.paused);
+    if (dialog.open && current?.translated) present(clip(current.id),playhead(video),!video.paused);
   });
   // A task request can open on top of a replay. Keep playback suspended
   // until the replay is the active dialog again.
@@ -195,5 +199,5 @@ window.IARFilms = (() => {
   }
   document.addEventListener('visibilitychange',syncForeground);
   new MutationObserver(syncForeground).observe(document.body,{childList:true});
-  return {clip,watch,clock,load,playback};
+  return {clip,watch,clock,load,playback,playhead};
 })();

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const {t} = window.I18N;
-  const {clip, clock, playback, load} = window.IARFilms;
+  const {clip, clock, playback, load, playhead} = window.IARFilms;
   const $ = s => document.querySelector(s);
   const hero = $('.hero'), motionButton = $('[data-motion]');
   const promo = $('#platform-film'), sequence = $('#sequence-toggle');
@@ -154,7 +154,8 @@
   document.addEventListener('langchange',()=>{
     platform = clip('V16');
     promo.poster = platform.poster;
-    if (promo.hasAttribute('src')) load(promo,platform,promo.currentTime).then(sync);
+    const position = playhead(promo);
+    if (promo.hasAttribute('src') || position > 0) load(promo,platform,position).then(sync);
     if (!current) {
       const shot = new URLSearchParams(location.search).get('shot');
       select((options.find(b=>b.dataset.slot===shot) || options[0]).dataset.slot);
