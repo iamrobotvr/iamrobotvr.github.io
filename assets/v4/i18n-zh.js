@@ -29,7 +29,6 @@ Object.assign(window.I18N_ZH.strings, {
   'Spend the coins you earn in the game on parts for Ducky. Try a new look in the workshop, then head back for another round.': '用闯关赚来的游戏金币，给教练 Ducky 挑一套新零件。去工坊搭配好造型，再一起出发。',
   'Leaderboard': '挑战 AI · 冲榜',
   'You': '你',
-  'Concept image': '概念图',
   'What can I earn in the game?': '玩游戏能得到什么？',
   'You can earn medals, climb the leaderboard and spend in-game coins on parts for Ducky. There are no cash rewards.': '可以拿奖牌、冲排行榜，还能用游戏金币给 Ducky 换零件。目前没有现金奖励。',
   'LIBERO · VR demonstrations': 'LIBERO · VR 示范',
@@ -144,6 +143,5 @@ Object.assign(window.I18N_ZH.strings, {
   'Robotics companies and labs worldwide propose tasks. I Am Robot turns them into challenges for Quest players around the globe.': '各地的机器人公司和实验室提出需求，I Am Robot 把任务做成关卡，分发给世界各地的 Quest 玩家。',
   'With players’ consent, the research build records their actions. I Am Robot brings successful demonstrations back to robotics teams for training.': '经玩家同意，研究版会记录他们的操作。I Am Robot 把成功的示范交给机器人团队，用于训练模型。',
   'Teams &amp; labs': '企业与实验室',
-  'Quest players': 'Quest 玩家',
-  'Illustration': '创意动画'
+  'Quest players': 'Quest 玩家'
 });

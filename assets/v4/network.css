@@ -106,9 +106,6 @@
   mix-blend-mode:lighten;
   mask-image:linear-gradient(90deg, transparent 20%, black 55%, black 91%, transparent);
 }
-.contact-art small {
-  position:absolute; bottom:18px; right:0; color:#adbfcd; font:12px var(--mono);
-}
 @media (max-width:740px) {
   .contact .wrap { flex-direction:column; align-items:stretch; }
   .contact-copy { width:auto; padding:42px 0 0; }
@@ -116,5 +113,4 @@
   .contact .button { margin-top:20px; min-height:46px; font-size:14px; }
   .contact-art { position:relative; height:clamp(216px,64vw,300px); margin-top:14px; }
   .contact-art video { left:50%; mask-image:linear-gradient(0deg,black 93%,transparent); }
-  .contact-art small { font-size:10px; bottom:12px; }
 }
