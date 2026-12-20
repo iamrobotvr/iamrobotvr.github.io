@@ -2,27 +2,26 @@
   'use strict';
   const { t } = window.I18N;
   Object.assign(window.I18N_ZH.strings, {
-    'Discuss a robot task': '聊聊你的任务需求',
+    'Request custom data': '定制训练数据',
     'Close task request': '关闭需求表单',
     'What should the robot do?': '你想让机器人做什么？',
     'Use current task': '带入当前任务',
     'Use example': '填入示例',
-    'Describe the action, objects and setting.': '说说机器人要在什么场景里，对哪些物体做什么动作。',
+    'For example, pick up a bottle from the table and stand it on the cabinet.': '例如，把桌上的瓶子拿起来，竖放在柜顶。',
     'Robot model': '机器人型号',
     'e.g. Franka Panda': '例如 Franka Panda',
-    'Success criteria': '成功条件',
+    'Success criteria': '成功标准',
     'Optional': '选填',
-    'What would a successful attempt look like?': '怎样才算完成任务？物品最终放在哪里？',
+    'Where should the object end up, and in what position?': '任务结束时，物体应在什么位置、保持什么姿态？',
     'Copy request': '复制需求',
     'Open email draft': '打开邮件草稿',
     'Please describe the task first.': '请先写下你想让机器人做什么。',
     'Request copied.': '需求已复制。',
     'Select and copy the text below.': '请手动复制下方的需求。',
-    'Review the email before you send it. Nothing is sent automatically and no order is placed.': '邮件由你确认后发送，这里不会自动发信或下单。',
-    'Self-service task posting is coming soon.': '自助发布任务即将推出。',
+    'Review and send your request in your email app.': '请在邮件中确认内容并发送。',
     'Apply for a pilot': '申请试点',
     'I Am Robot — Task inquiry': 'I Am Robot 任务需求咨询',
-    'We’d like to discuss collecting demonstrations for this task.': '我们想了解这个任务能否采集示范数据。'
+    'We would like to collect robot training demonstrations for the following task.': '我们希望为以下任务采集机器人训练示范。'
   });
 
   const dialog = document.createElement('dialog');
@@ -33,26 +32,25 @@
   dialog.setAttribute('aria-describedby', 'brief-note');
   dialog.innerHTML = `
     <div class="brief-heading">
-      <h2 id="brief-title" data-text="Discuss a robot task"></h2>
+      <h2 id="brief-title" data-text="Request custom data"></h2>
       <button type="button" data-dismiss autofocus>×</button>
     </div>
     <div class="brief-label">
       <label for="brief-task" data-text="What should the robot do?"></label>
       <button type="button" data-fill data-text="Use current task"></button>
     </div>
-    <textarea id="brief-task" required rows="3" data-hint="Describe the action, objects and setting."></textarea>
+    <textarea id="brief-task" required rows="3" data-hint="For example, pick up a bottle from the table and stand it on the cabinet."></textarea>
     <label for="brief-model" data-text="Robot model"></label>
     <input id="brief-model" type="text" data-hint="e.g. Franka Panda">
     <label for="brief-goal" data-text="Success criteria"></label>
-    <textarea id="brief-goal" rows="2" data-hint="What would a successful attempt look like?"></textarea>
+    <textarea id="brief-goal" rows="2" data-hint="Where should the object end up, and in what position?"></textarea>
     <div class="brief-actions">
       <a data-draft data-text="Open email draft"></a>
       <button type="button" data-copy data-text="Copy request"></button>
     </div>
     <p role="status"></p>
     <textarea data-manual hidden readonly rows="4"></textarea>
-    <p id="brief-note" data-text="Review the email before you send it. Nothing is sent automatically and no order is placed."></p>
-    <p data-text="Self-service task posting is coming soon."></p>
+    <p id="brief-note" data-text="Review and send your request in your email app."></p>
     <div class="brief-contact">
       <a href="mailto:hi@cosmicflow.world">hi@cosmicflow.world</a>
       <a href="https://iamrobot.world/#apply" target="_blank" rel="noopener" data-text="Apply for a pilot"></a>
@@ -69,7 +67,7 @@
     status.textContent = '';
     manual.hidden = true;
     task.removeAttribute('aria-invalid');
-    body = [t('We’d like to discuss collecting demonstrations for this task.'), task.value.trim(),
+    body = [t('We would like to collect robot training demonstrations for the following task.'), task.value.trim(),
       model.value.trim() && t('Robot model') + '\n' + model.value.trim(),
       goal.value.trim() && t('Success criteria') + '\n' + goal.value.trim()
     ].filter(Boolean).join('\n\n');

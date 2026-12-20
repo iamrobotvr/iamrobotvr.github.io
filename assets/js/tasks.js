@@ -64,6 +64,6 @@
     }
   }).catch(function (e) {
     console.error(e);
-    document.getElementById('grid').innerHTML = '<p class="empty">Task data could not be loaded. Serve the site over HTTP (e.g. <code>python3 -m http.server</code>).</p>';
+    document.getElementById('grid').innerHTML = '<p class="empty">Could not load tasks. Refresh the page to retry.</p>';
   });
 })();

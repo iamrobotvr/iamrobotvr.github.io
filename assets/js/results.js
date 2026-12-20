@@ -74,6 +74,6 @@
     render();
   }).catch(function (e) {
     console.error(e);
-    document.getElementById('board').innerHTML = '<p class="empty">Results could not be loaded. Serve the site over HTTP (e.g. <code>python3 -m http.server</code>).</p>';
+    document.getElementById('board').innerHTML = '<p class="empty">Could not load results. Refresh the page to retry.</p>';
   });
 })();

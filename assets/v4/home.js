@@ -37,12 +37,12 @@
   const hero = $('.hero');
   const copy = $('#story-copy');
   const views = [
-    ['I Am Robot · VR training platform', 'You compete.', 'Robots learn.',
-      'I Am Robot turns your robot task into a Quest challenge. Medals and rankings give players a reason to try again. Your team can train on successful demonstrations from the research build.', 'See the scores'],
-    ['Global leaderboard · Gameplay', 'One more try.', 'Can you beat AI?',
-      'Compare your score with AI and players around the world. A spot higher on the leaderboard gives you a goal for the next round.', 'Visit the workshop'],
-    ['Ducky’s workshop · Gameplay', 'Earn coins.', 'Style Ducky.',
-      'Spend the coins you earn in the game on parts for Ducky. Try a new look in the workshop, then head back for another round.', 'How it works']
+    ['I Am Robot · VR training platform', 'Players compete.', 'Robots learn.',
+      'We turn your robot task into a Quest challenge. Players keep coming back to win medals and climb the leaderboard. You get demonstrations ready for training.', 'See the scores'],
+    ['Global leaderboard', 'One more try.', 'Can you beat AI?',
+      'Beat the AI score. Then see how far you can climb on the global leaderboard.', 'Visit the workshop'],
+    ['Ducky’s workshop', 'Earn coins.', 'Style Ducky.',
+      'Spend your coins on new parts for Coach Ducky. Pick a look and take it into the next round.', 'How it works']
   ];
   const lens = $('#reveal');
   const scene = $('.scene');
@@ -161,8 +161,8 @@
     $('#request a').dataset.task = t('Place a bottle upright on a cabinet.');
     const description = $('meta[name="description"]');
     description.content = lang === 'zh'
-      ? 'I Am Robot 把企业任务做成 Quest 挑战，鼓励玩家争奖牌、冲排名。机器人团队用研究版的示范训练模型。'
-      : 'I Am Robot turns robotics tasks into Quest challenges. Players compete for medals and rankings. Robot teams train on demonstrations recorded in the research build.';
+      ? 'I Am Robot 把企业的机器人任务做成 Quest 关卡。玩家争奖牌、冲排名，机器人团队用成功示范训练模型。'
+      : 'I Am Robot turns robot tasks into Meta Quest challenges. Players compete for medals and rankings. Robotics teams train on successful demonstrations.';
     const url = new URL(location.href);
     if (url.searchParams.has('lang') && url.searchParams.get('lang') !== lang) {
       url.searchParams.set('lang',lang);

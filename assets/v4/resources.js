@@ -14,11 +14,11 @@
         <a href="../#play">Play on Quest</a>
         <a href="../#data">Datasets</a>
         <a href="../press/" data-page="press">Media kit</a>
-        <a class="res-mobile" href="../#request">Request a task</a>
+        <a class="res-mobile" href="../#request">Request custom data</a>
       </nav>
       <div class="res-controls">
         <div id="res-language" data-i18n-skip></div>
-        <a href="../#request" class="res-request">Request a task</a>
+        <a href="../#request" class="res-request">Request custom data</a>
         <button type="button" id="res-menu" aria-label="Menu" aria-controls="res-nav" aria-expanded="false"></button>
       </div>
     </div>`;

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#06111f">
   <title>I Am Robot · Play to train robots</title>
-  <meta name="description" content="I Am Robot turns robotics tasks into Quest challenges. Players compete for medals and rankings. Robot teams train on demonstrations recorded in the research build.">
+  <meta name="description" content="I Am Robot turns robot tasks into Meta Quest challenges. Players compete for medals and rankings. Robotics teams train on successful demonstrations.">
   <link rel="canonical" href="https://iamrobotvr.github.io/">
   <link rel="alternate" hreflang="en" href="https://iamrobotvr.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://iamrobotvr.github.io/zh/">
   <meta property="og:title" content="I Am Robot · Play to train robots">
-  <meta property="og:description" content="I Am Robot turns robotics tasks into Quest challenges. Players compete for medals and rankings. Robot teams train on demonstrations recorded in the research build.">
+  <meta property="og:description" content="I Am Robot turns robot tasks into Meta Quest challenges. Players compete for medals and rankings. Robotics teams train on successful demonstrations.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="I Am Robot">
   <meta property="og:url" content="https://iamrobotvr.github.io/">
@@ -22,11 +22,11 @@
   <link rel="icon" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/v4/palette.css">
-  <link rel="stylesheet" href="assets/v4/home.css?v=night1">
+  <link rel="stylesheet" href="assets/v4/home.css?v=copy1">
   <link rel="stylesheet" href="assets/v4/catalog.css?v=night1">
   <link rel="stylesheet" href="assets/v4/training.css">
   <link rel="stylesheet" href="assets/v4/motion.css">
-  <link rel="stylesheet" href="assets/v4/films.css?v=night1">
+  <link rel="stylesheet" href="assets/v4/films.css?v=copy1">
   <link rel="stylesheet" href="assets/v4/brief.css?v=night1">
   <link rel="stylesheet" href="assets/v4/network.css?v=night1">
 </head>
@@ -54,14 +54,14 @@
       <a href="#play">Play on Quest</a>
       <a href="#results">Robot training</a>
       <a href="#data">Datasets</a>
-      <a class="nav-contact" href="#request">Request a task</a>
+      <a class="nav-contact" href="#request">Request custom data</a>
     </nav>
     <div class="actions">
       <button class="motion-control" type="button" data-motion data-i18n-skip>
         <svg aria-hidden="true"><use href="#pause-icon"/></svg>
       </button>
       <div id="language" data-i18n-skip></div>
-      <a href="#request" class="button ink"><span>Request a task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#request" class="button ink"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <button id="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
         <svg aria-hidden="true"><use href="#close"/></svg>
@@ -99,11 +99,11 @@
       <div class="intro">
         <div aria-live="polite" id="story-copy">
           <p class="eyebrow"><i aria-hidden="true"></i><span>I Am Robot · VR training platform</span></p>
-          <h1 id="headline"><span>You compete.</span> <span>Robots learn.</span></h1>
-          <p class="lead">I Am Robot turns your robot task into a Quest challenge. Medals and rankings give players a reason to try again. Your team can train on successful demonstrations from the research build.</p>
+          <h1 id="headline"><span>Players compete.</span> <span>Robots learn.</span></h1>
+          <p class="lead">We turn your robot task into a Quest challenge. Players keep coming back to win medals and climb the leaderboard. You get demonstrations ready for training.</p>
         </div>
         <div class="links">
-          <a class="button blue" href="#request"><span>Request a task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button blue" href="#request"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="button outline" href="#play"><svg aria-hidden="true"><use href="#headset"/></svg><span>Free Quest demo</span></a>
         </div>
         <button class="trailer-teaser" type="button" data-watch="V16" aria-haspopup="dialog" aria-labelledby="trailer-label trailer-length">
@@ -113,7 +113,7 @@
           </span>
           <span id="trailer-label">Platform film</span><time id="trailer-length" datetime="PT16S" data-i18n-skip>0:16</time>
         </button>
-        <a class="data-jump" href="#data"><span>Get 2,795 demos</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="data-jump" href="#data"><span>Get 2,795 demonstrations</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="directions" role="group" aria-label="Explore player rewards">
         <button type="button" data-view="0" aria-pressed="true"><svg aria-hidden="true"><use href="#headset"/></svg><span>Play in VR</span></button>
@@ -140,7 +140,7 @@
           <p class="eyebrow">I Am Robot · How it works</p>
           <h2 id="platform-title">Turn robot tasks into high-score challenges</h2>
         </div>
-        <div id="request"><a href="#request" class="button ink" aria-haspopup="dialog"><span>Request a task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <div id="request"><a href="#request" class="button ink" aria-haspopup="dialog"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </div>
       <div class="sequence">
         <div class="player">
@@ -157,38 +157,37 @@
         <div class="chapters" role="group" aria-label="Film chapters">
           <button type="button" data-start="0" aria-pressed="true">
             <span class="index" data-i18n-skip>01</span><strong>Teams set the goal</strong>
-            <span>Tell us what your robot should do and how to tell when it succeeds.</span>
+            <span>Pick up the bottle and leave it standing upright on the cabinet.</span>
           </button>
           <button type="button" data-start="3.8" aria-pressed="false">
             <span class="index" data-i18n-skip>02</span><strong>We build a Quest challenge</strong>
-            <span>Players guide a virtual arm with their hands to complete the task.</span>
+            <span>Players use their hands to guide the robot arm in VR.</span>
           </button>
           <button type="button" data-start="7.96" aria-pressed="false">
-            <span class="index" data-i18n-skip>03</span><strong>Players chase a new best</strong>
-            <span>A medal is one goal. Beating AI or climbing the leaderboard is the next.</span>
+            <span class="index" data-i18n-skip>03</span><strong>Players chase a high score</strong>
+            <span>Players try again to beat the AI score and move up the global leaderboard.</span>
           </button>
           <button type="button" data-start="11.93" aria-pressed="false">
             <span class="index" data-i18n-skip>04</span><strong>Teams train on demonstrations</strong>
-            <span>Robotics teams can use successful runs from the research build for imitation learning.</span>
+            <span>Each successful demonstration pairs what the robot sees with the actions it takes.</span>
           </button>
         </div>
       </div>
-      <p class="note">Tell us about a task by email. Self-service posting is coming soon. Only the research build records demonstrations.</p>
       <section id="network" aria-labelledby="network-title" data-flow="tasks">
         <div class="network-copy">
-          <p class="eyebrow">Global network · Illustration</p>
+          <p class="eyebrow">Global task network</p>
           <h3 id="network-title">One task, players around the world</h3>
           <div class="flow-options" role="group" aria-label="Map direction">
             <button type="button" data-route="tasks" aria-pressed="true">
               <span>Send tasks</span><svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
             <button type="button" data-route="demos" aria-pressed="false">
-              <svg aria-hidden="true"><use href="#arrow"/></svg><span>Return demos</span>
+              <svg aria-hidden="true"><use href="#arrow"/></svg><span>Return data</span>
             </button>
           </div>
           <div class="network-caption" aria-live="polite" aria-atomic="true">
-            <p data-caption="tasks">Robotics companies and labs worldwide propose tasks. I Am Robot turns them into challenges for Quest players around the globe.</p>
-            <p data-caption="demos" hidden>With players’ consent, the research build records their actions. I Am Robot brings successful demonstrations back to robotics teams for training.</p>
+            <p data-caption="tasks">Robotics companies and labs set the goal. I Am Robot brings the challenge to Quest players around the world.</p>
+            <p data-caption="demos" hidden>With player consent, the research build records each action. Robotics teams get successful demonstrations for training.</p>
           </div>
         </div>
         <figure class="network-art">
@@ -231,13 +230,13 @@
       <div class="showcase">
         <div class="chapter">
           <p class="eyebrow">Play on Meta Quest</p>
-          <h2 id="play-title">What brings you back for another round?</h2>
-          <p class="body-copy">Guide a robot with your hands on Meta Quest. Go for a medal, chase a higher score than AI or save up for a new look for Coach Ducky.</p>
+          <h2 id="play-title">One more round?</h2>
+          <p class="body-copy">Use your hands to control the robot on Quest. Beat the AI score, earn medals and spend your coins on a new look for Coach Ducky.</p>
           <div class="links">
             <a class="button blue" href="download/"><svg aria-hidden="true"><use href="#headset"/></svg><span>Free demo</span></a>
             <button type="button" class="text-link" id="trailer" data-watch="V15" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play-icon"/></svg><span>Watch trailer</span></button>
           </div>
-          <p class="note">The free Quest demo does not record demonstrations.</p>
+          <p class="note">The free demo does not record robot demonstrations.</p>
         </div>
         <div class="player" role="group" aria-labelledby="clip-title">
           <div class="screen">
@@ -257,7 +256,7 @@
         <button type="button" data-slot="V13" aria-pressed="false">Workshop</button>
         <button type="button" data-slot="V10" aria-pressed="false">Controls</button>
         <button type="button" data-slot="V11" aria-pressed="false">Ducky</button>
-        <button type="button" data-slot="V14" aria-pressed="false">Preview</button>
+        <button type="button" data-slot="V14" aria-pressed="false">Certificate preview</button>
       </div>
     </div>
   </section>
@@ -267,7 +266,7 @@
       <div>
         <p class="eyebrow">Robot training</p>
         <h2 id="results-title">Train robots directly on player demonstrations</h2>
-        <p class="body-copy">The research build records camera images, robot states and actions together at 20 Hz. Successful demonstrations are available in LeRobot v3 format for imitation learning.</p>
+        <p class="body-copy">The research build captures camera views, robot states and actions in sync at 20 Hz. Load the successful runs in LeRobot v3 for imitation learning.</p>
         <div class="links">
           <a class="text-link" href="#data"><span>Get the datasets</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="text-link" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener"><span>Read the paper</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -300,13 +299,12 @@
         <button type="button" aria-pressed="false" data-dataset="roboeval"><strong data-i18n-skip>RoboEval</strong><span>Dual arm</span></button>
       </div>
       <div id="examples" class="examples" aria-live="polite"></div>
-      <p class="replay-note">These are replays of player demonstrations. Dual-arm clips are slowed down. Browse the task library for the original clips.</p>
       <div class="data-actions">
         <a class="button blue" id="hub" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener"><span>Get LIBERO on Hugging Face</span><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a class="text-link" href="data/#samples"><span>Data samples</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="text-link" href="data/"><span>Format and quickstart</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <p class="note">These are selected successful demonstrations from the research version. The public datasets are licensed under CC BY-NC 4.0.</p>
+      <p class="note">Selected successful demonstrations · CC BY-NC 4.0 · Noncommercial use with attribution</p>
     </div>
   </section>
 
@@ -315,7 +313,7 @@
     <div>
       <details>
         <summary>What can I earn in the game?</summary>
-        <p>You can earn medals, climb the leaderboard and spend in-game coins on parts for Ducky. There are no cash rewards.</p>
+        <p>Earn medals, climb the global leaderboard and spend in-game coins on parts for Ducky.</p>
       </details>
       <details>
         <summary>What do I need to play?</summary>
@@ -323,15 +321,15 @@
       </details>
       <details>
         <summary>Does the free demo record my moves?</summary>
-        <p>Only the research version records robot demonstrations. You can play the free demo without contributing demonstrations.</p>
+        <p>No. Only the research build records demonstrations, with your consent.</p>
       </details>
       <details>
         <summary>Can my company use the public data commercially?</summary>
         <p>The public datasets use a noncommercial license (CC BY-NC 4.0). For commercial use, <a href="#request">contact the team</a> first.</p>
       </details>
       <details>
-        <summary>Can my lab publish a task in the game?</summary>
-        <p>Task publishing for robotics teams is coming soon. For now, you can tell us which task you'd like to study.</p>
+        <summary>How can my team request a custom task?</summary>
+        <p>Send us your <a href="#request">task and success criteria</a> by email. Self-service task posting is coming soon.</p>
       </details>
     </div>
   </section>
@@ -340,8 +338,8 @@
     <div class="wrap">
       <div class="contact-copy">
         <h2 id="contact-title">What should your robot learn?</h2>
-        <p>Tell us about the task, the robot and how you plan to use the data.</p>
-        <a class="button" href="#request"><span>Request a task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p>Describe the task, your robot and what counts as success.</p>
+        <a class="button" href="#request"><span>Request custom data</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="contact-art" aria-hidden="true">
         <video muted loop playsinline preload="none" data-loop="assets/product/puppet-loop.mp4" poster="assets/product/puppet-loop-poster.jpg"></video>
@@ -375,14 +373,14 @@
   <div class="film-info"><p></p><a href="#request" data-prefill></a></div>
 </dialog>
 
-<script src="assets/js/i18n-zh.js"></script>
-<script src="assets/v4/i18n-zh.js?v=network1"></script>
+<script src="assets/js/i18n-zh.js?v=copy1"></script>
+<script src="assets/v4/i18n-zh.js?v=copy1"></script>
 <script src="assets/js/i18n.js"></script>
-<script src="assets/v4/films.js"></script>
-<script src="assets/v4/home.js?v=network1"></script>
+<script src="assets/v4/films.js?v=copy1"></script>
+<script src="assets/v4/home.js?v=copy1"></script>
 <script src="assets/v4/catalog.js"></script>
-<script src="assets/v4/brief.js"></script>
-<script src="assets/v4/training.js"></script>
+<script src="assets/v4/brief.js?v=copy1"></script>
+<script src="assets/v4/training.js?v=copy1"></script>
 <script src="assets/v4/motion.js?v=network1"></script>
 <script src="assets/v4/network.js"></script>
 </body>

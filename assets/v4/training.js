@@ -10,7 +10,7 @@
   Object.assign(window.I18N_ZH.strings, {
     'VR demonstration': 'VR 示范',
     'Training sample': '训练样本',
-    'Motion sketch': '动作示意',
+    'Gripper motion': '夹爪运动图',
     'Camera still': '相机静帧',
     'Robot state': '机器人状态',
     'Joints and fingers': '关节与夹指',
@@ -101,7 +101,7 @@
             <rect x="-7" y="-21" width="14" height="2" fill="#82ffcb"/>
           </g>
         </svg>
-        <small data-tr="Motion sketch"></small>
+        <small data-tr="Gripper motion"></small>
       </div>
       <div class="tr-values">
         <div class="tr-camera">

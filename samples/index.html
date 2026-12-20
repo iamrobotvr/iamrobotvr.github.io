@@ -49,7 +49,7 @@
 cd iamrobot-samples
 pip install pandas pyarrow pillow
 python load_example.py libero_ep0616_libero_90</pre></div>
-      <p>Prints the task, frame count and state and action sizes, and saves the first camera frame as an image. To train, load the full datasets with LeRobot.</p>
+      <p>The script prints the task, frame count and array dimensions, then saves the first frame. For training, load the full datasets with LeRobot.</p>
     </article>
   </div>
 </section>
@@ -57,7 +57,7 @@ python load_example.py libero_ep0616_libero_90</pre></div>
 <section class="section">
   <div class="wrap">
     <h2>The seven episodes</h2>
-    <p class="lede" style="margin-bottom:22px">Each clip is the episode in the pack, re-rendered from its recorded robot and object states. Open a task to see its other episodes and results.</p>
+    <p class="lede" style="margin-bottom:22px">Each replay uses the robot and object states from a sample. Open a task to see its demonstration count, frame count and average duration.</p>
     <div class="sample-grid">
     <article class="task-card sample-card">
       <div class="media"><video muted loop playsinline preload="none" poster="../assets/posters/libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it.jpg" data-src="../assets/clips/libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it.mp4" aria-label="VR demonstration: Turn on the stove and put the moka pot on it"></video><span class="badge">LIBERO-10</span></div>
@@ -127,7 +127,7 @@ python load_example.py libero_ep0616_libero_90</pre></div>
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="../assets/js/i18n-zh.js"></script>
+<script src="../assets/js/i18n-zh.js?v=copy1"></script>
 <script src="../assets/js/i18n.js"></script>
 <script src="../assets/js/common.js"></script>
 <script>document.querySelectorAll('.sample-card video').forEach(function (v) { window.IAR && IAR.lazyVideo(v); });</script>

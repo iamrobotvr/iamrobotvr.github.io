@@ -2,10 +2,10 @@
 (() => {
   const zh = window.I18N_ZH.strings;
   Object.assign(zh, {
-    'How it works': '平台怎么运作',
-    'Play on Quest': 'Quest 玩法',
+    'How it works': '平台如何运作',
+    'Play on Quest': 'Quest 试玩',
     'Datasets': '公开数据',
-    'Request a task': '提出任务需求',
+    'Request custom data': '定制训练数据',
     'Menu': '菜单',
     'Switch to English': 'Switch to English',
     'Main': '主导航',
@@ -18,7 +18,7 @@
     'Free Quest demo · I Am Robot': 'Quest 免费试玩 · I Am Robot',
     'Free demo · Pre-release': '免费试玩 · 预发布版',
     'Play on Meta Quest': 'Meta&nbsp;Quest 免费试玩',
-    'Meet Ducky and guide a robot with your hands. The simulation runs on your headset, so you can play without a physical robot.': '跟着 Ducky 学会用双手操控机械臂。头显就能运行仿真环境，家里不用准备机器人。',
+    'Put on your Quest and use your hands to guide a virtual robot. Earn medals, beat the AI score and customize Coach Ducky.': '戴上 Quest，用双手操控虚拟机器人。闯关拿奖牌、挑战 AI 的分数，还能给教练 Ducky 换装。',
     'Choose how to install': '选择安装方式',
     'Explore gameplay': '先看看怎么玩',
     'Installation options': '安装方式',
@@ -33,7 +33,7 @@
     'USB setup': 'USB 安装指南',
     'From ZIP to Quest': '下载后怎么安装？',
     'Before connecting the headset, <a href="https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/" target="_blank" rel="noopener">turn on developer mode</a>.': '接上 USB 数据线之前，先在头显上<a href="https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/" target="_blank" rel="noopener">开启开发者模式</a>。',
-    'We tested the demo on Quest 3S. To remove a sideloaded copy, uninstall RoboTrainerXR from Unknown Sources on your headset.': '我们在 Quest 3S 上测试过试玩版。用电脑安装后，如果想卸载，到头显的「未知来源」里找到 RoboTrainerXR 即可。',
+    'Tested on Meta Quest 3S.': '已在 Meta Quest 3S 上测试。',
     'Extract the ZIP. Connect the Quest by USB and allow USB debugging inside the headset.': '解压 ZIP 文件。用 USB 数据线连接 Quest 和电脑，戴上头显，允许 USB 调试。',
     'Double-click <code>Install-on-Windows.cmd</code> to install the app and copy the game data.': '双击 <code>Install-on-Windows.cmd</code>，脚本会自动安装应用并复制游戏数据。',
     'If ADB is missing, extract <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android Platform-Tools</a> next to the script and run it again.': '如果提示找不到 ADB，把 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android Platform-Tools</a> 解压到脚本所在的目录，再运行一次脚本。',
@@ -44,8 +44,11 @@
     'Verify the ZIP': '核对 ZIP 文件',
     'Run the command for your system in the download folder. Compare the result with the SHA-256 value below.': '在下载目录里运行对应系统的命令，核对输出结果是否和下方的 SHA-256 校验值一致。',
     'Copy checksum': '复制校验值',
+    'The free demo does not record robot demonstrations.': '免费试玩版不录制机器人示范。',
+    'Remove the sideloaded demo': '卸载通过电脑安装的试玩版',
+    'On your Quest, open Library, go to Unknown Sources and uninstall RoboTrainerXR.': '在 Quest 里打开「应用库 → 未知来源」，找到 RoboTrainerXR 并卸载。',
     'Need help getting started?': '试玩遇到问题？',
-    'Only the research build records robot demonstrations. The free demo does not.': '免费试玩版不录制机器人示范，只有研究版才会录制。',
+    'Email us your Quest model, how you installed the demo and where you got stuck.': '发邮件告诉我们你用的是哪款 Quest、怎么安装的，以及卡在哪一步。',
     'Media kit · I Am Robot': '媒体资料 · I Am Robot',
     'Covering I Am Robot? Download the logos and artwork together, or pick individual files below.': '报道 I Am Robot 时，可以打包下载品牌标识和主视觉，也可以在下方单独选取素材。',
     'Brand ZIP · 16.9 MB': '品牌素材包 · 16.9 MB',
@@ -62,9 +65,9 @@
     'Brand colors': '品牌配色',
     'Game screenshots': '游戏截图',
     'Copy description': '复制简介',
-    'I Am Robot is a Meta Quest game by CosmicFlow Technology. Players guide simulated robots with their hands, earn medals and compare scores with AI. The research build records demonstrations for robot training. The free demo does not. The team has published 2,795 demonstrations across 113 tasks on Hugging Face under CC BY-NC 4.0.': 'I Am Robot 是 CosmicFlow Technology 开发的一款 Meta Quest 游戏。玩家用双手操控虚拟机器人，闯关拿奖牌，和 AI 比成绩。研究版把玩家的操作录成示范，供机器人团队训练模型。免费试玩版不录制示范。团队已在 Hugging Face 上公开 113 个任务的 2,795 条示范，采用 CC BY-NC 4.0 许可。',
+    'I Am Robot is a robot training data platform from CosmicFlow Technology. It turns tasks from robotics companies and labs into Meta Quest challenges. Players compete for medals and leaderboard spots. Robotics teams train on successful demonstrations recorded with player consent in the research build. I Am Robot has released 2,795 demonstrations across 113 tasks on Hugging Face under CC BY-NC 4.0.': 'I Am Robot 是 CosmicFlow Technology 推出的机器人训练数据平台。企业和实验室出题，平台把任务做成 Meta Quest 关卡，用奖牌和排行榜激励玩家反复挑战。经玩家同意，研究版记录操作过程，机器人团队用成功示范训练模型。I Am Robot 已在 Hugging Face 公开 113 个任务的 2,795 条示范，采用 CC BY-NC 4.0 许可。',
     'Write the name as three words, I Am Robot. The project was previously called RoboTrainerXR.': '产品名请写作 I Am Robot，三个单词之间保留空格。项目曾用名为 RoboTrainerXR。',
-    'Meta Quest is a trademark of Meta Platforms, Inc. Meta does not make or endorse I Am Robot.': 'Meta Quest 是 Meta Platforms, Inc. 的商标。Meta 未参与 I Am Robot 的开发，也没有为其背书。'
+    'Meta Quest is a trademark of Meta Platforms, Inc.': 'Meta Quest 是 Meta Platforms, Inc. 的商标。'
   });
   const assets = {
     'Platform film · English': '平台短片 · 英文版',

@@ -3,9 +3,9 @@ window.IARFilms = (() => {
   'use strict';
   const { t, lang } = window.I18N;
   const byId = {
-    V01: [12, 'The player’s view', 'Hand tracking and drawer tasks from several Quest sessions.'],
-    V02: [10, 'From movement to action data', 'Research build · LIBERO #590. The action signals come from the recorded demonstration.'],
-    V03: [10, 'Two cameras, one grasp', 'Research build · LIBERO #590. Watch the same grasp from the main and wrist cameras.'],
+    V01: [12, 'The player’s view', 'Open the drawer and guide the object inside using hand tracking.'],
+    V02: [10, 'From movement to action data', 'LIBERO #590 · Follow the recorded actions as the gripper closes.'],
+    V03: [10, 'Two cameras, one grasp', 'LIBERO #590 · Main and wrist cameras, in sync.'],
     V04: [8, 'Put the mug in the microwave', 'LIBERO · #33'],
     V05: [8, 'Stack the bowls in the tray', 'LIBERO · #995'],
     V06: [8, 'Pack the grocery basket', 'LIBERO · #65'],
@@ -14,11 +14,11 @@ window.IARFilms = (() => {
     V09: [6, 'Fold the box flaps', 'RoboEval · #822'],
     V10: [8, 'Hand controls', 'Use your hand to guide the robot gripper.'],
     V11: [8, 'Meet Coach Ducky', 'Give Ducky an energy orb.'],
-    V12: [8, 'Compare scores with AI', 'This is a score from the game.'],
+    V12: [8, 'Compare scores with AI', ''],
     V13: [8, 'Customize Ducky', 'Spend in-game coins on new parts for Ducky.'],
-    V14: [6, 'In-game certificate preview', 'The certificate and figures are in-game examples only.'],
+    V14: [6, 'In-game certificate preview', ''],
     V15: [50, 'Game trailer', ''],
-    V16: [16, 'Platform film', 'Gameplay and research replay show separate runs of the same task.']
+    V16: [16, 'Platform film', 'One task, two runs. See it as a Quest challenge and a robot training demonstration.']
   };
   function clip(id) {
     if (!Object.hasOwn(byId, id)) return null;
@@ -112,7 +112,7 @@ window.IARFilms = (() => {
     info.hidden = !current.description;
     $('.film-info p').textContent = current.description;
     request.hidden = !current.square;
-    request.textContent = t('Request a similar task') + ' ↗';
+    request.textContent = t('Request data for a similar task') + ' ↗';
     request.dataset.task = current.title;
     playback(pause,video);
     progress();
