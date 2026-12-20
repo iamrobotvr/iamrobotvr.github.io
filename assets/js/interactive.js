@@ -427,6 +427,14 @@
         if (!frame) {
           frame = document.createElement('iframe');
           frame.title = '3D replay'; frame.setAttribute('allow', 'fullscreen');
+          if (stage.dataset.replayStyle) frame.addEventListener('load', function () {
+            var doc = this.contentDocument;
+            if (!doc) return;
+            var theme = doc.createElement('link');
+            theme.rel = 'stylesheet';
+            theme.href = new URL(stage.dataset.replayStyle, location.href).href;
+            doc.head.appendChild(theme);
+          });
           stage.insertBefore(frame, stage.firstChild);
           stage.classList.add('live');
           setTimeout(function () { stage.classList.add('touched'); }, 7000);

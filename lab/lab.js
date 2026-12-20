@@ -107,6 +107,15 @@
     frame.setAttribute('aria-labelledby','instruction');
     // Bring the small tabletop scene closer while keeping the entire robot in view.
     const camera = current === 0 ? '&initialCameraPosition=0.425,0.352,1.42&initialCameraLookAt=-0.076,0.002,1.10' : r.camera;
+    frame.addEventListener('load', () => {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.documentElement.classList.add('lab-view');
+      const theme = doc.createElement('link');
+      theme.rel = 'stylesheet';
+      theme.href = new URL('../assets/v4/replay.css', location.href).href;
+      doc.head.append(theme);
+    });
     frame.src = base + 'assets/viser-client/index.html?playbackPath=' + encodeURIComponent('../3d/' + r.file) + camera;
     mount.replaceChildren(frame);
     const deadline = performance.now() + 12000;
@@ -120,9 +129,6 @@
         setTimeout(ready, 80);
         return;
       }
-      const style = doc.createElement('style');
-      style.textContent = '.mantine-Slider-bar {background:#ef5a22!important} .mantine-Paper-root > button:last-child {display:none} .mantine-Paper-root > button:first-child {color:#242728}';
-      doc.head.append(style);
       if (reduce.matches) doc.querySelector('.tabler-icon-player-pause-filled')?.closest('button')?.click();
       canvas.addEventListener('webglcontextlost', () => { if (frame.isConnected) fallback(); });
       state = 'ready';

@@ -1,0 +1,16 @@
+/* Shared site colors. Keep the original game footage and brand artwork intact. */
+:root {
+  color-scheme: dark;
+  --night: #06111f;
+  --deep: #040c16;
+  --surface: #0c1c2c;
+  --raised: #122638;
+  --edge: #263e50;
+  --text: #f3f8ff;
+  --muted: #b5c7d8;
+  --mint: #81f5d3;
+  --gold: #ffd085;
+  --on-mint: #04221d;
+  background: var(--night);
+}
+::selection { color: var(--on-mint); background: var(--mint); }

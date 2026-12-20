@@ -51,11 +51,11 @@
 .capture .thumb svg { bottom:8px; right:9px; }
 .capture .examples button:hover .task-name { color:var(--mint); }
 .capture .task-name { font-size:17px; font-weight:500; }
-.replay-note { margin-top:20px; font-size:14px; color:var(--body); }
+.replay-note { margin-top:20px; font-size:14px; color:var(--muted); }
 .datasets .thumb img { object-position:50% 40%; }
-.datasets .thumb { aspect-ratio:1.29; background:#e3e9e8; }
-#examples .thumb svg { background:var(--ink); }
-.contact { background:linear-gradient(112deg,#01574f,#017360); }
+.datasets .thumb { aspect-ratio:1.29; background:var(--surface); border:1px solid #b4ffeb33; transition:border-color .2s; }
+#examples .thumb svg { background:#04111de6; color:var(--mint); }
+#examples button:is(:hover,:focus-visible) .thumb { border-color:var(--mint); }
 @media (max-width:1050px) {
   .sequence { gap:24px; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); }
   .chapters button { grid-template-columns:27px 1fr; gap:5px; padding:10px 0; }
@@ -85,7 +85,7 @@
   #cinema .dialog-head { padding:6px 10px; }
   #cinema .film-info:not([hidden]) { font-size:13px; padding:10px 14px; }
   .capture .section-head { gap:4px; margin-bottom:14px; }
-  .capture .examples button:not([hidden]) { padding:0; background:none; gap:12px; }
+  .capture .examples button:not([hidden]) { box-shadow:none; padding:0; background:none; gap:12px; }
   .capture .examples button::after,.datasets .examples button::after { content:'▶'; font-size:13px; }
   .capture .examples button::after { color:var(--mint); }
   .capture .thumb { width:41%; }

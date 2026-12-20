@@ -1,12 +1,12 @@
 html:has(#task-brief[open]) { overflow: hidden; }
 #task-brief {
-  --panel: #101f33;
-  --field: #0b1727;
-  --fg: #f7fbff;
-  --hint: #aabace;
-  --edge: #3d5067;
-  --pop: #73f7ca;
-  --on-pop: #062521;
+  --panel: var(--surface);
+  --field: var(--night);
+  --fg: var(--text);
+  --hint: var(--muted);
+  --edge: #4c6980;
+  --pop: var(--mint);
+  --on-pop: var(--on-mint);
   --link: var(--pop);
   --corner: 10px;
   color-scheme: dark;
@@ -23,18 +23,6 @@ html:has(#task-brief[open]) { overflow: hidden; }
   box-shadow: 0 24px 100px #03071240;
   font: 15px/1.45 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
   overscroll-behavior: contain;
-}
-#task-brief[data-theme=lab] {
-  --panel: white;
-  --field: #fafaf8;
-  --fg: #171c1e;
-  --hint: #5d6465;
-  --edge: #ccd0cb;
-  --pop: #fa621f;
-  --on-pop: #19130e;
-  --link: #ae3900;
-  --corner: 5px;
-  color-scheme: light;
 }
 #task-brief[data-theme=atlas] {
   --panel: #161412;

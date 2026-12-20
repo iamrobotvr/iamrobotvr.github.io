@@ -1,6 +1,5 @@
 /* Compact continuation of the platform story */
 #network {
-  --gold:#ffd085;
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);
   order:2; align-items:center; gap:6%; margin-top:clamp(30px,3.2vw,50px);
   padding-top:clamp(28px,3vw,46px); border-top:1px solid #cce9ff26;
@@ -91,14 +90,13 @@
 /* Keep the hand, the light strings and the robot visible at every width.
    The center of the illustrated subject sits at 72% of the source frame. */
 .contact {
-  --stage:#040b13;
   position:relative; isolation:isolate; overflow:hidden;
-  padding:0; background:radial-gradient(ellipse at 16% 120%,#0c3642,transparent 62%),var(--stage);
+  padding:0; background:radial-gradient(ellipse at 16% 120%,#0c3642,transparent 62%),var(--deep);
 }
 .contact .wrap { position:relative; min-height:clamp(328px,28vw,420px); gap:0; align-items:center; flex-direction:row; }
 .contact-copy { position:relative; z-index:1; padding:52px 0; width:55%; }
 .contact-copy h2 { text-wrap:balance; }
-.contact-copy p { color:#bdcfdf; max-width:48ch; text-wrap:pretty; }
+.contact-copy p { color:var(--muted); max-width:48ch; text-wrap:pretty; }
 .contact .button { margin-top:28px; background:var(--mint); }
 .contact .button:hover { background:#acfbe0; }
 .contact-art { position:absolute; inset:0; pointer-events:none; }

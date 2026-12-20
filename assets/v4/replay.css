@@ -1,0 +1,11 @@
+@import url("palette.css");
+
+/* Viser runs in a separate document. Only recolor its backdrop and player controls. */
+html body { background: radial-gradient(ellipse at center, #234360, #091724 86%); }
+#root div:has(canvas[data-engine]) { background-color: transparent !important; }
+#root .mantine-Paper-root { background: var(--surface); color: var(--text); }
+#root .mantine-Paper-root button { color: var(--text); }
+#root .mantine-Slider-bar { background: var(--mint) !important; }
+#root .mantine-Slider-track::before { background: var(--edge); }
+#root .mantine-Paper-root input { background: var(--night); color: var(--text); border-color: var(--edge); }
+.lab-view #root .mantine-Paper-root > button:last-child { display: none; }

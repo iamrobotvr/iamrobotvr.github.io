@@ -1,0 +1,51 @@
+/* Connect the research, results, tasks and samples pages to the site palette. */
+:root {
+  --bg: var(--night);
+  --surface-2: var(--raised);
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: #9cb4c8;
+  --line: var(--edge);
+  --line-2: #415f74;
+  --brand: var(--mint);
+  --brand-ink: var(--mint);
+  --std: #8eabc2;
+  --vr: var(--mint);
+  --heat: #07736f;
+  --track: #20394d;
+  --grid: #8ec7df0b;
+  --shadow: 0 8px 28px #0002;
+}
+body { background: radial-gradient(ellipse 80% 600px at 75% 0, #0c2a40, transparent), var(--night); }
+.gridpaper { background-color: transparent; }
+.site-footer, .code { background: var(--deep); }
+.logo-word { filter: brightness(0) invert(1); }
+:focus-visible { outline-color: var(--mint); }
+.eyebrow, .section-head .more, .sample-card .meta a, .finding .big,
+.footer-grid a:hover, .nav-links a[aria-current="page"], .nav-links a:hover { color: var(--mint); }
+.btn-primary, .nav-links .nav-contact, .r3-go, .lang-toggle span.on,
+.chip[aria-pressed="true"], .seg button[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--on-mint);
+}
+.btn-primary:hover, .nav-links .nav-contact:hover, .r3-go:hover {
+  background: #acffe6;
+  color: var(--on-mint);
+}
+.chip[aria-pressed="true"] .n { color: inherit; }
+.search input::placeholder { color: var(--ink-3); }
+.copy { background: var(--raised); color: var(--muted); border-color: var(--line-2); }
+.pip.on.std, .pip.on.vr { color: var(--deep); }
+.r3-stage, .r3-stage iframe, .r3-op, .field-tip { background: var(--deep); }
+.r3-op-view { background: radial-gradient(ellipse at top, var(--raised), var(--surface)); }
+.r3-go-i { background: var(--on-mint); color: var(--mint); }
+.r3-list button[aria-selected="true"], .task-card:hover { border-color: var(--mint); }
+.field-legend button[aria-pressed="true"] { background: var(--raised); border-color: var(--mint); color: var(--mint); }
+.field-legend button[aria-pressed="true"] b { color: inherit; }
+/* The original chart and its keys share a fixed palette with near-black RoboEval dots.
+   Lift the two together for dark backgrounds without altering the video or posters. */
+.field canvas, .field-legend .sw, .r3-list button i { filter: contrast(.58) brightness(1.8); }
+.r3-suite, .field-tip .tip-s { color: var(--mint) !important; }
+.r3-op-tag i, .r3-op-hud em.tg i { background: var(--mint); }
+.r3-op-tag i { box-shadow: 0 0 0 3px #81f5d326; }

@@ -1,27 +1,18 @@
+/* Use the same colors for the paper and the rest of the research pages. */
 :root {
-  --bg: #f7f8fb;
-  --surface: #ffffff;
-  --ink: #0f1729;
-  --ink-2: #48526a;
-  --ink-3: #6b7489;
-  --line: #e3e7ef;
-  --accent: #1d5fd6;
-  --accent-ink: #1747a6;
-  --accent-soft: #e8effc;
-  --hero-a: #0b1a3a;
-  --hero-b: #13306b;
-  --bar-std: #9aa3b5;
-  --bar-vr: #1d5fd6;
-  --track: #eef1f6;
+  --bg: var(--night);
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: #9cb4c8;
+  --line: var(--edge);
+  --accent: var(--mint);
+  --accent-ink: var(--mint);
+  --accent-soft: #103740;
+  --bar-std: #8eabc2;
+  --bar-vr: var(--mint);
+  --track: #20394d;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(15, 23, 41, .05), 0 8px 24px rgba(15, 23, 41, .06);
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  --bg: #0c1120; --surface: #141b2e; --ink: #e8ecf5; --ink-2: #b3bbcf; --ink-3: #8a93a9;
-  --line: #26304a; --accent: #6f9ef5; --accent-ink: #9dbcf8; --accent-soft: #1a2747;
-  --hero-a: #070c19; --hero-b: #102552; --bar-std: #6b7489; --bar-vr: #6f9ef5; --track: #1d2539;
-  color-scheme: dark;
+  --shadow: 0 8px 28px #0002;
 }
 
 * { box-sizing: border-box; }
@@ -40,8 +31,6 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Hero */
 .hero {
-  background: radial-gradient(1200px 500px at 80% -10%, rgba(80, 140, 255, .35), transparent 60%),
-              linear-gradient(160deg, var(--hero-a), var(--hero-b));
   color: #fff;
   text-align: center;
   padding: 72px 0 64px;
@@ -73,7 +62,7 @@ h3 { font-size: 17px; margin: 0 0 6px; }
 .prose p { margin: 0 0 14px; }
 .prose-p { margin: 0 0 22px; }
 
-.card { margin: 0 0 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.card { margin: 0 0 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .card img { width: 100%; }
 .card figcaption { background: var(--surface); color: var(--ink-2); font-size: 14.5px; padding: 14px 20px 16px; border-top: 1px solid var(--line); }
 .teaser { padding-top: 40px !important; }
@@ -140,7 +129,7 @@ table.results { width: 100%; border-collapse: collapse; font-size: 15px; min-wid
 .code { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 14px/1.6 "JetBrains Mono", ui-monospace, monospace; color: var(--ink); }
 .copy { position: absolute; top: 10px; right: 10px; font: 600 13px Inter, system-ui, sans-serif; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); cursor: pointer; }
-.copy:hover { color: var(--ink); border-color: var(--ink-3); }
+.copy:hover { color: var(--ink); border-color: var(--mint); }
 
 footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
 footer p { margin: 0; }
@@ -162,41 +151,31 @@ footer p { margin: 0; }
 .back:hover { color: #fff; border-bottom-color: #fff; }
 footer a { color: inherit; }
 
-/* ---------- Light theme matching the I Am Robot site (2026-12-08) ---------- */
-:root {
-  --bg: #f4f6f9; --surface: #ffffff; --ink: #0f141a; --ink-2: #444e5b; --ink-3: #6b7480; --line: #e3e7ed;
-  --accent: #0f141a; --accent-ink: #0f141a; --accent-soft: #e9edf2; --bar-std: #a7afba; --bar-vr: #0f141a; --track: #eef1f5;
-  --shadow: 0 1px 2px rgba(15, 20, 26, .04), 0 8px 28px rgba(15, 20, 26, .06);
-}
 h1, h2, h3, .stat .num { font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; }
 h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -.03em; }
-a { color: var(--ink); text-underline-offset: 3px; }
+a { text-underline-offset: 3px; }
 .hero {
-  background-color: var(--bg);
-  background-image: linear-gradient(rgba(15, 20, 26, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 20, 26, .045) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background: radial-gradient(ellipse at 74% 5%, #103049, transparent 72%), var(--night);
   color: var(--ink);
   text-align: left;
   padding: 56px 0 120px;
 }
 .hero .wrap { max-width: 1040px; }
-.eyebrow { color: var(--ink-3); font: 500 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; }
+.eyebrow { color: var(--mint); font: 500 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; }
 .hero h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
 .brand { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; font-weight: 800; font-size: 1.5em; letter-spacing: -.045em; }
 .authors { margin-top: 26px; font-size: 17px; }
 .affil { color: var(--ink-3); }
 .links { justify-content: flex-start; }
-.btn { background: var(--surface); border: 1px solid #d2d8e0; color: var(--ink); }
-.btn:hover { background: var(--surface); border-color: var(--ink-3); }
-.btn-disabled:hover { background: var(--surface); border-color: #d2d8e0; }
-.back { color: var(--ink-2); border-bottom-color: rgba(15, 20, 26, .25); }
+.btn { background: var(--surface); border: 1px solid var(--edge); color: var(--ink); }
+.btn:hover { background: var(--surface); border-color: var(--mint); }
+.btn-disabled:hover { background: var(--surface); border-color: var(--edge); }
+.back { color: var(--ink-2); border-bottom-color: var(--edge); }
 .back:hover { color: var(--ink); border-bottom-color: var(--ink); }
-.stat .num { color: var(--ink); }
-.pillars article { border-top-color: var(--ink); }
 
 /* language switch (shared script in /assets/js/i18n.js) */
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid #d2d8e0; background: #fff; cursor: pointer; font: 600 12.5px Inter, system-ui, sans-serif; color: #5b6471; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); cursor: pointer; font: 600 12.5px Inter, system-ui, sans-serif; color: var(--muted); }
 .lang-toggle span { padding: 4px 8px; border-radius: 999px; line-height: 1; }
-.lang-toggle span.on { background: #0f141a; color: #fff; }
+.lang-toggle span.on { background: var(--mint); color: var(--on-mint); }
 .lang-zh body { font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
