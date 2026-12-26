@@ -175,3 +175,4 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
 .fcols h4 { margin: 0 0 4px; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .top nav .cta, .top nav .lang { white-space: nowrap; }
 @media (max-width: 480px) { .brand img + img { display: none; } }
+#research .three { margin-top: 40px; }

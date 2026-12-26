@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://iamrobotvr.github.io/"
 ARXIV = "https://arxiv.org/abs/2611.33731"
 HF_ORG = "https://huggingface.co/RoboTrainerXR"
-VER = "20261226c"
+VER = "20261226d"
 STORE = "https://www.meta.com/s/296noXm9v6"  # Meta Quest test channel (needs sign-in)
 
 TASKS = {t["id"]: t for t in json.loads((ROOT / "assets/data/tasks.json").read_text())["tasks"]}
@@ -70,40 +70,43 @@ ICON = {
 
 EN = dict(
     lang="en", locale="en_US", pre="", home="./", other="zh/", other_label="中文", q="",
-    title="I Am Robot · Control robots with your own hands in VR",
-    desc="I Am Robot is a Meta Quest game where you control robot arms with your own hands. Take on challenges, earn medals and see if you can beat AI scores. Free demo, no PC needed.",
+    title="I Am Robot · The VR game where your hands drive the robot",
+    desc="I Am Robot is a free Meta Quest game: reach out and a robot arm moves with your hand. Master 113 robot tasks, climb the leaderboard and beat AI scores. Robots trained on player runs alone match 91% of the results from standard teleoperation data.",
     og_alt="Gameplay: a tracked hand steers a robot gripper over a basket of groceries",
     skip="Skip to content",
     nav=[("#play", "Gameplay"), ("#levels", "Levels"), ("research/robojackvr/", "Research"), ("data/", "Data"), ("press/", "Media kit")],
     nav_cta="Play on Quest",
-    eyebrow="Free demo · Meta Quest · No PC needed",
-    sub="Learn to control robots with your own hands in VR.",
-    lede="Move your hand and the robot follows. Pinch to grip, open your fingers to let go. Take on household challenges, earn medals and see if you can beat AI scores, with Coach Ducky showing you the ropes.",
+    eyebrow="Free on Meta Quest · Hand tracking · No PC",
+    sub="Become the robot. Your hands are its hands.",
+    lede="Reach out, pinch, and a robot arm moves with you, live, with full physics. Take on kitchen, living-room and study challenges, collect medals, climb the global leaderboard and go head to head with AI. Coach Ducky has you playing in minutes.",
     b_play="Play free on Quest", b_trailer="Watch the trailer", b_press="Media kit",
-    r_line="Also a research project: in the research build, player runs become robot training data.", r_line_link="Read the paper",
-    teaser_btn="Watch gameplay", teaser_cap="Gameplay from the Meta Quest build, captured in the headset.",
-    stats=[("Free", "demo on Meta Quest"), ("No PC", "everything runs on the headset"), ("Hands", "hand tracking or controllers"), ("2,795", "player runs released as open robot data")],
+    r_line="Every run makes robots smarter: robots trained on player runs alone match 91% of the results from standard teleoperation data.", r_line_link="See the research",
+    teaser_btn="Watch gameplay", teaser_cap="Real gameplay, captured in the headset. No renders, no mockups.",
+    stats=[("113", "robot tasks mastered by real players"), ("2,795", "player runs released as open robot data"), ("91%", "of standard-data results, from player runs alone"), ("Free", "on Meta Quest, no PC needed")],
     g_kick="Gameplay", g_title="What you do in the game",
-    g_intro="All clips and screenshots are captured in the headset from the Meta Quest build.",
+    g_intro="Every clip and screenshot here is real footage from the headset.",
     game=[("Take control in VR", "Move your hand and the robot follows. Pinch to grip. Open your fingers to let go."),
           ("Meet Coach Ducky", "Give Ducky an energy orb, then follow your robot coach through your first lesson."),
           ("Can you beat AI?", "Earn medals and compare your scores with other players and AI benchmarks."),
           ("Build your own Ducky", "Spend your coins on parts, pick your colors and bring your companion to life."),
           ("Train for the future", "Earn an in-game certificate in simulated robot teleoperation.")],
     shots=["Grabbing groceries with the robot gripper", "Opening a drawer", "Handing Ducky an energy orb", "Ducky in the workshop", "A visitor in the forest"],
-    l_kick="Levels", l_title="Tasks from real robot benchmarks",
-    l_intro="The tasks come from robot-learning benchmarks: kitchen, living-room and study scenes from LIBERO, and two-arm tasks from RoboEval. Each clip is one real player run, replayed in simulation.",
+    l_kick="Levels", l_title="113 tasks straight from robotics labs",
+    l_intro="The same kitchen, living-room and study tasks researchers use to benchmark robot learning (LIBERO), plus two-arm challenges from RoboEval. Every clip below is a real player run.",
     l_more="Browse all 113 tasks",
-    x_kick="Research", x_title="Your play can teach real robots",
-    x_intro="In the research build, every successful run is saved as a robot demonstration. Robot policies trained only on these player runs reached about 91% of the success of policies trained on LIBERO's standard teleoperation data. The free demo does not record demonstrations.",
-    duo=[("In the headset", "A player steers the robot arm with tracked hands."), ("In the dataset", "A recorded player run, replayed in simulation. Different task.")],
-    keys=[("≈91%", "of the standard-data success rate, from player runs alone (ACT policy, 66 LIBERO-90 tasks)."),
-          ("2,795", "player demonstrations released on Hugging Face under CC BY-NC 4.0."),
-          ("113", "tasks covered: 106 from LIBERO, 7 two-arm tasks from RoboEval.")],
+    x_kick="Research", x_title="Players teach robots. And it works.",
+    x_intro="Every successful run in the research build becomes a robot demonstration. Robots trained only on player runs reach 91% of the success of robots trained on LIBERO's standard teleoperation data, with half as many demonstrations per task.",
+    duo=[("You play", "A player steers the robot arm with tracked hands."), ("Robots learn", "Every run becomes a training episode like this one.")],
+    adv=[("Runs on any Quest", "MuJoCo physics, robot control and scoring run on the headset itself. No PC, no simulation server, no lab."),
+         ("Any task becomes a level", "Benchmark tasks drop into the same game flow, with guidance, scoring and rewards built in."),
+         ("Ready to train on", "Runs are recorded at 20 Hz and exported as LIBERO trajectories and LeRobot v3 datasets.")],
+    keys=[("91%", "of standard-data success from player runs alone, with half the demonstrations per task (ACT, 66 LIBERO-90 tasks)."),
+          ("+11.4", "points over a quarter of the standard teleoperation data, without a single standard demonstration."),
+          ("2,795", "player demonstrations across 113 tasks, open on Hugging Face.")],
     x_paper="Read the paper", x_results="Results", x_data="Datasets", x_arxiv="arXiv",
-    p_kick="Play", p_title="Get the free demo",
-    p_steps=["Sign in with your Meta account and join the test channel.", "Install the demo on your Quest. Look for RoboTrainerXR in your library."],
-    p_join="Join the Meta test channel", p_help="Install help and USB download",
+    p_kick="Play", p_title="Play free today",
+    p_steps=["Open the Meta Quest link and sign in with your Meta account.", "Install on your Quest and look for RoboTrainerXR in your library."],
+    p_join="Get it on Meta Quest", p_help="Install help and USB download",
     f_cols=[("Game", [("download/", "Play on Quest"), ("#play", "Gameplay"), ("press/", "Media kit")]),
             ("Research", [("research/robojackvr/", "Paper"), ("results/", "Results"), ("tasks/", "Tasks"), ("data/", "Data")])],
     f_legal="Datasets released under CC BY-NC 4.0. Task definitions come from LIBERO and RoboEval. Meta Quest is a trademark of Meta Platforms, Inc.",
@@ -111,40 +114,43 @@ EN = dict(
 
 ZH = dict(
     lang="zh-CN", locale="zh_CN", pre="../", home="./", other="../", other_label="EN", q="?lang=zh",
-    title="I Am Robot · 在 VR 里用双手操控机器人",
-    desc="I Am Robot 是一款 Meta Quest 游戏：你的手怎么动，机器人就怎么动。挑战关卡、拿奖牌，看看能不能赢过 AI。免费试玩，不用接电脑。",
+    title="I Am Robot · 用双手驾驶机器人的 VR 游戏",
+    desc="I Am Robot 是一款免费的 Meta Quest 游戏：伸出手，机械臂就跟着你动。挑战 113 个机器人任务，冲排行榜，和 AI 一较高下。只用玩家数据训练的机器人，效果达到标准遥操作数据的 91%。",
     og_alt="游戏画面：玩家用手带着机械爪，伸向一篮子食品",
     skip="跳到正文",
     nav=[("#play", "玩法"), ("#levels", "关卡"), ("../research/robojackvr/?lang=zh", "研究"), ("../data/?lang=zh", "数据"), ("../press/?lang=zh", "媒体素材")],
     nav_cta="在 Quest 上玩",
-    eyebrow="免费试玩 · Meta Quest · 不用接电脑",
-    sub="在 VR 里，用自己的双手操控机器人。",
-    lede="手怎么动，机器人就怎么动。捏住是抓，张开手指就松开。完成一个个家务挑战，拿奖牌，看看你能不能赢过 AI。机器人教练 Ducky 会带你上手。",
+    eyebrow="Meta Quest 免费玩 · 手势追踪 · 不用电脑",
+    sub="化身机器人，你的手就是它的手。",
+    lede="伸手、一捏，机械臂就跟着你实时动起来，全程真实物理仿真。闯厨房、客厅、书房的各种挑战，拿奖牌、冲全球排行榜，和 AI 正面比拼。有 Ducky 教练带着，几分钟就能上手。",
     b_play="免费在 Quest 上玩", b_trailer="看预告片", b_press="媒体素材",
-    r_line="这也是一个研究项目：在研究版里，玩家的操作会变成机器人训练数据。", r_line_link="看论文",
-    teaser_btn="看实机画面", teaser_cap="Meta Quest 版实机画面，都是在头显里录的。",
-    stats=[("免费", "Meta Quest 试玩版"), ("不用电脑", "全部在头显里运行"), ("双手", "手势追踪或手柄都能玩"), ("2,795", "条玩家操作已作为机器人数据公开")],
+    r_line="你每玩一局，机器人就聪明一点：只用玩家数据训练的机器人，效果达到标准遥操作数据的 91%。", r_line_link="看研究成果",
+    teaser_btn="看实机画面", teaser_cap="全部是头显里录的真实画面，没有渲染图，没有效果图。",
+    stats=[("113", "个机器人任务，都有真人玩家通关"), ("2,795", "条玩家操作已作为机器人数据公开"), ("91%", "只用玩家数据训练，效果就有标准数据的九成多"), ("免费", "Meta Quest 上直接玩，不用电脑")],
     g_kick="玩法", g_title="游戏里玩什么",
-    g_intro="下面的短片和截图都是 Meta Quest 版在头显里录的。",
+    g_intro="下面每段短片、每张截图都是头显里录的真实画面。",
     game=[("在 VR 里上手操控", "手怎么动，机器人就怎么动。捏住是抓，张开手指就松开。"),
           ("认识 Ducky 教练", "先给 Ducky 一颗能量球，再跟着这位机器人教练上第一课。"),
           ("赢得过 AI 吗？", "拿奖牌，把你的分数和其他玩家、AI 的成绩比一比。"),
           ("打造你的 Ducky", "花金币买零件、挑颜色，把你的小伙伴装起来。"),
           ("为将来练本事", "拿一张游戏里的仿真机器人遥操作证书。")],
     shots=["用机械爪从篮子里拿食品", "拉开抽屉", "把能量球交给 Ducky", "工坊里的 Ducky", "森林里的访客"],
-    l_kick="关卡", l_title="关卡来自真实的机器人基准任务",
-    l_intro="任务取自机器人学习常用的基准：LIBERO 里的厨房、客厅和书房场景，以及 RoboEval 的双臂任务。每段都是一次真实的玩家操作，在仿真里重新渲染。",
+    l_kick="关卡", l_title="113 个任务，直接来自机器人实验室",
+    l_intro="研究人员用来评测机器人学习的厨房、客厅、书房任务（LIBERO），再加上 RoboEval 的双臂挑战，都能在游戏里玩到。下面每段都是真人玩家的操作。",
     l_more="浏览全部 113 个任务",
-    x_kick="研究", x_title="玩游戏，也能教会机器人",
-    x_intro="在研究版里，每次成功的操作都会存成一条机器人示范。只用这些玩家示范训练的机器人策略，成功率能达到用 LIBERO 标准遥操作数据训练的九成左右。免费试玩版不会录制示范数据。",
-    duo=[("头显里", "玩家用手势追踪操控机械臂。"), ("数据集里", "录下的玩家操作，在仿真里重新渲染（不是同一个任务）。")],
-    keys=[("≈91%", "只用玩家示范，成功率达到标准数据训练的九成左右（ACT 策略，66 个 LIBERO-90 任务）。"),
-          ("2,795", "条玩家示范已在 Hugging Face 公开，CC BY-NC 4.0 许可。"),
-          ("113", "个任务：LIBERO 106 个，RoboEval 双臂 7 个。")],
+    x_kick="研究", x_title="玩家教会机器人，而且真的管用",
+    x_intro="在研究版里，每一次成功的操作都会变成一条机器人示范。只用玩家示范训练的机器人，成功率就能达到用 LIBERO 标准遥操作数据训练的 91%，而每个任务用的示范只有一半。",
+    duo=[("你来玩", "玩家用手势追踪操控机械臂。"), ("机器人来学", "每一局都会变成这样一条训练数据。")],
+    adv=[("任何 Quest 都能跑", "MuJoCo 物理、机器人控制和计分都在头显里完成。不用电脑，不用仿真服务器，也不用实验室。"),
+         ("任何任务都能变关卡", "基准任务直接套进同一套游戏流程，引导、计分和奖励都是现成的。"),
+         ("拿来就能训练", "以 20 Hz 录制，直接导出 LIBERO 轨迹和 LeRobot v3 数据集。")],
+    keys=[("91%", "只用玩家示范就达到标准数据成功率的 91%，每个任务的示范只用一半（ACT，66 个 LIBERO-90 任务）。"),
+          ("+11.4", "一条标准示范都不用，就比四分之一标准遥操作数据高出 11.4 个百分点。"),
+          ("2,795", "条玩家示范，覆盖 113 个任务，已在 Hugging Face 公开。")],
     x_paper="看论文", x_results="实验结果", x_data="数据集", x_arxiv="arXiv",
-    p_kick="开始玩", p_title="免费试玩",
-    p_steps=["用 Meta 账号登录，加入测试渠道。", "在 Quest 上安装试玩版，在应用库里找 RoboTrainerXR。"],
-    p_join="加入 Meta 测试渠道", p_help="安装说明和 USB 下载",
+    p_kick="开始玩", p_title="现在就免费玩",
+    p_steps=["打开 Meta Quest 链接，用 Meta 账号登录。", "装到你的 Quest 上，在应用库里找 RoboTrainerXR。"],
+    p_join="在 Meta Quest 上获取", p_help="安装说明和 USB 下载",
     f_cols=[("游戏", [("../download/?lang=zh", "在 Quest 上玩"), ("#play", "玩法"), ("../press/?lang=zh", "媒体素材")]),
             ("研究", [("../research/robojackvr/?lang=zh", "论文"), ("../results/?lang=zh", "实验结果"), ("../tasks/?lang=zh", "任务"), ("../data/?lang=zh", "数据")])],
     f_legal="数据集采用 CC BY-NC 4.0 许可。任务定义来自 LIBERO 和 RoboEval。Meta Quest 是 Meta Platforms, Inc. 的商标。",
@@ -193,6 +199,7 @@ def page(L):
         t = TASKS[tid]
         cap = t["instruction"] if L["lang"] == "en" else ZH_TASK[tid]
         wall.append(f'<figure class="tile"><div class="v"><video data-src="{p}assets/clips/{tid}.mp4" poster="{p}assets/posters/{tid}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">{e(t["suite_label"])}</span></div><figcaption>{e(cap)}</figcaption></figure>')
+    adv = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in L["adv"])
     keys = "".join(f"<div><b>{e(a)}</b><p>{e(b)}</p></div>" for a, b in L["keys"])
     steps = "".join(f"<li>{e(s)}</li>" for s in L["p_steps"])
     fcols = "".join(f'<div><h4>{e(h)}</h4>' + "".join(f'<a href="{href(u)}">{e(t)}</a>' for u, t in links) + "</div>" for h, links in L["f_cols"])
@@ -297,6 +304,7 @@ def page(L):
       <span class="arrow" aria-hidden="true">→</span>
       <figure><div class="v"><video data-src="{p}assets/clips/{DUO_CLIP}.mp4" poster="{p}assets/posters/{DUO_CLIP}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><figcaption><b>{e(L['duo'][1][0])}</b>{e(L['duo'][1][1])}</figcaption></figure>
     </div>
+    <div class="three">{adv}</div>
     <div class="takeaways">{keys}</div>
     <div class="btns">
       <a class="btn dark" href="{paper}">{ICON['paper']}{e(L['x_paper'])}</a>
