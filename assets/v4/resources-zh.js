@@ -3,13 +3,15 @@
   const zh = window.I18N_ZH.strings;
   Object.assign(zh, {
     'How it works': '平台如何运作',
-    'Play on Quest': 'Quest 试玩',
+    'Play on Quest': '在 Quest 上玩',
+    'Game': '游戏',
+    'Research': '研究',
     'Datasets': '公开数据',
     'Request custom data': '定制训练数据',
     'Menu': '菜单',
     'Switch to English': 'Switch to English',
     'Main': '主导航',
-    'Media kit': '媒体资料',
+    'Media kit': '媒体素材',
     'Results': '实验结果',
     'Task library': '任务库',
     'Data': '数据',

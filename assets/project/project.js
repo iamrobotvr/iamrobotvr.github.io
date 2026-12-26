@@ -1,4 +1,4 @@
-/* I Am Robot project page behaviour (2026-12-26). */
+/* I Am Robot game homepage behaviour (2026-12-26). */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,34 +28,16 @@
     });
   });
 
-  /* 3. Results chart: held-out vs official initial states. */
-  const chart = document.querySelector('[data-chart]');
-  if (chart) {
-    const bars = [...chart.querySelectorAll('.bar')];
-    const set = key => {
-      bars.forEach(bar => {
-        const val = parseFloat(bar.dataset[key]);
-        bar.querySelector('i').style.setProperty('--h', val + '%');
-        bar.querySelector('b').textContent = val.toFixed(1);
-      });
-      const ref = parseFloat(bars[0].dataset[key]);
-      bars.forEach(bar => { const r = bar.querySelector('.ref'); if (r) r.style.setProperty('--r', ref + '%'); });
-      chart.querySelectorAll('.toggle button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
-      chart.querySelectorAll('[data-for]').forEach(el => { el.hidden = el.dataset.for !== key; });
-    };
-    chart.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => set(b.dataset.key)));
-    set('held');
-  }
-
-  /* 4. Copy BibTeX. */
-  document.querySelectorAll('.bib button').forEach(btn => btn.addEventListener('click', async () => {
-    const text = btn.parentElement.querySelector('pre').innerText;
-    try { await navigator.clipboard.writeText(text); } catch (_) {}
-    const old = btn.textContent; btn.textContent = btn.dataset.done || 'Copied';
-    setTimeout(() => { btn.textContent = old; }, 1600);
+  /* 3. Hero "Watch the trailer": scroll to the player and start it. */
+  document.querySelectorAll('[data-play]').forEach(a => a.addEventListener('click', ev => {
+    const sec = document.getElementById(a.dataset.play), btn = sec && sec.querySelector('.play');
+    if (!btn) return;
+    ev.preventDefault();
+    sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    btn.click();
   }));
 
-  /* 5. Hero: real gameplay footage drawn as a halftone dot field. */
+  /* 4. Hero: real gameplay footage drawn as a halftone dot field. */
   const cv = document.querySelector('canvas.dots');
   const src = cv && document.getElementById(cv.dataset.video);
   if (cv && src) {

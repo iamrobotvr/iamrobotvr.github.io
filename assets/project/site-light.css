@@ -20,3 +20,6 @@
 }
 h1, h2 { font-weight: 500 !important; letter-spacing: -.015em; }
 ::selection { background: #f3e2d4; }
+/* Play-on-Quest pill in the shared header (2026-12-26, game-first nav) */
+.nav-links a.nav-cta { background: var(--ink); color: #fff; margin-left: 6px; }
+.nav-links a.nav-cta:hover, .nav-links a.nav-cta[aria-current="page"] { background: #000; color: #fff; }

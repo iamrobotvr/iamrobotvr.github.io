@@ -10,11 +10,12 @@
         <img src="../assets/brand/wordmark-ink.png" alt="I Am Robot" width="165" height="15">
       </a>
       <nav id="res-nav" aria-label="Main">
-        <a href="../results/">Results</a>
+        <a href="../">Game</a>
         <a href="../tasks/">Task library</a>
+        <a href="../research/robojackvr/">Research</a>
         <a href="../data/" data-page="data">Data</a>
-        <a href="../research/robojackvr/">Paper</a>
-        <a href="../download/" data-page="download">Quest demo</a>
+        <a href="../press/" data-page="press">Media kit</a>
+        <a href="../download/" data-page="download" class="res-cta">Play on Quest</a>
       </nav>
       <div class="res-controls">
         <div id="res-language" data-i18n-skip></div>
