@@ -701,6 +701,7 @@ window.I18N_ZH = (function () {
  "Meta Quest is a trademark of Meta Platforms, Inc. I Am Robot is not made or endorsed by Meta.": "Meta Quest 是 Meta Platforms, Inc. 的商标。I Am Robot 并非 Meta 出品，也未获 Meta 背书。",
  "<a class=\"btn btn-ghost\" href=\"../samples/\">Try 7 sample episodes first (67 MB) →</a>": "<a class=\"btn btn-ghost\" href=\"../samples/\">先试试 7 条样例示范（67 MB）→</a>",
  "Paper white": "纸白",
+ "Not just more updates": "不只是训练步数多了",
  "Illustration": "示意图",
   /* 2026-12-17 v3 homepage */
  "Gamers teach robots in VR. <span class=\"hl\">You get the training data.</span>": "玩家在 VR 里教机器人，<span class=\"hl\">训练数据直接交给你。</span>",

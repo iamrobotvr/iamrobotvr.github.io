@@ -15,7 +15,17 @@
     }, { rootMargin: '200px 0px' });
     clips.forEach(v => io.observe(v));
   } else clips.forEach(v => { load(v); });
-  if (reduce) clips.forEach(v => { v.controls = true; v.removeAttribute('autoplay'); });
+  if (reduce) clips.forEach(v => { v.controls = true; v.removeAttribute('autoplay'); v.removeAttribute('aria-hidden'); });
+
+  /* Mobile menu. */
+  const top = document.querySelector('.top'), menu = top && top.querySelector('.menu');
+  if (menu) {
+    const set = open => { top.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+    menu.addEventListener('click', () => set(!top.classList.contains('open')));
+    top.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); menu.focus(); } });
+    document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
+  }
 
   /* 2. Teaser: click to play with sound and native controls. */
   document.querySelectorAll('.player').forEach(p => {
@@ -40,7 +50,7 @@
   /* 4. Hero: real gameplay footage drawn as a halftone dot field. */
   const cv = document.querySelector('canvas.dots');
   const src = cv && document.getElementById(cv.dataset.video);
-  if (cv && src) {
+  if (cv && src && cv.offsetWidth > 0) {  /* hidden on phones: skip the video entirely */
     const ctx = cv.getContext('2d');
     const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d', { willReadFrequently: true });
     const step = 7; let w = 0, h = 0, cols = 0, rows = 0, running = false, last = 0;
@@ -50,7 +60,7 @@
       cols = Math.ceil(w / step); rows = Math.ceil(h / step); tmp.width = cols; tmp.height = rows;
     };
     const draw = () => {
-      if (src.readyState < 2) return;
+      if (src.readyState < 2 || !cols || !rows) return;
       // cover-fit the video into the dot grid
       const vr = src.videoWidth / src.videoHeight, cr = cols / rows;
       let sw = src.videoWidth, sh = src.videoHeight, sx = 0, sy = 0;

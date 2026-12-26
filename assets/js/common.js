@@ -30,7 +30,6 @@
   var STORE = 'https://www.meta.com/s/296noXm9v6';            /* Meta Quest test channel */
   var DEMO = ROOT + 'download/';
   var MAIL = 'hi@cosmicflow.world';
-  var PILOT = ROOT + './#request';
   function logo(home, cls) {
     return '<a class="logo' + (cls || '') + '" href="' + home + '" aria-label="I Am Robot home"><img class="logo-icon" src="' + ROOT + 'assets/brand/icon-64.png?v=20261219" alt="" width="28" height="28"><img class="logo-word" src="' + ROOT + 'assets/brand/wordmark-ink.png?v=20261215" alt="I Am Robot" width="616" height="56"></a>';
   }
@@ -40,7 +39,7 @@
     if (!el) return;
     var home = ROOT + './';
     var links = [
-      ['home', 'Game', home], ['tasks', 'Tasks', ROOT + 'tasks/'], ['research', 'Research', ROOT + 'research/robojackvr/'],
+      ['home', 'Game', home], ['tasks', 'Task library', ROOT + 'tasks/'], ['research', 'Research', ROOT + 'research/robojackvr/'],
       ['data', 'Data', ROOT + 'data/'], ['press', 'Media kit', ROOT + 'press/'], ['download', 'Play on Quest', DEMO]
     ];
     var cur = { results: 'research', samples: 'research' }[PAGE] || PAGE;

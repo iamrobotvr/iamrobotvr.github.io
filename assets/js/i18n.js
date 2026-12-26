@@ -139,6 +139,21 @@
     walk(e);
   }
 
+  /* Links to the site home go to the static Chinese homepage (zh/) in Chinese, / in English. */
+  var SITE_ROOT = (function () {
+    var src = (document.currentScript && document.currentScript.src) || '';
+    var i = src.indexOf('assets/js/i18n.js');
+    return i > 0 ? new URL(src.slice(0, i)).pathname : '/';
+  })();
+  function homeLinks() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      if (u.origin !== location.origin) return;
+      if (u.pathname !== SITE_ROOT && u.pathname !== SITE_ROOT + 'zh/' && u.pathname !== SITE_ROOT + 'index.html') return;
+      a.setAttribute('href', SITE_ROOT + (lang === 'zh' ? 'zh/' : '') + u.hash);
+    });
+  }
   function apply(next, save) {
     lang = next === 'zh' ? 'zh' : 'en';
     if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
@@ -155,6 +170,7 @@
       restore();
     }
     busy = false;
+    homeLinks();
     document.querySelectorAll('.lang-toggle').forEach(sync);
     document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }

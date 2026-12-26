@@ -60,6 +60,9 @@
         link.setAttribute('href', path + '?' + query + link.hash);
       }
     }
+    for (const link of document.querySelectorAll('a[data-film]')) {
+      link.setAttribute('href', `../assets/v4/films/${link.dataset.film}-${I18N.lang()}.mp4`);
+    }
     for (const poster of document.querySelectorAll('img[data-localized-poster]')) {
       const src = poster.getAttribute('src');
       poster.setAttribute('src', src.replace(/-(en|zh)\.webp$/, '-' + I18N.lang() + '.webp'));
@@ -116,4 +119,16 @@
       timer = setTimeout(reset, 2600);
     });
   });
+
+  // Data films play in place instead of leaving the page.
+  for (const view of document.querySelectorAll('a.demo-view[data-film]')) {
+    view.addEventListener('click', e => {
+      e.preventDefault();
+      const v = document.createElement('video');
+      v.src = view.getAttribute('href'); v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.style.cssText = 'display:block;width:100%;height:auto';
+      const box = document.createElement('div'); box.className = 'demo-view'; box.append(v);
+      view.replaceWith(box); v.play().catch(() => {});
+    });
+  }
 })();
