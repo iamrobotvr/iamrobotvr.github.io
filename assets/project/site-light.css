@@ -1,0 +1,22 @@
+/* Paper palette for the pages built on site.css (tasks, results, samples, research). 2026-12-26 */
+:root {
+  --bg: #f7f5ef;
+  --surface: #ffffff;
+  --surface-2: #f1eee6;
+  --ink: #1c1b19;
+  --ink-2: #3b3934;
+  --ink-3: #6b675e;
+  --line: #e2ded3;
+  --line-2: #cfc9bb;
+  --brand: #b4592a;
+  --accent: #1c1b19;
+  --accent-ink: #1c1b19;
+  --accent-soft: #f1eee6;
+  --std: #26251f;
+  --vr: #c4672f;
+  --track: #ece8de;
+  --grid: rgba(60, 55, 40, .05);
+  --display: "Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+}
+h1, h2 { font-weight: 500 !important; letter-spacing: -.015em; }
+::selection { background: #f3e2d4; }

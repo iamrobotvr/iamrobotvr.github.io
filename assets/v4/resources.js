@@ -10,15 +10,14 @@
         <img src="../assets/brand/wordmark-ink.png" alt="I Am Robot" width="165" height="15">
       </a>
       <nav id="res-nav" aria-label="Main">
-        <a href="../#platform">How it works</a>
-        <a href="../#play">Play on Quest</a>
-        <a href="../#data">Datasets</a>
-        <a href="../press/" data-page="press">Media kit</a>
-        <a class="res-mobile" href="../#request">Request custom data</a>
+        <a href="../results/">Results</a>
+        <a href="../tasks/">Task library</a>
+        <a href="../data/" data-page="data">Data</a>
+        <a href="../research/robojackvr/">Paper</a>
+        <a href="../download/" data-page="download">Quest demo</a>
       </nav>
       <div class="res-controls">
         <div id="res-language" data-i18n-skip></div>
-        <a href="../#request" class="res-request">Request custom data</a>
         <button type="button" id="res-menu" aria-label="Menu" aria-controls="res-nav" aria-expanded="false"></button>
       </div>
     </div>`;
@@ -26,7 +25,7 @@
     <div class="wrap res-bar">
       <span data-i18n-skip>© CosmicFlow Technology</span>
       <a href="mailto:hi@cosmicflow.world" data-i18n-skip>hi@cosmicflow.world</a>
-      <a href="../data/" data-page="data">Data &amp; research</a>
+      <a href="../data/" data-page="data">Data</a>
       <a href="../press/" data-page="press">Media kit</a>
       <a href="../download/" data-page="download">Quest demo</a>
       <a href="#top" aria-label="Back to top">↑</a>

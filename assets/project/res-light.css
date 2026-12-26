@@ -1,0 +1,57 @@
+/* Light "paper" theme for the data, download and press pages (2026-12-26).
+   Loaded after resources.css / data.css; matches assets/project/project.css. */
+:root {
+  color-scheme: light;
+  --night: #fbfaf6;
+  --deep: #f1eee6;
+  --surface: #f7f5ef;
+  --raised: #ffffff;
+  --edge: #e2ded3;
+  --text: #1c1b19;
+  --muted: #5f5b53;
+  --mint: #b4592a;     /* accent: same clay orange as the project page */
+  --gold: #8a5a12;
+  --on-mint: #ffffff;
+  background: var(--surface);
+}
+::selection { color: inherit; background: #f3e2d4; }
+body { background: var(--surface); color: var(--text); }
+h1, h2 { font-family: "Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif; font-weight: 500; letter-spacing: -.015em; }
+
+#site-header { background: var(--night); color: var(--text); border-bottom: 1px solid var(--edge); }
+.res-brand img:last-child { filter: none; }
+.res-request { border-color: #cfc9bb; background: #fff; color: var(--text); }
+.res-request:hover { background: #fff; border-color: var(--text); }
+#res-language button { color: var(--muted); }
+#res-language span + span::before { color: #b9b3a6; }
+@media (max-width: 760px) {
+  #res-nav a { border-top-color: var(--edge); }
+  #res-menu::before, #res-menu::after { background: var(--text); }
+}
+
+.resource-hero { background: var(--night); color: var(--text);
+  background-image: radial-gradient(rgba(60,55,40,.12) 1px, transparent 1.2px); background-size: 7px 7px; }
+.resource-hero .lede { color: #3b3934; }
+.res-band { background: var(--surface); }
+
+.button:not(.outline) { color: #fff; background: var(--text); border-color: var(--text); }
+.button:not(.outline):hover { background: #000; }
+.button.outline { border-color: #cfc9bb; background: #fff; }
+.button.outline:hover { border-color: var(--text); }
+
+.quest-steps li { color: #3b3934; }
+.quest-steps li::before { background: #f3e2d4; }
+.quest-steps b { color: var(--text); }
+.res-instructions pre { background: #fff; border: 1px solid var(--edge); }
+
+.res-grid.res-branding img { background: #1c1b19; }
+.res-grid.res-branding .light { background: #fff; }
+.res-grid .res-preview::after { background: #1c1b19d9; }
+.res-save { border-color: #cfc9bb; }
+.res-swatches li::before { box-shadow: inset 0 0 0 1px #0000001a; }
+
+/* data.css */
+.data-code { background: #fff; color: var(--text); border-color: var(--edge); }
+.data-code > div span { color: var(--muted); }
+.data-code pre span { color: #2f6b3a; }
+.demo-view { background: #fff; border-color: var(--edge); box-shadow: 0 22px 60px -30px rgba(30,25,10,.35); }

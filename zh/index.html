@@ -2,24 +2,24 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#06111f">
-<style>html { color-scheme:dark; background:#06111f; color:#f3f8ff } a { color:#81f5d3 }</style>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I Am Robot · 让玩家在游戏里教机器人</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<title>I Am Robot · 把机器人任务做成 VR 游戏</title>
+<meta name="description" content="I Am Robot 是一款 Meta Quest 一体机游戏，玩家用双手操控仿真机械臂，每次尝试都会记录成一条机器人示范。已公开 113 个任务、2,795 条示范。">
 <link rel="canonical" href="https://iamrobotvr.github.io/zh/">
 <link rel="alternate" hreflang="en" href="https://iamrobotvr.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://iamrobotvr.github.io/zh/">
-<meta name="description" content="企业出题，I Am Robot 把任务做成 Quest 关卡。玩家为奖牌和排名反复挑战。已有 2,795 条公开示范，覆盖 113 个任务。">
-<meta property="og:title" content="I Am Robot · 玩家冲榜，机器人学动作。">
-<meta property="og:description" content="企业出题，玩家在 Quest 上闯关冲榜，机器人团队用成功示范训练模型。">
+<link rel="alternate" hreflang="x-default" href="https://iamrobotvr.github.io/">
+<meta property="og:title" content="I Am Robot · 把机器人任务做成 VR 游戏">
+<meta property="og:description" content="I Am Robot 是一款 Meta Quest 一体机游戏，玩家用双手操控仿真机械臂，每次尝试都会记录成一条机器人示范。已公开 113 个任务、2,795 条示范。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:url" content="https://iamrobotvr.github.io/zh/">
-<meta property="og:image" content="https://iamrobotvr.github.io/assets/press/thumb-I-Am-Robot-Landscape-2560x1440.jpg">
-<meta property="og:image:alt" content="I Am Robot：玩家用手操控机械臂，Ducky 在一旁观看">
 <meta property="og:site_name" content="I Am Robot">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="450">
+<meta property="og:url" content="https://iamrobotvr.github.io/zh/">
+<meta property="og:image" content="https://iamrobotvr.github.io/assets/project/og.jpg">
+<meta property="og:image:alt" content="游戏画面：玩家用手带着机械爪，伸向一篮子食品">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png?v=20261224">
@@ -27,14 +27,10 @@
 <link rel="icon" type="image/png" sizes="96x96" href="../assets/brand/favicon-96.png?v=20261224">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png?v=20261224">
 <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261224">
-<meta http-equiv="refresh" content="0; url=../?lang=zh">
-<script>
-  const target = new URL('../', location.href);
-  target.search = location.search;
-  target.searchParams.set('lang','zh');
-  target.hash = location.hash;
-  location.replace(target.href);
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="../assets/project/project.css?v=20261226">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -73,12 +69,161 @@
    "publisher": {
     "@id": "https://iamrobotvr.github.io/#organization"
    }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Ben Ma"
+    },
+    {
+     "@type": "Person",
+     "name": "Jixuan Cai"
+    }
+   ],
+   "datePublished": "2026",
+   "url": "https://arxiv.org/abs/2611.33731",
+   "publisher": {
+    "@id": "https://iamrobotvr.github.io/#organization"
+   }
   }
  ]
 }
 </script>
 </head>
 <body>
-<p>正在打开中文首页… <a href="../?lang=zh">点这里</a></p>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="I Am Robot"><img src="../assets/brand/icon-64.png" alt="" width="34" height="34"><img src="../assets/brand/wordmark-ink.png" alt="I Am Robot" width="143" height="13"><span class="sep"></span><span class="org">CosmicFlow</span></a>
+    <nav aria-label="Site"><a href="#results">实验结果</a><a href="../tasks/?lang=zh">任务</a><a href="../data/?lang=zh">数据</a><a href="../research/robojackvr/?lang=zh">论文</a><a class="lang" href="../" hreflang="en">EN</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <canvas class="dots" data-video="hero-src" aria-hidden="true"></canvas>
+  <video id="hero-src" data-src="../assets/game/store/control.mp4" muted loop playsinline preload="none" class="src" aria-hidden="true"></video>
+  <div class="wrap">
+    <h1 id="title">I Am Robot</h1>
+    <p class="sub">把机器人任务做成 VR 游戏，让示范数据跟着玩家一起变多</p>
+    <ul class="authors"><li>Ben Ma</li><li>Jixuan Cai</li></ul>
+    <p class="affil">CosmicFlow Technology</p>
+    <p class="lede">I Am Robot 是一款 Meta Quest 一体机游戏。玩家直接用双手操控仿真机械臂，每一次尝试都会记录成一条机器人示范。MuJoCo 物理仿真就在头显里跑，采集时不需要电脑，也不需要仿真服务器。只用这些玩家示范训练出的策略，成功率能达到用 LIBERO 全量遥操作数据训练的九成左右。</p>
+    <div class="btns">
+      <a class="btn dark" href="https://arxiv.org/abs/2611.33731"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>论文 · arXiv</a>
+      <a class="btn" href="https://huggingface.co/RoboTrainerXR"><span class="hf" aria-hidden="true">🤗</span>数据集</a>
+      <a class="btn" href="../download/?lang=zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="4"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/></svg>在 Quest 上玩</a>
+      <a class="btn" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7 4 12l4 5M16 7l4 5-4 5"/></svg>引用</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec teaser" aria-label="Trailer">
+  <div class="wrap">
+    <figure>
+      <div class="player">
+        <video data-full="../assets/video/trailer-gameplay.mp4" poster="../assets/video/trailer-gameplay-poster.jpg" playsinline preload="none"></video>
+        <button class="play" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>看实机画面 · 0:47</span></button>
+      </div>
+      <figcaption>Meta Quest 版实机画面（0:47），都是在头显里录的。</figcaption>
+    </figure>
+    <div class="stats"><div><b>113</b><span>个公开任务：LIBERO 106 个，RoboEval 双臂 7 个</span></div><div><b>2,795</b><span>条公开的玩家示范，LeRobot v3 格式</span></div><div><b>21</b><span>名玩家参与了上线前的采集</span></div><div><b>≈91%</b><span>只用 VR 数据，达到全量标准数据的成功率比例</span></div></div>
+  </div>
+</section>
+
+<section class="sec alt" id="method" aria-labelledby="m-title">
+  <div class="wrap">
+    <p class="kicker">方法</p>
+    <h2 id="m-title">怎么做到的</h2>
+    <p class="intro">把基准里的机器人任务做成一关游戏。玩家看到的是关卡，数据集里存下的是一条遥操作轨迹。</p>
+    <div class="duo">
+      <figure><div class="v"><video data-src="../assets/game/store/control.mp4" poster="../assets/game/store/control-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><figcaption><b>头显里</b>玩家用手势追踪操控机械臂。</figcaption></figure>
+      <span class="arrow" aria-hidden="true">→</span>
+      <figure><div class="v"><video data-src="../assets/clips/libero-90-kitchen-scene1-open-the-top-drawer-of-the-cabinet-and-put-the-bowl-in-it.mp4" poster="../assets/posters/libero-90-kitchen-scene1-open-the-top-drawer-of-the-cabinet-and-put-the-bowl-in-it.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><figcaption><b>数据集里</b>录下的玩家示范，在仿真里重新渲染（不是同一个任务）。</figcaption></figure>
+    </div>
+    <ol class="flow"><li><b>基准任务</b><span>LIBERO · RoboEval · SO101</span></li><li><b>Quest 关卡</b><span>MuJoCo 在头显上运行</span></li><li><b>玩家尝试</b><span>空手或手柄</span></li><li><b>示范记录</b><span>20 Hz 图像、状态、动作</span></li><li><b>训练策略</b><span>LeRobot v3 · ACT</span></li></ol>
+    <div class="three"><div><span class="n">01</span><h3>全部跑在头显上</h3><p>机器人控制、MuJoCo 动力学和成功判定都在普通 Quest 上原生运行。采集时不用接电脑，也不用仿真服务器。</p></div><div><span class="n">02</span><h3>任务直接变关卡</h3><p>每个任务写清楚场景资源、控制方式、复位、成功条件和录制格式；游戏层再加上引导、计分和奖励。新任务可以直接套用同一套游戏流程。</p></div><div><span class="n">03</span><h3>每次尝试都是数据</h3><p>以 20 Hz 录制，转成 LIBERO 格式轨迹和 LeRobot v3 数据集，拿来就能做模仿学习。</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="results" aria-labelledby="r-title">
+  <div class="wrap" data-chart>
+    <p class="kicker">实验结果 · LIBERO-90 · ACT · 4 个种子</p>
+    <div class="row-head">
+      <h2 id="r-title">玩家玩出来的示范，能训练机器人吗？</h2>
+      <div class="toggle" role="group" aria-label="Test set"><button type="button" data-key="held" aria-pressed="true">预留初始状态</button><button type="button" data-key="off" aria-pressed="false">官方初始状态</button></div>
+    </div>
+    <p class="intro">同一个 ACT 策略从零开始训练，只换训练数据：玩家的 VR 示范、LIBERO 的标准遥操作数据，或两者混合。测试覆盖 VR 数据涉及的 <b>66 个 LIBERO-90 任务</b>，柱子是四个训练种子的平均成功率。</p>
+    <div class="chart">
+      <div class="bars"><div class="bar std" data-held="76.6" data-off="73.5" role="img" aria-label="标准数据 100%: 76.6% / 73.5%"><i style="--h:76.6%"><b>76.6</b></i></div><div class="bar vr" data-held="69.6" data-off="68.2" role="img" aria-label="只用 VR: 69.6% / 68.2%"><i style="--h:69.6%"><b>69.6</b></i><span class="ref"></span></div><div class="bar vr" data-held="66.6" data-off="69.2" role="img" aria-label="VR + 标准 25%: 66.6% / 69.2%"><i style="--h:66.6%"><b>66.6</b></i><span class="ref"></span></div><div class="bar std" data-held="58.2" data-off="54.8" role="img" aria-label="标准数据 25%: 58.2% / 54.8%"><i style="--h:58.2%"><b>58.2</b></i><span class="ref"></span></div><div class="bar vr matched" data-held="65.3" data-off="68.7" role="img" aria-label="只用 VR（同步数）: 65.3% / 68.7%"><i style="--h:65.3%"><b>65.3</b></i><span class="ref"></span></div><div class="bar std matched" data-held="54.8" data-off="55.8" role="img" aria-label="标准 25%（同步数）: 54.8% / 55.8%"><i style="--h:54.8%"><b>54.8</b></i><span class="ref"></span></div></div>
+      <div class="axis"><div><strong>标准数据 100%</strong><span>每任务 40 条 · 33.5 万步</span></div><div><strong>只用 VR</strong><span>每任务约 20 条 · 12.7 万步</span></div><div><strong>VR + 标准 25%</strong><span>每任务约 20 + 10 条 · 21 万步</span></div><div><strong>标准数据 25%</strong><span>每任务 10 条 · 8.3 万步</span></div><div><strong>只用 VR（同步数）</strong><span>每任务约 20 条 · 21 万步</span></div><div><strong>标准 25%（同步数）</strong><span>每任务 10 条 · 21 万步</span></div></div>
+      <div class="legend"><span><i></i>只用标准数据</span><span><i class="vr"></i>用了 VR 数据</span><span><i class="m"></i>同步数对照（都训练 21 万步）</span><span>虚线：标准数据 100%</span></div>
+    </div>
+    <div class="takeaways" data-for="held"><div><b>91%</b><p>只用 VR 数据，一条标准示范都不用、每个任务的条数也只有一半左右，就达到全量标准数据的 91%。</p></div><div><b>+11.4</b><p>只用 VR 数据，比用 25% 标准数据高 11.4 个百分点。</p></div><div><b>58.2 → 66.6</b><p>在 25% 标准数据里加入 VR 数据后的成功率变化，标准示范少用了 75%。</p></div></div><div class="takeaways" data-for="off" hidden><div><b>93%</b><p>只用 VR 数据，一条标准示范都不用、每个任务的条数也只有一半左右，就达到全量标准数据的 93%。</p></div><div><b>+13.4</b><p>只用 VR 数据，比用 25% 标准数据高 13.4 个百分点。</p></div><div><b>54.8 → 69.2</b><p>在 25% 标准数据里加入 VR 数据后的成功率变化，标准示范少用了 75%。</p></div></div>
+    <p class="note">预留初始状态：每个任务取 10 条未参与训练的标准示范的起始状态，共 660 次测试。官方初始状态：每个任务 5 个 LIBERO 官方起始状态，共 330 次。训练用的是 21 名上线前玩家采集的 1,310 条 VR 示范，公开数据集是另一份有重叠的数据。在没有 VR 数据的 24 个 LIBERO-90 任务上，只用 VR 训练的成功率接近 0%。</p>
+    <a class="more" href="../results/?lang=zh">看每个任务、每种配方的成绩 →</a>
+  </div>
+</section>
+
+<section class="sec alt" id="tasks" aria-labelledby="w-title">
+  <div class="wrap">
+    <p class="kicker">任务</p>
+    <div class="row-head"><h2 id="w-title">113 个任务，各放一段玩家录像</h2><a class="more" href="../tasks/?lang=zh">浏览全部 113 个任务 →</a></div>
+    <p class="intro">每段都是一次成功的玩家示范，在仿真里重新渲染。LIBERO 任务用单臂，RoboEval 任务用双臂。</p>
+    <div class="wall"><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it.mp4" poster="../assets/posters/libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-10</span></div><figcaption>打开灶台，把摩卡壶放上去</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/liftpot.mp4" poster="../assets/posters/liftpot.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">RoboEval</span></div><figcaption>双臂抬起锅</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.mp4" poster="../assets/posters/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-90</span></div><figcaption>把酒瓶放到酒架上</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-10-kitchen-scene6-put-the-yellow-and-white-mug-in-the-microwave-and-close-it.mp4" poster="../assets/posters/libero-10-kitchen-scene6-put-the-yellow-and-white-mug-in-the-microwave-and-close-it.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-10</span></div><figcaption>把黄白杯子放进微波炉并关门</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-90-kitchen-scene1-open-the-top-drawer-of-the-cabinet-and-put-the-bowl-in-it.mp4" poster="../assets/posters/libero-90-kitchen-scene1-open-the-top-drawer-of-the-cabinet-and-put-the-bowl-in-it.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-90</span></div><figcaption>拉开上层抽屉，把碗放进去</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/picksinglebookfromtablepositionandorientation.mp4" poster="../assets/posters/picksinglebookfromtablepositionandorientation.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">RoboEval</span></div><figcaption>从桌上拿起一本书</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-10-living-room-scene2-put-both-the-alphabet-soup-and-the-tomato-sauce-in-the-basket.mp4" poster="../assets/posters/libero-10-living-room-scene2-put-both-the-alphabet-soup-and-the-tomato-sauce-in-the-basket.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-10</span></div><figcaption>把字母汤和番茄酱都放进篮子</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-90-kitchen-scene2-stack-the-middle-black-bowl-on-the-back-black-bowl.mp4" poster="../assets/posters/libero-90-kitchen-scene2-stack-the-middle-black-bowl-on-the-back-black-bowl.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-90</span></div><figcaption>把中间的黑碗叠到后面的黑碗上</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-10-study-scene1-pick-up-the-book-and-place-it-in-the-back-compartment-of-the-caddy.mp4" poster="../assets/posters/libero-10-study-scene1-pick-up-the-book-and-place-it-in-the-back-compartment-of-the-caddy.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-10</span></div><figcaption>拿起书，放进收纳架后格</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/packboxpositionandorientation.mp4" poster="../assets/posters/packboxpositionandorientation.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">RoboEval</span></div><figcaption>双臂合上纸箱</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-90-kitchen-scene3-turn-on-the-stove-and-put-the-frying-pan-on-it.mp4" poster="../assets/posters/libero-90-kitchen-scene3-turn-on-the-stove-and-put-the-frying-pan-on-it.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-90</span></div><figcaption>打开灶台，把平底锅放上去</figcaption></figure><figure class="tile"><div class="v"><video data-src="../assets/clips/libero-10-living-room-scene5-put-the-white-mug-on-the-left-plate-and-put-the-yellow-and-white-mug-on-the-right-plate.mp4" poster="../assets/posters/libero-10-living-room-scene5-put-the-white-mug-on-the-left-plate-and-put-the-yellow-and-white-mug-on-the-right-plate.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tag">LIBERO-10</span></div><figcaption>白杯放左盘，黄白杯放右盘</figcaption></figure></div>
+    <div class="links"><a class="more" href="../samples/?lang=zh">逐帧查看 7 条样例 →</a></div>
+  </div>
+</section>
+
+<section class="sec" id="game" aria-labelledby="g-title">
+  <div class="wrap">
+    <p class="kicker">游戏</p>
+    <h2 id="g-title">Meta Quest 上免费玩</h2>
+    <p class="intro">玩家用手势追踪操控机器人，和 AI 比分，攒零件给自己的机器人伙伴 Ducky 换装。下面的画面都是在头显里录的。</p>
+    <div class="game"><figure class="gcard"><div class="v"><video data-src="../assets/game/store/control.mp4" poster="../assets/game/store/control-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>在 VR 里上手操控</h3><p>手怎么动，机器人就怎么动。捏住是抓，张开是放。</p></figure><figure class="gcard"><div class="v"><video data-src="../assets/game/store/ai.mp4" poster="../assets/game/store/ai-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>赢得过 AI 吗？</h3><p>每一局结束，你的分数都会和 AI 的成绩摆在一起。</p></figure><figure class="gcard"><div class="v"><video data-src="../assets/game/store/ducky.mp4" poster="../assets/game/store/ducky-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>Ducky 教练</h3><p>机器人伙伴 Ducky 会带你过前几课。</p></figure><figure class="gcard"><div class="v"><video data-src="../assets/game/store/workshop.mp4" poster="../assets/game/store/workshop-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>打造你的 Ducky</h3><p>在工坊里花金币换零件、换颜色。</p></figure><figure class="gcard"><div class="v"><video data-src="../assets/game/store/certificate.mp4" poster="../assets/game/store/certificate-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>考一张证书</h3><p>通关累积起来，能拿到游戏里的遥操作证书。</p></figure></div>
+    <div class="btns"><a class="btn dark" href="../download/?lang=zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="4"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/></svg>在 Quest 上免费玩</a><a class="btn" href="../press/?lang=zh">媒体素材</a></div>
+  </div>
+</section>
+
+<section class="sec alt" id="data" aria-labelledby="d-title">
+  <div class="wrap">
+    <p class="kicker">公开数据</p>
+    <h2 id="d-title">数据集</h2>
+    <p class="intro">精选的成功示范已发布在 Hugging Face，LeRobot v3 格式，CC BY-NC 4.0 许可（非商用，需署名）。</p>
+    <div class="data"><a class="dcard" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr"><code>RoboTrainerXR/iamrobot-libero-vr</code><p>LIBERO 任务上的单臂 VR 示范。</p><div class="meta"><span>106 个任务</span><span>1,852 条示范</span><span>LeRobot v3</span><span>CC BY-NC 4.0</span></div><span class="go">在 Hugging Face 打开 →</span></a><a class="dcard" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr"><code>RoboTrainerXR/iamrobot-roboeval-vr</code><p>RoboEval 任务上的双臂 VR 示范。</p><div class="meta"><span>7 个任务</span><span>943 条示范</span><span>LeRobot v3</span><span>CC BY-NC 4.0</span></div><span class="go">在 Hugging Face 打开 →</span></a></div>
+    <pre class="code"><span class="k">from</span> lerobot.datasets.lerobot_dataset <span class="k">import</span> LeRobotDataset
+
+ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)
+x = ds[<span class="s">0</span>]
+print(x[<span class="s">"task_id"</span>], x[<span class="s">"action"</span>].shape)   <span class="c"># 20 Hz OSC actions</span></pre>
+    <div class="links"><a class="more" href="../data/?lang=zh">数据格式和快速上手 →</a><a class="more" href="../samples/?lang=zh">7 条样例 →</a><a class="more" href="../research/?lang=zh">研究概览 →</a></div>
+  </div>
+</section>
+
+<section class="sec" id="cite" aria-labelledby="c-title">
+  <div class="wrap">
+    <h2 id="c-title">引用</h2>
+    <div class="bib"><pre>@misc{ma2026robojackvr,
+  title         = {RoboJackVR: Turning Robot Tasks into VR Games
+                   for Scalable Demonstration Collection},
+  author        = {Ma, Ben and Cai, Jixuan},
+  year          = {2026},
+  eprint        = {2611.33731},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2611.33731}
+}</pre><button type="button" data-done="已复制">复制</button></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>© 2026 CosmicFlow Technology · <a href="mailto:hi@cosmicflow.world">hi@cosmicflow.world</a><small>数据集采用 CC BY-NC 4.0 许可。任务定义来自 LIBERO 和 RoboEval。Meta Quest 是 Meta Platforms, Inc. 的商标。</small></div>
+    <nav aria-label="Footer"><a href="../research/robojackvr/?lang=zh">论文页</a><a href="../results/?lang=zh">实验结果</a><a href="../tasks/?lang=zh">任务</a><a href="../data/?lang=zh">数据</a><a href="../download/?lang=zh">Quest 试玩</a><a href="../press/?lang=zh">媒体素材</a></nav>
+  </div>
+</footer>
+<script src="../assets/project/project.js?v=20261226" defer></script>
 </body>
 </html>

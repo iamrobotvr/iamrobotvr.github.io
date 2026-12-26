@@ -40,8 +40,8 @@
     if (!el) return;
     var home = ROOT + './';
     var links = [
-      ['how', 'How it works', home + '#how'], ['labs', 'For teams', home + '#labs'],
-      ['tasks', 'Tasks', ROOT + 'tasks/'], ['data', 'Data', ROOT + 'data/'], ['research', 'Research', ROOT + 'research/']
+      ['results', 'Results', ROOT + 'results/'], ['tasks', 'Tasks', ROOT + 'tasks/'], ['samples', 'Samples', ROOT + 'samples/'],
+      ['data', 'Data', ROOT + 'data/'], ['research', 'Paper', ROOT + 'research/robojackvr/']
     ];
     el.className = 'site-header';
     el.innerHTML =
@@ -49,13 +49,12 @@
       logo(home) +
       '<nav class="nav-links" id="nav-links" aria-label="Main">' + links.map(function (l) {
         return '<a href="' + l[2] + '"' + (PAGE === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
-      }).join('') + '<a class="nav-contact" href="' + home + '#contact">Contact us</a></nav>' +
+      }).join('') + '</nav>' +
       '<div class="nav-right">' +
       '<a class="icon-link hide-sm" href="' + HF + '" target="_blank" rel="noopener" title="Datasets on Hugging Face" aria-label="Datasets on Hugging Face">' + ICON.db + '</a>' +
-      '<a class="btn btn-primary btn-sm" href="' + home + '#contact">Contact us</a>' +
       '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">' + ICON.menu + '</button>' +
       '</div></div>';
-    if (window.I18N) { var nr = el.querySelector('.nav-right'); nr.insertBefore(window.I18N.button(), nr.querySelector('.btn')); }
+    if (window.I18N) { var nr = el.querySelector('.nav-right'); nr.insertBefore(window.I18N.button(), nr.querySelector('.nav-toggle')); }
     var t = el.querySelector('.nav-toggle');
     t.addEventListener('click', function () {
       var open = el.classList.toggle('nav-open');
@@ -72,12 +71,11 @@
     el.innerHTML =
       '<div class="wrap footer-grid">' +
       '<div>' + logo(ROOT + './') +
-      '<p>A VR platform for robot data: gamers teach robots, robot teams get the data. Made by CosmicFlow Technology.</p></div>' +
-      '<div><h4>Play</h4><a href="' + DEMO + '">Download the Quest demo</a><a href="' + STORE + '" target="_blank" rel="noopener">Meta Quest test channel</a><a href="' + ROOT + './#how">How it works</a><a href="' + ROOT + './#faq">FAQ</a><a href="' + YT + '" target="_blank" rel="noopener">YouTube</a><a href="https://devpost.com/software/robotrainerxr" target="_blank" rel="noopener">Devpost</a></div>' +
-      '<div><h4>For teams</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'data/">Data</a><a href="' + ROOT + 'samples/">Data samples</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
-      '<div><h4>Research</h4><a href="' + ROOT + 'research/">Research overview</a><a href="' + ROOT + 'results/">Per-task results</a><a href="' + ROOT + 'research/robojackvr/">RoboJackVR paper</a><a href="' + ROOT + 'research/robojackvr/#bibtex">Citation</a><a href="' + ROOT + 'v1/">Previous homepage</a></div>' +
-      '<div><h4>Press</h4><a href="' + ROOT + 'press/">Media kit</a></div>' +
-      '<div><h4>Contact</h4><a href="mailto:' + MAIL + '">' + MAIL + '</a><a href="' + PILOT + '">Discuss a data collection pilot</a><a href="mailto:' + MAIL + '?subject=I%20Am%20Robot%20investor%20inquiry">Investor inquiries</a></div>' +
+      '<p>A Meta Quest game that turns robot tasks into play, and play into robot demonstrations. By CosmicFlow Technology.</p></div>' +
+      '<div><h4>Project</h4><a href="' + ROOT + './">Home</a><a href="' + ROOT + 'results/">Per-task results</a><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'samples/">Data samples</a><a href="' + ROOT + 'data/">Data</a></div>' +
+      '<div><h4>Research</h4><a href="' + ROOT + 'research/robojackvr/">RoboJackVR paper</a><a href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">arXiv</a><a href="' + ROOT + 'research/">Research overview</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
+      '<div><h4>Game</h4><a href="' + DEMO + '">Download the Quest demo</a><a href="' + ROOT + 'press/">Media kit</a></div>' +
+      '<div><h4>Contact</h4><a href="mailto:' + MAIL + '">' + MAIL + '</a></div>' +
       '</div>' +
       '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. Meta Quest is a trademark of Meta Platforms, Inc.</div>';
   }
