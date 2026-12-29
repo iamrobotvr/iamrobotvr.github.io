@@ -163,14 +163,14 @@
       <circle cx="969.5" cy="343" r="6.6"/>
     </g>
     <g fill="#e55024" stroke="#fff" stroke-width="3">
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(160.7 112.7) rotate(45)"><title>Silicon Valley, CA</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(302.6 99) rotate(45)"><title>Boston</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(499.6 73.6) rotate(45)"><title>London</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(532.2 82.9) rotate(45)"><title>Munich, Germany</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(651.1 148.8) rotate(45)"><title>Abu Dhabi</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(823.4 105.8) rotate(45)"><title>Beijing</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(816.8 154.1) rotate(45)"><title>Shenzhen</title></rect>
-      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(888 117.6) rotate(45)"><title>Tokyo</title></rect>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(160.7 112.7) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(302.6 99) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(499.6 73.6) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(532.2 82.9) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(651.1 148.8) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(823.4 105.8) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(816.8 154.1) rotate(45)"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="3" transform="translate(888 117.6) rotate(45)"/>
     </g>
   </g>
 </svg>

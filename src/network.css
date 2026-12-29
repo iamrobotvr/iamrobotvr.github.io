@@ -38,8 +38,8 @@
   white-space: nowrap;
 }
 .network-flow svg { color: #6d7f87; width: clamp(20px,2.5vw,34px); }
-.network-flow span { display: inline-flex; align-items: center; gap: .31em; }
-.network-flow .network-company::before, .network-flow .network-player::before {
+.network-flow span, .network-legend span { display: inline-flex; align-items: center; gap: .31em; }
+.task-network .network-company::before, .task-network .network-player::before {
   content: "";
   width: .34em;
   height: .34em;
@@ -48,7 +48,7 @@
   transform: rotate(45deg);
   margin-inline: .05em;
 }
-.network-flow .network-player::before { background: var(--player); border-radius: 50%; }
+.task-network .network-player::before { background: var(--player); border-radius: 50%; }
 .task-network figcaption p {
   margin: 0;
   font-size: clamp(15px,1.2vw,17px);
@@ -131,7 +131,7 @@
   .network-label { font-size: 10px; }
 }
 
-/* The compact map stays in place. Native popover controls add city labels on demand. */
+/* The compact map stays in place. The popover shows a larger view of the same map. */
 .network-enlarge, #network-detail { display: none; }
 @supports selector(:popover-open) {
   .network-enlarge {
@@ -198,31 +198,15 @@
 #network-detail svg { display: block; width: 100%; margin: 18px 0; }
 #network-detail image { filter: saturate(.5) brightness(.9); }
 #network-detail .network-lines { stroke-width: 1.45; opacity: .6; }
-.hub-callouts path { fill: none; stroke: #bd4720; stroke-width: 1.4; }
-.hub-callouts text { fill: #152536; font: 650 16px DM,system-ui,sans-serif; dominant-baseline: central; }
-.hub-label { paint-order: stroke; stroke: #fcfcf9; stroke-width: 6px; stroke-linejoin: round; }
-#network-detail p { margin: 0; color: #4c5b66; font-size: 14px; line-height: 1.45; }
-#network-detail .hub-key { display: none; }
-@media (max-width: 840px) {
-  #network-detail .hub-label { display: none; }
-  #network-detail g.hub-key { display: inline; }
-  .hub-callouts path { stroke-width: 2.8; }
-  .hub-key circle { fill: #13202c; stroke: #fcfcf9; stroke-width: 3; }
-  .hub-key text { fill: white; font-size: 32px; }
-  #network-detail ol.hub-key {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 5px 10px;
-    padding: 13px 0;
-    border-block: 1px solid #15253626;
-    margin: 0 0 14px;
-    list-style: none;
-    counter-reset: location;
-    font: 550 clamp(12px,3.4vw,16px)/1.45 DM,system-ui,sans-serif;
-    color: #13202c;
-  }
-  .hub-key li { display: flex; align-items: center; gap: 6px; counter-increment: location; }
-  .hub-key li::before { content: counter(location); border-radius: 50%; background: #13202c; color: white; width: 17px; text-align: center; font: 600 11px/17px DM,system-ui,sans-serif; flex-shrink: 0; }
-  #network-detail p { font-size: 12px; }
-  #network-heading { text-wrap: balance; }
+.network-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px clamp(12px, 3vw, 24px);
+  flex-wrap: wrap;
+  font-size: clamp(12px, 2.8vw, 15px);
+  line-height: 1.4;
 }
+.network-legend span { gap: .55em; }
+.task-network .network-legend span::before { width: .65em; height: .65em; }
+.network-legend small { margin-left: auto; font-size: .9em; color: #4c5b66; }
+#network-heading { text-wrap: balance; }
