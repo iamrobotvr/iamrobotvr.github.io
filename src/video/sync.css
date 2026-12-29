@@ -1,0 +1,33 @@
+.dual{position:relative;scroll-margin-top:90px}
+.dual .pair-source{position:absolute;pointer-events:none;height:1px;width:1px;top:1px;left:0;opacity:0}
+.dual .twin canvas{position:absolute;display:block;inset:0;width:100%;height:100%;visibility:hidden}
+.dual.has-frame canvas{visibility:visible}.dual.has-frame .twin img{visibility:hidden}
+.dual .movie-tag{font-size:11px}.dual .zoom{font:500 19px DM}
+.dual .coupled{display:flex;align-items:center;gap:11px;margin:19px 0 12px;padding:9px 0;border-block:1px solid #12375626}
+.dual .coupled input{width:100%;flex:1;min-width:32px;accent-color:#d34f29;height:24px;cursor:pointer;margin:0}
+.dual button{cursor:pointer}
+.dual .coupled button{font:600 15px DM;padding:0;height:34px;min-width:34px;display:grid;place-items:center;line-height:1}
+.dual .coupled #sync{color:#fff;background:#0f1e30;border-radius:100%;font-size:12px;padding:0}
+.dual .coupled #sync:hover{background:#bf421a}
+.dual .coupled .step{font:500 28px/1 DM}
+.dual button:not(.twin):hover,.dual .key-times button:hover small{color:#ca4518}
+.dual .coupled output{font:500 13px Mono;white-space:nowrap;text-align:center}
+.dual .coupled .duo-rate{font:500 13px Mono;border:1px solid #142b4433;border-radius:5px;width:58px;min-width:58px}
+.key-times{display:flex;gap:6px 24px;flex-wrap:wrap;justify-content:space-between}
+.dual .key-times button{display:inline-flex;align-items:baseline;gap:8px;padding:3px 0;font:550 14px/1.4 DM,sans-serif;white-space:nowrap}
+.dual .key-times small{font:500 12px Mono;color:#586777}
+#compare{scroll-margin-top:18px}#compare p a{color:#923212}#compare .dual{margin-top:24px}
+#compare .paired-film{aspect-ratio:1920/816;display:block;cursor:pointer}
+#compare .key-times button{font-size:15px}
+@media(max-width:740px){
+ .dual .coupled{gap:4px}.dual .coupled .step{min-width:24px}.dual .coupled output{font-size:11px}
+ .dual .coupled .duo-rate{font-size:12px;min-width:46px;width:46px}
+ .dual .key-times{justify-content:flex-start;gap:6px 16px}
+ .dual .key-times button,#compare .key-times button{font-size:13px;gap:6px}
+ .dual .key-times small{font-size:11px}
+ .dual .cut-tools{flex-wrap:wrap}
+ .dual .twin:hover img{transform:none}
+}
+.dual .motion-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.dual .motion-links button{font:inherit;font-weight:600}
+@media(max-width:740px){.dual .cut-tools{row-gap:3px}.dual .motion-links{gap:4px 16px}}

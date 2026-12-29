@@ -20,16 +20,49 @@ document.addEventListener('click',e=>{
  if(image){
    still.src=image;still.alt=film.querySelector('img').alt;
  }else{
+   player.setAttribute("aria-label",film.getAttribute("aria-label")||film.textContent.trim()||"Video");
    const movie=film.dataset.film;
    const folder=['ai','workshop','certificate','control','ducky'].includes(movie)?'assets/game/store/':/^v0/.test(movie)?'assets/v4/films/':'media/';
    player.src=root+folder+movie+'.mp4';
    player.poster=film.querySelector('video')?.poster || film.querySelector('img')?.src || (film.dataset.film==='trailer'?root+'assets/video/trailer-gameplay-poster.jpg':'');
  }
  modal.showModal();
- if(!image)player.play().catch(()=>{});
+ if(!image){player.loop=!!film.dataset.slot||film.dataset.film==='drawer-sync';player.play().catch(()=>{})}
 });
 modal.onclick=e=>{if(e.target===modal||e.target.closest('.close'))modal.close()};
 modal.onclose=()=>{player.pause();player.removeAttribute('src');player.load();still.removeAttribute('src')};
+// Keep motion opt-in under reduced motion and data saver. Load only visible clips.
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
+all('[data-play-group]').forEach(btn=>{
+ const group=document.getElementById(btn.dataset.playGroup);
+ const clips=[...group.querySelectorAll('video[data-loop]')],visible=new Set();
+ let enabled=!motionPref.matches&&!navigator.connection?.saveData;
+ const refresh=()=>{
+  const playing=enabled&&!document.hidden&&!document.querySelector('dialog[open]');
+  btn.dataset.active=String(enabled);
+  btn.querySelector('span').textContent=enabled?'Pause clips':'Play clips';
+  for(const v of clips){
+   if(!playing||!visible.has(v)){v.pause();continue}
+   if(!v.getAttribute('src')){v.muted=true;v.src=v.dataset.loop}
+   if(v.paused)v.play().catch(err=>{
+    if(err.name==='NotAllowedError'){enabled=false;refresh()}
+   });
+  }
+ };
+ const inView=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    if(e.intersectionRatio>.12)visible.add(e.target);else visible.delete(e.target)
+   }
+   refresh()
+ },{threshold:[0,.14]});
+ clips.forEach(v=>inView.observe(v));
+ btn.onclick=()=>{enabled=!enabled;refresh()};
+ motionPref.addEventListener('change',()=>{enabled=!motionPref.matches;refresh()});
+ document.addEventListener('visibilitychange',refresh);
+ const watch=new MutationObserver(refresh);
+ all('dialog').forEach(el=>watch.observe(el,{attributeFilter:['open']}));
+ refresh();
+});
 const chapters=all('.chapter');
 chapters.forEach((btn,i)=>btn.onclick=()=>{
  chapters.forEach((el,n)=>el.setAttribute('aria-pressed',i===n));
@@ -37,9 +70,9 @@ chapters.forEach((btn,i)=>btn.onclick=()=>{
  if(innerWidth<=760&&$('.story-wall').getBoundingClientRect().top<0)$('.story-wall').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
 });
 function locateStill(){
- const n=location.hash.match(/^#still-0([1-7])$/);
+ const n=location.hash.match(/^#(?:still|clip)-0([1-7])$/);
  if(!n)return;
- const slot=$(n[0]);
+ const slot=$('#still-0'+n[1]);
  if(!slot)return;
  if(+n[1]<=5)chapters[+n[1]-1]?.click();
  requestAnimationFrame(()=>{
@@ -136,7 +169,7 @@ if($('#cloud-field')){
  const move=()=>{
   const key=location.hash.slice(1);
   if(!Object.hasOwn(oldAnchors,key))return;
-  const el=document.getElementById(oldAnchors[key]);if(el)el.scrollIntoView({block:'center',behavior:'instant'});
+  const el=document.getElementById(oldAnchors[key]);if(el)el.scrollIntoView({block:oldAnchors[key]==='gameplay'?'start':'center',behavior:'instant'});
  };
  window.addEventListener('load',move);window.addEventListener('hashchange',move);
 })();
