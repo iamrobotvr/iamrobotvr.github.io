@@ -1,0 +1,171 @@
+/* Studio · ACT benchmark. Everything here is local to the benchmark section. */
+#benchmark {
+  --ink:#181916;
+  --muted:#5d605a;
+  --rule:#18191632;
+  --orange:#e94114;
+  --mono:Mono,ui-monospace,monospace;
+  --gutter:clamp(12px,1.4vw,28px);
+  --bar-columns:26px minmax(200px,24%) minmax(0,1fr) clamp(68px,6vw,120px);
+  isolation:isolate;
+  color:var(--ink);
+  min-width:0;
+  font:500 clamp(15px,1.12vw,20px)/1.48 var(--font,DM,Arial,sans-serif);
+  font-variant-numeric:tabular-nums;
+}
+#benchmark * {box-sizing:border-box}
+#benchmark :is(p,h2,h3,dl,dt,dd,figure) {margin:0}
+#benchmark button {border:none;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+#benchmark button:disabled {opacity:.32;cursor:default}
+#benchmark :is(button,a,summary,input):focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+#benchmark a {color:inherit;text-decoration:none;font-weight:670}
+#benchmark a:hover {color:var(--orange)}
+#benchmark .bm-barhead, #benchmark .bm-tools, #benchmark .bm-top,
+#benchmark .bm-measure, #benchmark .bm-foot, #benchmark .bm-links {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+#benchmark .bm-filters, #benchmark .bm-legend, #benchmark .bm-pager, #benchmark .bm-group,
+#benchmark .bm-more, #benchmark .bm-search, #benchmark .bm-scale {display:flex;align-items:center}
+#benchmark .bm-filters {gap:12px;flex-wrap:wrap}
+#benchmark .bm-group {border:1px solid var(--rule);padding:3px;gap:2px;border-radius:32px}
+#benchmark .bm-group button {padding:.63em 1.16em;border-radius:26px;font-size:clamp(13px,1vw,17px);line-height:1.2;letter-spacing:-.025em;white-space:nowrap;font-weight:620}
+#benchmark .bm-group button:hover {background:#1819160c}
+#benchmark .bm-group button[aria-pressed=true] {background:var(--ink);color:#fff}
+#benchmark .bm-legend {gap:17px;flex-wrap:wrap;color:var(--muted);font-size:clamp(12px,.93vw,16px)}
+#benchmark .bm-legend span {display:inline-flex;align-items:center;gap:7px}
+#benchmark .bm-legend span:before {content:"";background:var(--ink);width:12px;height:8px;border-radius:2px}
+#benchmark .bm-legend span:nth-child(2):before {background:var(--orange)}
+#benchmark .bm-legend span:last-child:before {width:6px;height:6px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+#benchmark .bm-chart {margin:clamp(22px,2.4vw,46px) 0 18px}
+#benchmark .bm-axis, #benchmark .bm-row {display:grid;grid-template-columns:var(--bar-columns);gap:var(--gutter);align-items:center}
+#benchmark .bm-axis, #benchmark .bm-rank, #benchmark .bm-controls-title, #benchmark .bm-scene {
+  font:500 clamp(10px,.8vw,14px)/1.4 var(--mono);color:var(--muted);letter-spacing:.045em;text-transform:uppercase;
+}
+#benchmark .bm-axis {margin-bottom:8px}
+#benchmark .bm-axis>span:first-child {grid-column:1/3}
+#benchmark .bm-axis>span:last-child {text-align:right}
+#benchmark .bm-axis div {display:flex;justify-content:space-between;position:relative;height:1.4em}
+#benchmark .bm-axis div span {position:absolute;transform:translateX(-50%)}
+#benchmark .bm-axis div span:first-child {transform:none}
+#benchmark .bm-axis div span:nth-child(2) {left:25%}
+#benchmark .bm-axis div span:nth-child(3) {left:50%}
+#benchmark .bm-axis div span:nth-child(4) {left:75%}
+#benchmark .bm-axis div span:last-child {right:0;transform:none}
+#benchmark .bm-row {padding:clamp(12px,1.15vw,22px) 0;border-top:1px solid var(--rule)}
+#benchmark .bm-chart>.bm-row:last-child {border-bottom:1px solid var(--rule)}
+#benchmark .bm-recipe {font-size:clamp(16px,1.3vw,25px);letter-spacing:-.031em;font-weight:670;line-height:1.3}
+#benchmark .bm-recipe small {display:block;color:var(--muted);font-weight:500;letter-spacing:0;font-size:clamp(12px,.9vw,17px);margin-top:3px}
+#benchmark .bm-row b {text-align:right;letter-spacing:-.045em;line-height:1.25;font-size:clamp(19px,1.64vw,34px);font-weight:680}
+#benchmark .bm-track {height:clamp(17px,1.38vw,30px);position:relative;border-radius:4px;background:linear-gradient(90deg,#18191620 1px, transparent 1px) 0 0 / 25% 100%,#1819160f}
+#benchmark .bm-fill {position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ink)}
+#benchmark .bm-fill.bm-vr {background:var(--orange)}
+#benchmark .bm-track i {display:block;position:absolute;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;background:white;border:1.5px solid var(--ink)}
+#benchmark .bm-controls-title {padding:18px 0 10px;border-top:1px dashed var(--rule);margin-top:3px}
+#benchmark .bm-controls-title+.bm-row {border:0}
+#benchmark .bm-foot {align-items:baseline;gap:12px}
+#benchmark .bm-method, #benchmark .bm-instructions, #benchmark .bm-protocol p, #benchmark .bm-protocol dd {color:var(--muted);line-height:1.55}
+#benchmark .bm-method {max-width:95ch;font-size:clamp(13px,1vw,17px)}
+#benchmark .bm-more {gap:12px;width:fit-content}
+#benchmark .bm-more span {font-size:1.22em}
+#benchmark .bm-finding {display:flex;align-items:center;gap:clamp(20px,2.8vw,56px);margin:clamp(34px,4vw,72px) 0}
+#benchmark .bm-finding strong {font-size:clamp(56px,7vw,115px);line-height:1;font-weight:680;letter-spacing:-.085em;color:var(--orange)}
+#benchmark .bm-finding p {max-width:65ch;font-size:clamp(17px,1.42vw,27px);line-height:1.4;letter-spacing:-.023em}
+#benchmark .bm-explorer, #benchmark .bm-protocol {margin-top:clamp(55px,6vw,104px);scroll-margin-top:50px}
+#benchmark .bm-top h2 {font-size:clamp(38px,4vw,78px);line-height:1.1;font-weight:680;letter-spacing:-.058em}
+#benchmark .bm-search {min-width:0;gap:10px;padding:.78em 1.15em;border-radius:35px;border:1px solid var(--rule);font-size:15px;color:var(--muted)}
+#benchmark .bm-search:focus-within {border-color:var(--ink)}
+#benchmark .bm-search input {margin:0;min-width:0;width:100%;outline:none;border:0;font:inherit;background:transparent;color:var(--ink);cursor:text}
+#benchmark .bm-instructions {margin:15px 0 24px}
+#benchmark .bm-tools {margin-bottom:24px}
+#benchmark .bm-scale {font:500 12px var(--mono);color:var(--muted);gap:8px}
+#benchmark .bm-scale i {display:block;width:110px;height:9px;background:linear-gradient(90deg,#f9eae0,#9f2c0c);border-radius:3px}
+#benchmark .bm-layout {display:grid;grid-template-columns:minmax(0,1.92fr) minmax(312px,1fr);gap:3.3vw;align-items:start}
+#benchmark .bm-left {min-width:0}
+#benchmark .bm-matrix {border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+#benchmark .bm-matrix th, #benchmark .bm-matrix td {padding:0;font-weight:500}
+#benchmark .bm-matrix th:first-child {width:38%;text-align:left;padding-right:8px}
+#benchmark .bm-matrix thead th:not(:first-child) {text-align:center}
+#benchmark .bm-matrix thead button {display:block;position:relative;width:100%;font-size:clamp(11px,.9vw,16px);color:var(--muted);text-align:inherit;line-height:1.15;font-weight:650;padding:5px 0 10px}
+#benchmark .bm-matrix thead button:hover, #benchmark .bm-matrix [aria-sort] button {color:#bf330e}
+#benchmark .bm-matrix [aria-sort] button:after {content:"";position:absolute;bottom:1px;left:50%;border:4px solid transparent;border-bottom-width:0;border-top-color:currentColor}
+#benchmark .bm-matrix [aria-sort=ascending] button:after {transform:rotate(180deg)}
+#benchmark .bm-matrix tbody th {font-size:clamp(13px,.98vw,18px);line-height:1.28}
+#benchmark .bm-matrix tbody small {display:block;color:#a83814;margin-bottom:3px;font-size:.84em}
+#benchmark .bm-matrix tbody th span {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#benchmark .bm-matrix tbody button {
+  width:100%;height:clamp(65px,5vw,89px);background:color-mix(in srgb,#9f2c0c var(--shade),#f9eae0);
+  border-radius:5px;font:500 clamp(12px,.98vw,18px) var(--mono);letter-spacing:-.04em;
+}
+#benchmark .bm-matrix tbody button:hover {box-shadow:inset 0 0 0 1px var(--ink)}
+#benchmark .bm-matrix tbody button[aria-pressed=true] {outline:2px solid var(--ink);outline-offset:0;box-shadow:inset 0 0 0 2px #fff}
+#benchmark .bm-matrix tbody button:focus-visible {outline:3px double var(--ink);outline-offset:1px}
+#benchmark .bm-pager {margin-top:20px;gap:14px;justify-content:center;font:500 12px var(--mono)}
+#benchmark .bm-pager button {width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);font-size:18px}
+#benchmark .bm-pager button:hover:enabled {color:white;background:var(--ink)}
+#benchmark .bm-detail {min-width:0;border-left:1px solid var(--rule);padding-left:3vw;scroll-margin-block:28px}
+#benchmark .bm-detail:empty {display:none}
+#benchmark .bm-scene {display:block;letter-spacing:.03em}
+#benchmark .bm-detail h3 {font-size:clamp(21px,1.72vw,34px);line-height:1.18;letter-spacing:-.042em;font-weight:650;margin:12px 0 18px}
+#benchmark .bm-measure {font-size:clamp(14px,1vw,19px);gap:10px;border-block:1px solid var(--rule);padding:9px 0}
+#benchmark .bm-measure b {font-weight:680;font-size:1.45em;letter-spacing:-.04em}
+#benchmark .bm-caption {font-size:13px;color:var(--muted);margin:16px 0 10px}
+#benchmark .bm-counts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:18px}
+#benchmark .bm-counts dt {font:500 clamp(10px,.76vw,16px) var(--mono);color:var(--muted);margin-bottom:4px}
+#benchmark .bm-counts dd {font-size:clamp(17px,1.35vw,24px);font-weight:700}
+#benchmark .bm-counts dd span {font-size:.75em;font-weight:500;color:var(--muted)}
+#benchmark .bm-detail video {display:block;width:100%;max-height:clamp(225px,17vw,330px);aspect-ratio:1;object-fit:contain;background:#101210;border-radius:10px}
+#benchmark .bm-detail figcaption {font-size:12px;color:var(--muted);margin-top:8px}
+#benchmark .bm-links, #benchmark .bm-unavailable {gap:12px;font-size:clamp(14px,1vw,18px);margin-top:18px}
+#benchmark .bm-protocol {padding-bottom:clamp(42px,5vw,96px)}
+#benchmark .bm-protocol details {border-block-start:1px solid var(--rule)}
+#benchmark .bm-protocol details:last-of-type {border-block-end:1px solid var(--rule)}
+#benchmark .bm-protocol summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-size:clamp(21px,2vw,36px);letter-spacing:-.04em;font-weight:640;padding:1em 0}
+#benchmark .bm-protocol summary::-webkit-details-marker {display:none}
+#benchmark .bm-protocol summary:after {content:'+';font:500 1.18em var(--mono)}
+#benchmark .bm-protocol details[open] summary:after {content:'−'}
+#benchmark .bm-protocol dl {display:grid;grid-template-columns:1fr 4fr;gap:16px 4vw;margin-bottom:30px}
+#benchmark .bm-protocol dt {font-weight:650}
+#benchmark .bm-protocol p, #benchmark .bm-protocol dd {max-width:83ch}
+#benchmark .bm-protocol p {margin-bottom:20px}
+#benchmark .bm-protocol .bm-more {margin-top:25px}
+@media (max-width:980px) {
+  #benchmark .bm-layout {grid-template-columns:minmax(0,1fr);gap:30px}
+  #benchmark .bm-detail {border-left:none;border-top:1px solid var(--rule);padding:24px 0 0;max-width:500px;width:100%;margin:auto}
+  #benchmark .bm-track i {height:7px;width:7px}
+}
+@media (max-width:760px) {
+  #benchmark .bm-tools {gap:11px}
+  #benchmark .bm-legend {gap:12px}
+  #benchmark .bm-filters {gap:8px}
+  #benchmark .bm-group button {font-size:13px;padding:.69em .92em}
+  #benchmark .bm-axis, #benchmark .bm-row {grid-template-columns:21px minmax(0,1fr) auto;gap:9px}
+  #benchmark .bm-axis div {display:none}
+  #benchmark .bm-row {padding:14px 0}
+  #benchmark .bm-recipe {font-size:16px}
+  #benchmark .bm-rank {align-self:start;margin-top:4px}
+  #benchmark .bm-track {grid-column:1/-1;grid-row:2;height:12px}
+  #benchmark .bm-row b {align-self:start;font-size:18px}
+  #benchmark .bm-finding {flex-direction:column;gap:10px;align-items:start}
+  #benchmark .bm-top {gap:14px}
+  #benchmark .bm-search {width:100%;font-size:16px}
+  #benchmark .bm-matrix, #benchmark .bm-matrix thead, #benchmark .bm-matrix tbody {display:block}
+  #benchmark .bm-matrix tr {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 4px}
+  #benchmark .bm-matrix th:first-child {grid-column:1/-1;width:100%;padding:0}
+  #benchmark .bm-matrix thead {position:sticky;top:0;z-index:1;background:#f4f3ee;border-block:1px solid var(--rule);padding-top:4px}
+  #benchmark .bm-matrix thead th:first-child {display:none}
+  #benchmark .bm-matrix thead button {font-size:12px}
+  #benchmark .bm-matrix tbody tr {margin:15px 0}
+  #benchmark .bm-matrix tbody th {font-size:14px;line-height:1.35}
+  #benchmark .bm-matrix tbody th span, #benchmark .bm-matrix tbody th small {display:inline}
+  #benchmark .bm-matrix tbody th small {margin-right:4px}
+  #benchmark .bm-matrix tbody button {height:43px;font-size:13px}
+  #benchmark .bm-protocol dl {display:block}
+  #benchmark .bm-protocol dt {margin-top:15px}
+  #benchmark .bm-protocol dd {margin-top:4px}
+}
+@media (max-width:380px) {
+  #benchmark .bm-group button {font-size:12px;padding:.7em .68em}
+  #benchmark .bm-legend {font-size:11px;gap:10px}
+  #benchmark .bm-legend span {gap:4px}
+  #benchmark .bm-links {font-size:13px}
+}
