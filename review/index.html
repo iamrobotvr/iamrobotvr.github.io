@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>I Am Robot · 七段短片与双视角回放</title>
+<meta name="description" content="连播七段游戏视频，逐帧对照同一局的玩家视角重建与仿真回放。">
+<meta property="og:title" content="I Am Robot · 七段短片与双视角回放">
+<meta property="og:description" content="完整合辑 48 秒，含 06 和 07 同局双视角对照。">
+<meta property="og:image" content="https://iamrobotvr.github.io/review/Seven.jpg">
+<link rel="icon" href="../assets/brand/favicon-32.png"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="../src/video/sync.css"></head>
+<body><main><header><a class="brand" href="../"><img class="brand-icon" src="../assets/brand/icon-512.png" width="35" alt=""><img width="150" src="../assets/brand/wordmark-ink.png" alt="I Am Robot"></a><nav><a href="#compare">双视角</a><a href="assets.html">素材</a><a href="../#gameplay">网站效果 ↗</a></nav></header>
+<div class="bar"><h1>七段短片 <small>V.02</small></h1><div class="controls"><a href="Seven.mp4" download>合辑 ↓</a><button id="all">▶　全部连播　48.3s</button></div></div>
+<div class="desk"><div class="screen"><video id="main" playsinline controls muted preload="metadata" aria-label="七段视频连播" poster="Seven.jpg" src="Seven.mp4"></video>
+<div class="readout"><div><h2 id="title"></h2><p id="desc"></p></div><button id="rate" title="切换速度" aria-label="切换播放速度">1×</button></div>
+</div><ol><li>
+ <button class="jump" data-n="0" aria-label="循环播放 第一次抓取"><img src="../media/cuts/01-grab.jpg" alt=""><span><b>01</b>第一次抓取</span><small>6.0s</small></button>
+ <div class="path"><a href="../#still-01">首页位置 ↗</a><a href="../media/cuts/01-grab.mp4" download>MP4 ↓</a></div>
+ </li><li>
+ <button class="jump" data-n="1" aria-label="循环播放 认识教练 Ducky"><img src="../media/cuts/02-ducky.jpg" alt=""><span><b>02</b>认识教练 Ducky</span><small>7.1s</small></button>
+ <div class="path"><a href="../#still-02">首页位置 ↗</a><a href="../media/cuts/02-ducky.mp4" download>MP4 ↓</a></div>
+ </li><li>
+ <button class="jump" data-n="2" aria-label="循环播放 和 AI 比赛"><img src="../media/cuts/03-challenge.jpg" alt=""><span><b>03</b>和 AI 比赛</span><small>7.5s</small></button>
+ <div class="path"><a href="../#still-03">首页位置 ↗</a><a href="../media/cuts/03-challenge.mp4" download>MP4 ↓</a></div>
+ </li><li>
+ <button class="jump" data-n="3" aria-label="循环播放 改装 Ducky"><img src="../media/cuts/04-workshop.jpg" alt=""><span><b>04</b>改装 Ducky</span><small>7.4s</small></button>
+ <div class="path"><a href="../#still-04">首页位置 ↗</a><a href="../media/cuts/04-workshop.mp4" download>MP4 ↓</a></div>
+ </li><li>
+ <button class="jump" data-n="4" aria-label="循环播放 游戏内证书"><img src="../media/cuts/05-certificate.jpg" alt=""><span><b>05</b>游戏内证书</span><small>5.6s</small></button>
+ <div class="path"><a href="../#still-05">首页位置 ↗</a><a href="../media/cuts/05-certificate.mp4" download>MP4 ↓</a></div>
+ </li><li>
+ <button class="jump" data-n="5" aria-label="循环播放 玩家视角重建"><img src="../media/cuts/06-player.jpg" alt=""><span><b>06</b>玩家视角重建</span><small>7.3s</small></button>
+ <div class="path"><a href="../#still-06">首页位置 ↗</a><a href="../research/#still-06">研究页 ↗</a><a href="../media/cuts/06-player.mp4" download>MP4 ↓</a></div>
+ </li><li>
+ <button class="jump" data-n="6" aria-label="循环播放 仿真回放"><img src="../media/cuts/07-replay.jpg" alt=""><span><b>07</b>仿真回放</span><small>7.3s</small></button>
+ <div class="path"><a href="../#still-07">首页位置 ↗</a><a href="../research/#still-07">研究页 ↗</a><a href="../media/cuts/07-replay.mp4" download>MP4 ↓</a></div>
+ </li></ol></div>
+<section id="compare"><span class="minor">06 + 07　/　SAME RUN</span><h2>同一局，两个视角</h2>
+<p>左侧由头显位姿重建，右侧是同一局的仿真回放。点动作名称可暂停到对应帧，用进度条两侧的箭头逐帧查看。<a href="../media/drawer-sync.mp4" download>下载对照视频 ↓</a></p>
+<div class="dual" lang="zh-CN">
+
+ <div id="drawer-cuts" class="full-pair"><video class="paired-film" playsinline muted loop preload="metadata" poster="Synchronized.jpg" src="../media/drawer-sync.mp4" aria-label="同局双视角和动作曲线"></video></div>
+ <div class="coupled">
+ <button type="button" id="sync" aria-label="同步播放" aria-controls="drawer-cuts"><span></span></button>
+ <button type="button" class="step" data-delta="-1" title="上一帧" aria-label="上一帧">‹</button>
+ <input type="range" aria-label="共同进度" min="0" max="218" value="0" step="1">
+ <button type="button" class="step" data-delta="1" title="下一帧" aria-label="下一帧">›</button>
+ <output>0.00 / 7.30 s</output>
+ <button type="button" class="duo-rate" aria-label="播放速度">1×</button>
+ </div>
+ <div class="key-times"><button type="button" data-at="60"><small>2.00</small>夹住把手</button><button type="button" data-at="108"><small>3.60</small>抽屉拉开</button><button type="button" data-at="157"><small>5.23</small>夹住碗</button><button type="button" data-at="186"><small>6.20</small>向上提碗</button><button type="button" data-at="212"><small>7.07</small>移至抽屉上方</button></div></div>
+</section>
+<footer><a class="download-mobile" href="Seven.mp4" download>下载七段合辑 ↓</a><a href="assets.html">项目素材一览 ↗</a><a href="../lab/#replay=libero-goal-open-the-top-drawer-and-put-the-bowl-inside">交互查看这段 3D 轨迹 ↗</a><a href="../research/#still-06">研究页 ↗</a></footer>
+</main><script>const clips=[{"name":"01-grab","start":0,"duration":6,"n":"01","title":"第一次抓取","desc":"从侧面看夹爪靠近，再切到手指捏合的特写。书放稳后，金币弹出。"},{"name":"02-ducky","start":6,"duration":7.133333333333334,"n":"02","title":"认识教练 Ducky","desc":"从手腕上拿出能量球，喂给 Ducky，解锁「装死」动作。"},{"name":"03-challenge","start":13.133333333333333,"duration":7.533333333333333,"n":"03","title":"和 AI 比赛","desc":"先装购物篮，再把酒瓶放上柜子。最后的游戏内排名对应放酒瓶这一关。"},{"name":"04-workshop","start":20.666666666666668,"duration":7.4,"n":"04","title":"改装 Ducky","desc":"进入工坊，选配件、花金币，再近看 Ducky 换上新鞋后的反应。"},{"name":"05-certificate","start":28.066666666666666,"duration":5.6,"n":"05","title":"游戏内证书","desc":"从手腕菜单进入个人档案，再点开训练证书。画面里的时长和次数是示例数据。"},{"name":"06-player","start":33.666666666666664,"duration":7.3,"n":"06","title":"玩家视角重建","desc":"按这局的头显位姿重建第一视角。为便于观察，只显示末端夹爪，光环从蓝变橙代表按下右扳机。"},{"name":"07-replay","start":40.96666666666667,"duration":7.3,"n":"07","title":"仿真回放","desc":"从侧面回放同一局的 20 Hz 运动记录。镜头跟着夹爪推近，到碗移至抽屉上方结束。"}]</script><script src="review.js"></script><script src="../src/video/sync.js"></script></body></html>
