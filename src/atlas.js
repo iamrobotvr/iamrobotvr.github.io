@@ -79,7 +79,7 @@
       selected = cell;
       cell.classList.add('is-current');
       detail.href = path(task);
-      $('.atlas-meta').textContent = [task.suite_label, task.scene || task.suite_note, task.episodes+' demos'].join('  ·  ');
+      $('.atlas-meta').textContent = [task.suite_label, task.scene || task.suite_note, task.episodes+(' demos')].join('  ·  ');
       $('.atlas-title').textContent = task.instruction;
     }
     if (!preview || reduced.matches || navigator.connection?.saveData || player.parentElement === cell) return;

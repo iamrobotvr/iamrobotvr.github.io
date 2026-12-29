@@ -52,3 +52,16 @@ footer{border-top:1px solid #15294024;border-bottom:0;padding:24px 0 42px;flex-w
   .jump span{white-space:nowrap}
 }
 @media(max-width:345px){.dual .coupled{gap:2px}}
+
+/* Keep clip names and controls readable on narrow screens. */
+.jump span {min-width:0;line-height:1.24;white-space:normal}
+.jump b {margin-right:.4em}
+@media (max-width:720px){
+ .bar {gap:10px;flex-wrap:wrap}
+ header {height:auto;gap:10px;flex-wrap:wrap}
+ .controls {flex-shrink:0}
+ .jump span {white-space:normal}
+ .path {flex-wrap:wrap}
+ .readout {height:auto;min-height:132px}
+ .dual .key-times button {white-space:normal}
+}

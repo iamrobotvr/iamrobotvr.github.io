@@ -685,17 +685,8 @@ body.drawer-open { overflow: hidden; }
   .hud-meta { font-size: 10px; }
 }
 
-/* language switch */
-.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; font: 600 12.5px var(--font); color: var(--ink-3); }
-.lang-toggle span { padding: 4px 8px; border-radius: 999px; line-height: 1; }
-.lang-toggle span.on { background: var(--ink); color: #fff; }
-.lang-zh body { font-family: var(--font), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
-.lang-zh h1, .lang-zh h2, .lang-zh h3 { letter-spacing: -.01em; }
-.lang-zh .tagline { letter-spacing: .12em; }
 .nav-right .btn-sm { white-space: nowrap; }
 @media (max-width: 420px) {
-  .lang-toggle { font-size: 12px; }
-  .lang-toggle span { padding: 4px 6px; }
   .site-header .logo span, .site-header .logo { font-size: 15px; }
   .site-header .logo-word { height: 13px; }
   .site-header .logo-icon { width: 24px; height: 24px; }
@@ -895,14 +886,6 @@ body.drawer-open { overflow: hidden; }
   .nav-links .nav-contact { display: block; margin-top: 6px; background: var(--ink); color: #fff; text-align: center; font-weight: 600; }
   .nav-links .nav-contact:hover { background: var(--ink); color: #fff; }
 }
-/* Chinese: the flow SVG can't be translated, so show the translated list instead */
-.lang-zh .flow-svg { display: none; }
-.lang-zh .flow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; padding: 8px 4px 0; }
-.lang-zh .flow-list li::after { display: none; }
-@media (max-width: 900px) { .lang-zh .flow-list { grid-template-columns: 1fr; } }
-/* Chinese hero title: one clause per line, never split a word */
-.lang-zh .hero-product h1 { font-size: clamp(32px, 3.5vw, 50px); word-break: keep-all; line-height: 1.15; }
-.lang-zh .hero-product h1 .h1-hl { display: block; }
 
 /* ---------- 2026-12-14 review fixes ---------- */
 /* How it works: the explainer leads, the six-step chart folds away */
@@ -933,7 +916,6 @@ body.drawer-open { overflow: hidden; }
   .side p { display: none; }
   .side .btn { padding: 10px 16px; font-size: 15px; flex: none; }
   .hero-grid { gap: 20px; }
-  .lang-zh .hero-product h1 { font-size: 30px; }
 }
 
 /* the trailer plays in an overlay so the comparison stays in place */

@@ -6,7 +6,6 @@
 }
 .data-intro { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
 .data-intro h1 { font-size: clamp(45px, 4.4vw, 68px); }
-.lang-zh .data-intro h1 { font-size: clamp(38px, 4.1vw, 64px); }
 .demo-view {
   display: block;
   background: #101f32;
@@ -66,7 +65,6 @@
   .data-intro, .data-pair { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .data-intro .links { margin-top: 20px; }
   .data-intro h1 { font-size: clamp(36px, 10vw, 56px); }
-  .lang-zh .data-intro h1 { font-size: clamp(32px, 10.8vw, 56px); }
   .dataset-row { grid-template-columns: 78px 1fr; gap: 16px; padding-block: 22px 14px; }
   .dataset-row :is(dl, a) { grid-column: 1/-1; }
   .dataset-row dl { grid-template-columns: 1.1fr .8fr 1fr; }

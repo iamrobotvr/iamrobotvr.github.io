@@ -41,8 +41,6 @@ p { text-wrap: pretty; }
 a[data-out]::after, a[data-down]::after, .res-request::after { content: "↗"; font-size: 1.15em; }
 a[data-down]::after { content: "↓"; }
 .res-request::after { content: "→"; }
-.lang-zh :is(h1, h2, h3) { line-height: 1.18; letter-spacing: -.03em; }
-.lang-zh .eyebrow { font-family: inherit; font-size: 14px; }
 
 /* Shared navigation */
 #site-header { position: relative; z-index: 2; background: var(--night); color: white; }

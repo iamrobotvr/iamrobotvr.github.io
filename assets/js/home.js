@@ -3,7 +3,7 @@
   var I = window.IAR;
 
   /* click-to-play: our own copy of each video (YouTube is blocked in mainland China).
-     Subtitles follow the page language; a YouTube link stays as an alternative. */
+     English subtitles are available; a YouTube link stays as an alternative. */
   document.querySelectorAll('.media-card[data-video]').forEach(function (card) {
     var btn = card.querySelector('.play');
     if (!btn) return;
@@ -14,17 +14,13 @@
       if (card.dataset.poster) v.poster = I.ROOT + card.dataset.poster;
       v.setAttribute('aria-label', card.dataset.title || 'Video');
       if (card.dataset.captions) {
-        [['en', 'English'], ['zh', '中文']].forEach(function (l) {
-          var t = document.createElement('track');
-          t.kind = 'subtitles'; t.srclang = l[0]; t.label = l[1]; t.src = I.ROOT + card.dataset.captions + '.' + l[0] + '.vtt';
-          v.appendChild(t);
-        });
-        var pick = function () {
-          var lang = window.I18N ? window.I18N.lang() : 'en';
-          for (var i = 0; i < v.textTracks.length; i++) v.textTracks[i].mode = v.textTracks[i].language === lang ? 'showing' : 'hidden';
-        };
-        v.addEventListener('loadedmetadata', pick);
-        document.addEventListener('langchange', pick);
+        const track = document.createElement('track');
+        track.kind = 'subtitles';
+        track.srclang = 'en';
+        track.label = 'English';
+        track.default = true;
+        track.src = I.ROOT + card.dataset.captions + '.en.vtt';
+        v.appendChild(track);
       }
       var yt = null;
       if (card.dataset.yt) {

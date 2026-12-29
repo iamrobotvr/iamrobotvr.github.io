@@ -18,7 +18,6 @@
         <a href="../download/" data-page="download" class="res-cta">Play on Quest</a>
       </nav>
       <div class="res-controls">
-        <div id="res-language" data-i18n-skip></div>
         <button type="button" id="res-menu" aria-label="Menu" aria-controls="res-nav" aria-expanded="false"></button>
       </div>
     </div>`;
@@ -31,7 +30,6 @@
       <a href="../download/" data-page="download">Quest demo</a>
       <a href="#top" aria-label="Back to top">↑</a>
     </div>`;
-  header.querySelector('#res-language').append(I18N.button());
   const menu = header.querySelector('#res-menu');
   const nav = header.querySelector('#res-nav');
   function toggle(open) {
@@ -48,38 +46,6 @@
   matchMedia('(min-width: 921px)').addEventListener('change', () => toggle(false));
   document.querySelectorAll('.res-bar a[data-page]').forEach(link => {
     if (link.dataset.page === document.body.dataset.page) link.setAttribute('aria-current', 'page');
-  });
-
-  // Keep the current language when following internal links, including in a new tab.
-  function localize() {
-    for (const link of document.querySelectorAll('a[href^="../"]')) {
-      const path = link.getAttribute('href').split(/[?#]/)[0];
-      if (/^\.\.\/(?:(?:data|press|download)\/)?$/.test(path)) {
-        const query = new URLSearchParams(link.search);
-        query.set('lang', I18N.lang());
-        link.setAttribute('href', path + '?' + query + link.hash);
-      }
-    }
-    for (const link of document.querySelectorAll('a[data-film]')) {
-      link.setAttribute('href', `../assets/v4/films/${link.dataset.film}-${I18N.lang()}.mp4`);
-    }
-    for (const poster of document.querySelectorAll('img[data-localized-poster]')) {
-      const src = poster.getAttribute('src');
-      poster.setAttribute('src', src.replace(/-(en|zh)\.webp$/, '-' + I18N.lang() + '.webp'));
-    }
-    const meta = document.querySelector('meta[name="description"][data-zh]');
-    if (meta) {
-      meta.dataset.en ||= meta.content;
-      meta.content = I18N.lang() === 'zh' ? meta.dataset.zh : meta.dataset.en;
-    }
-  }
-  document.addEventListener('langchange', () => {
-    localize();
-    const url = new URL(location.href);
-    if (url.searchParams.has('lang') && url.searchParams.get('lang') !== I18N.lang()) {
-      url.searchParams.set('lang',I18N.lang());
-      history.replaceState(null,'',url);
-    }
   });
 
   // Keep existing links to the install checksum and Python example usable.
@@ -101,20 +67,20 @@
     let timer;
     button.setAttribute('data-i18n-skip', '');
     button.setAttribute('aria-live', 'polite');
-    const reset = () => { button.textContent = I18N.t(label); };
+    const reset = () => { button.textContent = label; };
     document.addEventListener('langchange', reset);
     reset();
     button.addEventListener('click', async () => {
       clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(text.innerText.trim());
-        button.textContent = I18N.t('Copied');
+        button.textContent = 'Copied';
       } catch {
         const range = document.createRange();
         range.selectNodeContents(text);
         getSelection().removeAllRanges();
         getSelection().addRange(range);
-        button.textContent = I18N.t('Selected. Copy manually.');
+        button.textContent = 'Selected. Copy manually.';
       }
       timer = setTimeout(reset, 2600);
     });

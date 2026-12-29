@@ -97,7 +97,6 @@
 #cinema .close:hover { color:var(--mint); }
 #cinema video { display:block; width:100%; max-height:calc(100dvh - 104px); background:#000; }
 #results { background:#0b121c; }
-.lang-zh #results-title { white-space:pre-line; }
 @media(max-width:1120px) {
   .actions { gap:14px; }
   #navigation { gap:17px; }

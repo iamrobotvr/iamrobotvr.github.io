@@ -114,8 +114,6 @@
   .network-pause, .network-motion { display: none; }
   .network-motion use { animation: none; }
 }
-.task-network:lang(zh) { width: min(1120px, calc(100% - 48px)); border: 0; }
-.task-network:lang(zh) .network-flow { font: 600 clamp(18px,1.75vw,24px)/1.4 var(--sans); }
 @media (max-width: 920px) {
   .task-network { padding: 20px 0; column-gap: 3%; }
   .network-flow { gap: 8px; }
@@ -126,8 +124,6 @@
   .network-flow { font-size: clamp(15px,5.15vw,28px); gap: 1.85vw; margin: 9px 0 7px; }
   .network-flow svg { width: min(4.7vw,28px); }
   .task-network figcaption p { font-size: 14px; }
-  .task-network:lang(zh) .network-flow { font-size: clamp(14px,4.7vw,21px); gap: 1.8vw; }
-  .task-network:lang(zh) .network-flow svg { width: 4vw; }
   .network-label { font-size: 10px; }
 }
 
@@ -181,7 +177,6 @@
 #network-detail::backdrop { background: #0e213562; }
 #network-detail .network-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #network-heading { margin: 0; font: 400 clamp(24px,3.3vw,42px)/1.1 var(--serif); letter-spacing: -.035em; }
-#network-heading:lang(zh) { font: 600 clamp(18px,2.5vw,30px)/1.3 var(--sans); }
 .network-caption button {
   background: none;
   color: inherit;
@@ -210,3 +205,32 @@
 .task-network .network-legend span::before { width: .65em; height: .65em; }
 .network-legend small { margin-left: auto; font-size: .9em; color: #4c5b66; }
 #network-heading { text-wrap: balance; }
+
+/* Link the illustration to a recorded example. */
+.network-label a {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  color: #106a6a;
+  font: 600 13px/1.25 DM, system-ui, sans-serif;
+  letter-spacing: -.01em;
+  text-transform: none;
+  text-decoration: none;
+}
+.network-label a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.network-label a span { font-size: 16px; line-height: 1; }
+#network-detail .network-motion use { stroke-width: 4.6; stroke-dasharray: 2 105; }
+.network-detail-pause { position: static; flex-shrink: 0; }
+.network-legend .network-pause:hover { color: var(--company); }
+.task-network:has(.network-pause:checked) .network-motion use { animation-play-state: paused; }
+@media (max-width: 480px) {
+  .network-label { gap: 6px; letter-spacing: .03em; }
+  .network-label a { font-size: 12px; }
+  #network-detail .network-motion use { stroke-width: 7; }
+}
+@media (max-width: 355px) {
+  .network-legend { column-gap: 9px; }
+  .network-label em { font-size: 14px; }
+  .network-label a { gap: 2px; }
+}

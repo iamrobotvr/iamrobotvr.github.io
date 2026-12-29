@@ -10,7 +10,6 @@
   margin:12px 0 10px; font-size:clamp(26px,2.55vw,38px);
   font-weight:550; line-height:1.13; letter-spacing:-.035em; text-wrap:balance;
 }
-.lang-zh .network-copy h3 { line-height:1.3; letter-spacing:-.02em; }
 #network[data-flow=demos] { --flow-color:var(--gold); }
 .flow-status {
   display:flex; align-items:center; gap:14px; margin-top:22px;

@@ -40,7 +40,7 @@ all('[data-play-group]').forEach(btn=>{
  const refresh=()=>{
   const playing=enabled&&!document.hidden&&!document.querySelector('dialog[open]');
   btn.dataset.active=String(enabled);
-  btn.querySelector('span').textContent=enabled?'Pause clips':'Play clips';
+  btn.querySelector('span').textContent=(enabled?'Pause clips':'Play clips');
   for(const v of clips){
    if(!playing||!visible.has(v)){v.pause();continue}
    if(!v.getAttribute('src')){v.muted=true;v.src=v.dataset.loop}

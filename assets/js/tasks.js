@@ -15,12 +15,9 @@
       return '<button class="chip" data-s="' + s + '" aria-pressed="' + (s === 'all') + '">' + labels[s] + ' <span class="n">' + n + '</span></button>';
     }).join('');
 
-    /* search the English fields and, when available, their Chinese translations */
-    var L = window.I18N && window.I18N.lookup;
     function hay(t) {
       if (t._hay) return t._hay;
       var parts = [t.instruction, t.scene || '', t.suite_label, t.task_id];
-      if (L) [t.instruction, t.scene, t.scene ? t.suite_label + ' · ' + t.scene : ''].forEach(function (x) { var z = x && L(x); if (z) parts.push(z); });
       return (t._hay = parts.join(' ').toLowerCase());
     }
     function vrScore(t) { return t.results ? I.mean(t.results.vr.heldout) : -1; }

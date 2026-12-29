@@ -4,7 +4,7 @@ function mark(i){
  if(i===playing)return;
  playing=i;
  const c=clips[i];
- $('#title').textContent=c.n+'　'+c.title;
+ $('#title').textContent=c.n+'  '+c.title;
  $('#desc').textContent=c.desc;
  rows.forEach((e,j)=>{e.closest('li').classList.toggle('here',j===i);e.setAttribute('aria-pressed',String(i===j&&selected!==-1))});
 }
@@ -13,7 +13,7 @@ function load(i){
  selected=i;
  const single=i>=0,src=single?'../media/cuts/'+clips[i].name:'Seven';
  main.classList.toggle('single',single);main.loop=single;
- main.setAttribute('aria-label',single?clips[i].title:'七段视频连播');
+ main.setAttribute('aria-label',single?clips[i].title:'Seven-clip reel');
  main.poster=src+'.jpg';main.src=src+'.mp4';main.playbackRate=rate;
  playing=-1;mark(single?i:0);
  main.play().catch(()=>{});

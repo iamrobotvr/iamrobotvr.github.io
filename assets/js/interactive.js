@@ -150,7 +150,7 @@
       for (var i = 0; i < n; i++) pick.push(list[Math.floor(i * step + step / 2)]);
     });
     function wedgeLabel(t, s) {
-      var tr = window.I18N ? window.I18N.t : function (x) { return x; };
+      var tr = function (x) { return x; };
       return tr(t.instruction) + ' (' + s.label + ', ' + tr(t.episodes + ' VR demos') + ')';
     }
     var N = pick.length, C = 500, RO = 455, RI = 300, RA = 478, GAP = 0.012, SGAP = 0.045;

@@ -54,7 +54,7 @@
       '<a class="icon-link hide-sm" href="' + HF + '" target="_blank" rel="noopener" title="Datasets on Hugging Face" aria-label="Datasets on Hugging Face">' + ICON.db + '</a>' +
       '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">' + ICON.menu + '</button>' +
       '</div></div>';
-    if (window.I18N) { var nr = el.querySelector('.nav-right'); nr.insertBefore(window.I18N.button(), nr.querySelector('.nav-toggle')); }
+
     var t = el.querySelector('.nav-toggle');
     t.addEventListener('click', function () {
       var open = el.classList.toggle('nav-open');

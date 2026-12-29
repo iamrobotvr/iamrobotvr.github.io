@@ -54,7 +54,6 @@
   .tr-values { font-size:11px }
   .tr-values > div:not(.tr-camera) { display:block }
   .tr-values strong { display:block; text-align:left }
-  .lang-zh .tr-values > div:not(.tr-camera) { display:flex }
   .tr-series { padding-top:12px }
   .tr-values-head { display:grid; grid-template-columns:repeat(3,auto); gap:4px }
   .tr-values-head > b { grid-column:1/-1; font-size:12px }
@@ -63,9 +62,8 @@
 }
 @container (max-width:345px) {
   .tr-head { font-size:11px; gap:6px }
-  .lang-zh .tr-values > div:not(.tr-camera) { display:block }
 }
 @container (max-width:368px) {
-  html:not(.lang-zh) .tr-head span { display:grid; text-align:center }
-  html:not(.lang-zh) .tr-head em::before { content:none }
+  html .tr-head span { display:grid; text-align:center }
+  html .tr-head em::before { content:none }
 }

@@ -1,18 +1,4 @@
 (()=>{
-const video=document.querySelector('.loop-shot');
-let shown=false,playing=true;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const sync=()=>{
- if(!reduced.matches&&shown&&playing&&!document.querySelector('dialog[open]')&&!document.hidden)video.play().catch(()=>{});
- else video.pause();
-};
-new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;sync()},{threshold:.28}).observe(video);
-document.addEventListener('visibilitychange',sync);
-const observer=new MutationObserver(sync);
-document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributeFilter:['open']}));
-const transport=document.querySelector('.transport');
-new MutationObserver(()=>{playing=!transport.classList.contains('paused');sync()}).observe(transport,{attributeFilter:['class']});
-reduced.addEventListener('change',sync);
 const heat=document.getElementById('task-heat'),readout=document.getElementById('cell-info'),board=document.getElementById('benchmark');
 const data=window.IARData.results;
 function show(){
@@ -30,7 +16,7 @@ function show(){
    const a=document.createElement('a'),caption=`${t.instruction} · ${label.textContent} · ${+(n*100).toFixed(1)}%`;
    a.tabIndex=(arm===data.arms[0]&&t===tasks[0])?0:-1;
    a.title=caption;a.setAttribute('aria-label',caption);a.style.setProperty('--heat',`${n*100}%`);
-   a.href=`results/index.html?scope=${scope}&test=${split}&arm=${arm.key}#task=${encodeURIComponent(t.id||t.name)}`;
+   a.href=document.body.dataset.root+`results/index.html?scope=${scope}&test=${split}&arm=${arm.key}#task=${encodeURIComponent(t.id||t.name)}`;
    a.onpointerenter=a.onfocus=()=>{readout.textContent=caption};
    row.append(a);
   }
