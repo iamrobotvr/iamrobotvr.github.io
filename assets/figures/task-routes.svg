@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 372.2">
+  <!-- Schematic connections on the world-dots.svg projection. No locations are measured. -->
+  <g id="routes-0">
+    <path pathLength="100" d="M164 112 Q209 66 273 102"/>
+    <path pathLength="100" d="M516 78 Q621 37 716 148"/>
+    <path pathLength="100" d="M824 121 Q944 157 917 306"/>
+    <path pathLength="100" d="M370 276 Q321 276 308 226"/>
+  </g>
+  <g id="routes-1">
+    <path pathLength="100" d="M516 78 Q483 68 485 97"/>
+    <path pathLength="100" d="M516 78 Q397 -8 273 102"/>
+    <path pathLength="100" d="M164 112 Q208 116 223 162"/>
+    <path pathLength="100" d="M824 121 Q777 133 793 182"/>
+    <path pathLength="100" d="M370 276 Q468 342 581 280"/>
+  </g>
+  <g id="routes-2">
+    <path pathLength="100" d="M164 112 Q273 108 308 226"/>
+    <path pathLength="100" d="M516 78 Q458 119 502 188"/>
+    <path pathLength="100" d="M824 121 Q855 86 886 116"/>
+    <path pathLength="100" d="M370 276 Q432 174 502 188"/>
+  </g>
+  <g id="locations">
+    <g stroke="#fff" stroke-width="3.5" fill="#087e85">
+      <circle cx="273" cy="102" r="9.5"/>
+      <circle cx="223" cy="162" r="9.5"/>
+      <circle cx="308" cy="226" r="9.5"/>
+      <circle cx="485" cy="97" r="9.5"/>
+      <circle cx="502" cy="188" r="9.5"/>
+      <circle cx="581" cy="280" r="9.5"/>
+      <circle cx="716" cy="148" r="9.5"/>
+      <circle cx="793" cy="182" r="9.5"/>
+      <circle cx="886" cy="116" r="9.5"/>
+      <circle cx="917" cy="306" r="9.5"/>
+    </g>
+    <g fill="#e55024" stroke="#fff" stroke-width="3.5">
+      <rect x="152" y="100" width="24" height="24" rx="4" transform="rotate(45 164 112)"/>
+      <rect x="504" y="66" width="24" height="24" rx="4" transform="rotate(45 516 78)"/>
+      <rect x="812" y="109" width="24" height="24" rx="4" transform="rotate(45 824 121)"/>
+      <rect x="358" y="264" width="24" height="24" rx="4" transform="rotate(45 370 276)"/>
+    </g>
+  </g>
+</svg>

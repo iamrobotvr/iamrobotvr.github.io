@@ -1,0 +1,132 @@
+/* A small figure between the replay and the task catalog. */
+.task-network {
+  --company: #e55024;
+  --player: #087e85;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38.5%;
+  align-items: center;
+  column-gap: 5%;
+  margin: 0 auto;
+  padding: 11px 0;
+  width: min(89.4%, 1120px);
+  border-bottom: 1px solid var(--hair, #e2ded3);
+  scroll-margin-top: 75px;
+}
+.task-network figcaption { margin: 0; color: inherit; min-width: 0; }
+.network-label {
+  display: flex;
+  gap: 12px;
+  font: 500 11px/1.4 Mono, monospace;
+  align-items: baseline;
+  color: var(--mute, #6b675e);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.network-label em {
+  font: italic 16px/1 var(--serif);
+  color: var(--fg);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.network-flow {
+  margin: 10px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: clamp(9px,1.12vw,17px);
+  letter-spacing: -.035em;
+  font: 400 clamp(22px,2.35vw,32px)/1.15 var(--serif);
+  white-space: nowrap;
+}
+.network-flow svg { color: #6d7f87; width: clamp(20px,2.5vw,34px); }
+.network-flow span { display: inline-flex; align-items: center; gap: .31em; }
+.network-flow .network-company::before, .network-flow .network-player::before {
+  content: "";
+  width: .34em;
+  height: .34em;
+  background: var(--company);
+  border-radius: 16%;
+  transform: rotate(45deg);
+  margin-inline: .05em;
+}
+.network-flow .network-player::before { background: var(--player); border-radius: 50%; }
+.task-network figcaption p {
+  margin: 0;
+  font-size: clamp(15px,1.2vw,17px);
+  line-height: 1.48;
+  letter-spacing: -.012em;
+  color: var(--mute, #514f49);
+  text-wrap: pretty;
+}
+.network-map { position: relative; width: 100%; max-width: 432px; margin: auto; }
+.network-map svg { width: 100%; display: block; aspect-ratio: 1000/372.2; }
+.network-map image { filter: saturate(.58) brightness(.78); }
+.network-lines, .network-motion { fill: none; stroke: #588794; stroke-width: 2.2; }
+.network-lines { opacity: .67; }
+.network-motion use {
+  stroke: var(--company);
+  stroke-linecap: round;
+  stroke-width: 7;
+  stroke-dasharray: 3 104;
+  animation: send-task 6.4s linear infinite;
+}
+.network-motion use:nth-child(2) { animation-delay: -2.1s; }
+.network-motion use:nth-child(3) { animation-delay: -4.2s; }
+@keyframes send-task {
+  0%, 44% { stroke: var(--company); }
+  0%, 100% { stroke-dashoffset: 4; }
+  44%, 53% { stroke-dashoffset: -101; }
+  53%, 100% { stroke: var(--player); }
+}
+.network-pause {
+  appearance: none;
+  position: absolute;
+  cursor: pointer;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #62758342;
+  border-radius: 50%;
+  margin: 0;
+  color: var(--mute, #514f49);
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.network-pause::before {
+  content: "";
+  width: 4px;
+  height: 10px;
+  box-sizing: content-box;
+  border-inline: 2px solid;
+}
+.network-pause:checked::before {
+  border: 6px solid transparent;
+  border-left: 9px solid;
+  height: 0;
+  width: 0;
+  margin-left: 7px;
+}
+.network-pause:hover { color: var(--company); }
+.network-pause:checked + svg .network-motion use { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .network-pause, .network-motion { display: none; }
+  .network-motion use { animation: none; }
+}
+.task-network:lang(zh) { width: min(1120px, calc(100% - 48px)); border: 0; }
+.task-network:lang(zh) .network-flow { font: 600 clamp(18px,1.75vw,24px)/1.4 var(--sans); }
+@media (max-width: 920px) {
+  .task-network { padding: 20px 0; column-gap: 3%; }
+  .network-flow { gap: 8px; }
+}
+@media (max-width: 760px) {
+  .task-network { grid-template-columns: minmax(0,1fr); padding: 19px 0 12px; row-gap: 12px; }
+  .network-map { max-width: 375px; }
+  .network-flow { font-size: clamp(15px,5.15vw,28px); gap: 1.85vw; margin: 9px 0 7px; }
+  .network-flow svg { width: min(4.7vw,28px); }
+  .task-network figcaption p { font-size: 14px; }
+  .task-network:lang(zh) .network-flow { font-size: clamp(14px,4.7vw,21px); gap: 1.8vw; }
+  .task-network:lang(zh) .network-flow svg { width: 4vw; }
+  .network-label { font-size: 10px; }
+}

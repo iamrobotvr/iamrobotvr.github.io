@@ -103,6 +103,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="../src/network.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -145,6 +146,31 @@
   </div>
 </section>
 
+
+<figure class="task-network" id="network">
+  <figcaption>
+    <div class="network-label">全球任务协作示意</div>
+    <div class="network-flow">
+      <span class="network-company">企业出题</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14"><path d="M1 7H32M26 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span class="network-player">玩家示范</span><svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14"><path d="M1 7H32M26 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span>AI 学习</span>
+    </div>
+    <p>各地企业提出任务，全球玩家在 VR 中完成挑战。研究版会记录玩家的操作，用于训练机器人 AI。</p>
+  </figcaption>
+  <div class="network-map">
+    <input type="checkbox" class="network-pause" aria-label="暂停地图动画">
+    <svg viewBox="0 0 1000 372.2" role="img" aria-label="示意图，橙色菱形表示企业，蓝绿色圆点表示玩家，弧线表示任务传递。">
+      <image width="1000" height="372.2" href="../assets/figures/world-dots.svg"/>
+      <g class="network-lines">
+        <use href="../assets/figures/task-routes.svg#routes-0"/><use href="../assets/figures/task-routes.svg#routes-1"/><use href="../assets/figures/task-routes.svg#routes-2"/>
+      </g>
+      <g class="network-motion">
+        <use href="../assets/figures/task-routes.svg#routes-0"/><use href="../assets/figures/task-routes.svg#routes-1"/><use href="../assets/figures/task-routes.svg#routes-2"/>
+      </g>
+      <use href="../assets/figures/task-routes.svg#locations"/>
+    </svg>
+  </div>
+</figure>
 <section class="sec alt" id="play" aria-labelledby="g-title">
   <div class="wrap">
     <p class="kicker">玩法</p>
