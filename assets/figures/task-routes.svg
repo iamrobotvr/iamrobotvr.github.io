@@ -1,36 +1,113 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 372.2">
   <!-- Schematic connections on the world-dots.svg projection. No locations are measured. -->
   <g id="routes-0">
-    <path pathLength="100" d="M164 112 Q209 66 273 102"/>
-    <path pathLength="100" d="M516 78 Q621 37 716 148"/>
-    <path pathLength="100" d="M824 121 Q944 157 917 306"/>
-    <path pathLength="100" d="M370 276 Q321 276 308 226"/>
+    <path pathLength="100" d="M164 112 Q208 62 270 100"/>
+    <path pathLength="100" d="M516 78 Q624 40 718 149"/>
+    <path pathLength="100" d="M824 121 Q951 150 914 307"/>
+    <path pathLength="100" d="M370 276 Q321 276 308 228"/>
+    <path pathLength="100" d="M516 78 Q535 38 578 64"/>
   </g>
   <g id="routes-1">
-    <path pathLength="100" d="M516 78 Q483 68 485 97"/>
-    <path pathLength="100" d="M516 78 Q397 -8 273 102"/>
-    <path pathLength="100" d="M164 112 Q208 116 223 162"/>
-    <path pathLength="100" d="M824 121 Q777 133 793 182"/>
-    <path pathLength="100" d="M370 276 Q468 342 581 280"/>
+    <path pathLength="100" d="M516 78 Q415 12 312 76"/>
+    <path pathLength="100" d="M164 112 Q211 115 220 161"/>
+    <path pathLength="100" d="M824 121 Q779 136 791 179"/>
+    <path pathLength="100" d="M370 276 Q480 347 581 276"/>
+    <path pathLength="100" d="M164 112 Q152 49 84 46"/>
   </g>
   <g id="routes-2">
-    <path pathLength="100" d="M164 112 Q273 108 308 226"/>
-    <path pathLength="100" d="M516 78 Q458 119 502 188"/>
-    <path pathLength="100" d="M824 121 Q855 86 886 116"/>
-    <path pathLength="100" d="M370 276 Q432 174 502 188"/>
+    <path pathLength="100" d="M164 112 Q260 105 294 191"/>
+    <path pathLength="100" d="M516 78 Q643 93 598 222"/>
+    <path pathLength="100" d="M824 121 Q853 80 886 113"/>
+    <path pathLength="100" d="M370 276 Q420 161 500 185"/>
+    <path pathLength="100" d="M370 276 Q372 323 329 313"/>
+    <path pathLength="100" d="M824 121 Q854 192 819 240"/>
   </g>
   <g id="locations">
-    <g stroke="#fff" stroke-width="3.5" fill="#087e85">
-      <circle cx="273" cy="102" r="9.5"/>
-      <circle cx="223" cy="162" r="9.5"/>
-      <circle cx="308" cy="226" r="9.5"/>
-      <circle cx="485" cy="97" r="9.5"/>
-      <circle cx="502" cy="188" r="9.5"/>
-      <circle cx="581" cy="280" r="9.5"/>
-      <circle cx="716" cy="148" r="9.5"/>
-      <circle cx="793" cy="182" r="9.5"/>
-      <circle cx="886" cy="116" r="9.5"/>
-      <circle cx="917" cy="306" r="9.5"/>
+    <g fill="none" stroke="#3b808d" stroke-opacity=".36" stroke-width="1.6">
+      <path d="M164 112 Q169 93 158 76"/>
+      <path d="M164 112 Q171 84 196 70"/>
+      <path d="M164 112 Q191 87 228 88"/>
+      <path d="M164 112 Q202 104 234 125"/>
+      <path d="M164 112 Q182 101 203 107"/>
+      <path d="M164 112 Q226 126 259 179"/>
+      <path d="M516 78 Q496 83 486 100"/>
+      <path d="M516 78 Q524 56 546 46"/>
+      <path d="M516 78 Q486 128 500 185"/>
+      <path d="M516 78 Q587 58 651 94"/>
+      <path d="M516 78 Q600 85 654 149"/>
+      <path d="M516 78 Q500 109 511 143"/>
+      <path d="M824 121 Q788 83 735 82"/>
+      <path d="M824 121 Q858 91 903 94"/>
+      <path d="M824 121 Q844 147 840 179"/>
+      <path d="M824 121 Q784 214 822 307"/>
+      <path d="M824 121 Q816 84 836 52"/>
+      <path d="M370 276 Q371 247 392 228"/>
+      <path d="M370 276 Q342 257 308 264"/>
+      <path d="M370 276 Q396 208 462 179"/>
+      <path d="M370 276 Q442 214 536 222"/>
+    </g>
+    <g fill="#087e85" stroke="#fff" stroke-width="2.8">
+      <circle cx="270" cy="100" r="9.7"/>
+      <circle cx="220" cy="161" r="9.7"/>
+      <circle cx="84" cy="46" r="9.7"/>
+      <circle cx="158" cy="76" r="7.5"/>
+      <circle cx="196" cy="70" r="7.5"/>
+      <circle cx="228" cy="88" r="7.5"/>
+      <circle cx="203" cy="107" r="7.5"/>
+      <circle cx="234" cy="125" r="7.5"/>
+      <circle cx="259" cy="131" r="7.5"/>
+      <circle cx="312" cy="76" r="9.7"/>
+      <circle cx="259" cy="179" r="7.5"/>
+      <circle cx="189" cy="143" r="7.5"/>
+      <circle cx="308" cy="228" r="9.7"/>
+      <circle cx="329" cy="313" r="9.7"/>
+      <circle cx="392" cy="228" r="7.5"/>
+      <circle cx="294" cy="191" r="9.7"/>
+      <circle cx="354" cy="234" r="7.5"/>
+      <circle cx="308" cy="264" r="7.5"/>
+      <circle cx="304" cy="331" r="7.5"/>
+      <circle cx="486" cy="100" r="7.5"/>
+      <circle cx="578" cy="64" r="9.7"/>
+      <circle cx="546" cy="46" r="7.5"/>
+      <circle cx="486" cy="64" r="7.5"/>
+      <circle cx="553" cy="94" r="7.5"/>
+      <circle cx="578" cy="113" r="7.5"/>
+      <circle cx="612" cy="76" r="7.5"/>
+      <circle cx="525" cy="119" r="7.5"/>
+      <circle cx="500" cy="185" r="9.7"/>
+      <circle cx="581" cy="276" r="9.7"/>
+      <circle cx="598" cy="222" r="9.7"/>
+      <circle cx="511" cy="143" r="7.5"/>
+      <circle cx="462" cy="179" r="7.5"/>
+      <circle cx="556" cy="173" r="7.5"/>
+      <circle cx="588" cy="143" r="7.5"/>
+      <circle cx="536" cy="222" r="7.5"/>
+      <circle cx="616" cy="191" r="7.5"/>
+      <circle cx="564" cy="246" r="7.5"/>
+      <circle cx="556" cy="307" r="7.5"/>
+      <circle cx="630" cy="276" r="7.5"/>
+      <circle cx="718" cy="149" r="9.7"/>
+      <circle cx="791" cy="179" r="9.7"/>
+      <circle cx="886" cy="113" r="9.7"/>
+      <circle cx="819" cy="240" r="9.7"/>
+      <circle cx="651" cy="94" r="7.5"/>
+      <circle cx="654" cy="149" r="7.5"/>
+      <circle cx="682" cy="113" r="7.5"/>
+      <circle cx="760" cy="137" r="7.5"/>
+      <circle cx="791" cy="119" r="7.5"/>
+      <circle cx="840" cy="179" r="7.5"/>
+      <circle cx="812" cy="155" r="7.5"/>
+      <circle cx="864" cy="88" r="7.5"/>
+      <circle cx="735" cy="82" r="7.5"/>
+      <circle cx="903" cy="94" r="7.5"/>
+      <circle cx="836" cy="52" r="7.5"/>
+      <circle cx="672" cy="58" r="7.5"/>
+      <circle cx="914" cy="307" r="9.7"/>
+      <circle cx="822" cy="307" r="7.5"/>
+      <circle cx="882" cy="313" r="7.5"/>
+      <circle cx="984" cy="331" r="7.5"/>
+      <circle cx="868" cy="264" r="7.5"/>
+      <circle cx="896" cy="240" r="7.5"/>
     </g>
     <g fill="#e55024" stroke="#fff" stroke-width="3.5">
       <rect x="152" y="100" width="24" height="24" rx="4" transform="rotate(45 164 112)"/>
