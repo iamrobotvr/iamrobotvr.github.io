@@ -1,6 +1,7 @@
 (function library(){
   'use strict';
   const host = document.getElementById('library');
+  if (!host || host.closest('[hidden]')) return;
   const {tasks:{tasks}, results, replays:{replays}} = window.IARData;
   const items = new Map(tasks.map(t => [t.id,t]));
   const scores = new Map(results.tasks.filter(t => t.id).map(t => [t.id,t]));
