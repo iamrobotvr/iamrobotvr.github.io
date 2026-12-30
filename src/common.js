@@ -111,20 +111,28 @@ if(rail){
  rail.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(rail);update();
 }
 if($('#height')&&window.controller){
- let rows=[],last=-1,duration=0;
- window.traceStart=(i,d)=>{
-  rows=window.controller[i];last=-1;duration=d;const heights=rows.map(r=>r[16]);
+ let rows=[],last=-1,duration=0,dual=false;
+ window.traceStart=(i,d,carry=false)=>{
+  dual=carry;
+  $('#distance').parentNode.firstChild.textContent=carry?'Tray tilt ':'Hand height ';
+  $('#pressure').parentNode.firstChild.textContent=carry?'Water tilt ':'Trigger ';
+  rows=Array.isArray(i)?i:window.controller[i];last=-1;duration=d;const heights=rows.map(r=>r[16]);
   const lo=Math.min(...heights),hi=Math.max(...heights);
   const line=fn=>rows.map((r,i)=>(i?'L':'M')+(r[0]/d*400).toFixed(2)+' '+fn(r).toFixed(2)).join('');
+  if(dual){
+    $('#height').setAttribute('d',line(r=>49-r[26]*3.35));
+    $('#trigger').setAttribute('d',line(r=>49-r[27]*3.35));
+    return;
+  }
   $('#height').setAttribute('d',line(r=>90-82*(r[16]-lo)/(hi-lo||1)));
   $('#trigger').setAttribute('d',line(r=>90-82*r[24]));
  };
- window.traceAt=t=>{
+ window.traceAt=(t,simulated)=>{
   const i=rows.findLastIndex(row=>row[0]<=t);
-  if(i<0||i===last)return;last=i;
-  const r=rows[i];window.drawQuestPlayer?.(r);
-  $('#distance').textContent=r[16].toFixed(3)+' m';
-  $('#pressure').textContent=Math.round(r[24]*100)+'%';
+  if(i<0||(!simulated&&i===last))return;last=i;
+  const r=simulated||rows[i];window.drawQuestPlayer?.(r);
+  $('#distance').textContent=dual?r[26].toFixed(1)+'°':r[16].toFixed(3)+' m';
+  $('#pressure').textContent=dual?r[27].toFixed(1)+'°':Math.round(r[24]*100)+'%';
   all('.scan').forEach(mark=>{for(const k of ['x1','x2'])mark.setAttribute(k,400*r[0]/duration)});
  };
 }

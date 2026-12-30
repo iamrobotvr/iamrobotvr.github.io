@@ -1,6 +1,6 @@
 /* Shared VR input and robot output on the recorded simulation clock */
 .human.exhibit .experiment {--tools:186px;--intro:clamp(126px,17svh,186px)}
-.human.exhibit.cloud-on .experiment{background:radial-gradient(ellipse 45% 58% at 67% 49%,#143b58 1%,#0d2234 56%,transparent 96%),radial-gradient(ellipse 33% 39% at 22% 51%,#172d3e,transparent 98%),var(--paper)}
+.human.exhibit.cloud-on .experiment{background:radial-gradient(ellipse 38% 56% at 46% 51%,#143b58 1%,#0d2234 56%,transparent 96%),radial-gradient(ellipse 28% 45% at 17% 51%,#172d3e,transparent 98%),var(--paper)}
 .human.exhibit .mast {display:grid;width:100%;max-width:none;grid-template-columns:max-content 1fr;grid-template-rows:auto auto;gap:10px 5vw;height:var(--intro);align-content:center;align-items:center;text-align:left}
 .human.exhibit .project-tag {grid-area:1/1;justify-content:flex-start}
 .human.exhibit .mast h1 {grid-area:2/1;line-height:1.1;font-size:clamp(43px,5.15vw,94px);margin:0 0 0 -.042em;letter-spacing:-.065em;word-spacing:0}
@@ -17,8 +17,10 @@
 .human .demonstration-link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .human .demonstration-link path,.human .hand-ring {stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 6;opacity:.8}
 .human .hand-ring {stroke-dasharray:none;opacity:.55}
-.human .squeezed .hand-ring {stroke-width:2;opacity:1}
-.human .travel{fill:var(--accent);filter:drop-shadow(0 0 5px var(--accent))}
+.human .squeezed .hand-ring {stroke-width:2;opacity:1;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 45%,transparent))}
+.human .demonstration-link .motion-sync{opacity:.54;stroke-dasharray:2 6;stroke-linecap:round}
+.human .squeezed .motion-sync{opacity:.93}
+.human .demonstration-link .hand-ring {stroke-dasharray:none}
 .human .visual-key span,.human .recorded-data span{font:540 clamp(15px,1.25vw,22px)/1.4 DM;display:inline-flex;align-items:center;gap:10px;letter-spacing:-.02em;white-space:nowrap}
 .human .visual-key span {position:absolute;left:23.3%;transform:translateX(-50%);bottom:1.7%;pointer-events:none}
 .human .visual-key span+span {left:69.6%}
@@ -142,7 +144,7 @@
 .human.exhibit .plate .viewzone .space.backup {background-image:url(../assets/figures/workspace-cloud.jpg);mask-image:none}
 .human .experiment:has(.backup) .plate .unavailable {bottom:1%;background:var(--paper);padding:6px 10px}
 .human .experiment:has(.backup) .tracking-note {font-size:0}
-.human .experiment:has(.backup) .tracking-note::after {content:"Still from a VR demonstration. Headset and controller poses are recorded.";font-size:12px}
+.human .experiment:has(.backup) .tracking-note::after {content:"Simulated kitchen task. Watch gameplay to see recorded VR footage.";font-size:12px}
 @media(max-width:380px){.human.exhibit .experiment #title{font-size:9.35vw}}
 @media(max-width:760px){.human.exhibit .experiment:has(.backup) .plate .viewzone .space.backup .unavailable{bottom:1%;padding:4px;font-size:11px}}
 
@@ -151,12 +153,12 @@
 .human #drawer-operator[data-appearance="cloud"] {background:radial-gradient(ellipse at 52% 47%,#143b58,#070f19)}
 .human #drawer-operator:is([data-appearance="solid"],[data-appearance="wire"]) {background:radial-gradient(ellipse at 52% 47%,#fbfaf6,#eae8de)}
 
-/* View into the recorded task, between the player and robot. */
-.human.exhibit .viewzone {--mid:45.9%; --pane:min(28.8%,91svh); --rise:6.8%}
-.human.exhibit .visual-key span:first-child {left:16.6%}
+/* View into the recorded task, alongside the two synchronized views. */
+.human.exhibit .viewzone {--mid:82.2%; --pane:33.4%; --rise:13%}
+.human.exhibit .visual-key span:first-child {left:15.5%}
 .human.exhibit .visual-key span.room-label {left:var(--mid)}
-.human.exhibit .visual-key span.robot-label {left:77.2%}
-.human .workspace-open {position:absolute;left:var(--mid);top:var(--rise);width:var(--pane);height:47.2%;transform:translateX(-50%);padding:0;border-radius:16px;isolation:isolate;display:block;overflow:hidden;color:white;background:#253b4e;box-shadow:0 0 0 1px #aad8ed99,0 0 0 5px #85c8ff12,0 15px 45px #030c1740;cursor:pointer;z-index:1}
+.human.exhibit .visual-key span.robot-label {left:46.1%}
+.human .workspace-open {position:absolute;left:var(--mid);top:var(--rise);width:var(--pane);height:60%;transform:translateX(-50%);padding:0;border-radius:16px;isolation:isolate;display:block;overflow:hidden;color:white;background:#253b4e;box-shadow:0 0 0 1px #aad8ed99,0 0 0 5px #85c8ff12,0 15px 45px #030c1740;cursor:pointer;z-index:1}
 .human .workspace-open[hidden]{display:none}
 .human .workspace-open::after {content:"";position:absolute;inset:0;background:linear-gradient(167deg,#030b16ad,transparent 36%,transparent 60%,#000b1aaa);pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff4;z-index:-1}
 .human .workspace-open:is(:hover,:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
@@ -192,18 +194,19 @@
 #training-room a {white-space:nowrap;color:#d8fc68}
 html:has(#training-room[open]){overflow:hidden}
 @media(min-width:761px) and (max-width:1000px){
- .human.exhibit .workspace-open{height:47%}
+ .human.exhibit .workspace-open{height:57%;top:16%}
  .human.exhibit .visual-key span {font-size:13px;gap:6px}
 }
 @media(max-width:760px){
- .human.exhibit .plate {--height:clamp(200px,55vw,415px);--extra:min(33vw,204px);grid-template-rows:calc(var(--height) + var(--extra)) auto}
- .human.exhibit .plate .viewzone {--mid:50%;--pane:min(57%,345px);--rise:6px}
- .human.exhibit .plate .viewzone .space,.human.exhibit .plate .viewzone .demonstration-link {top:auto;bottom:0;height:var(--height)}
- .human.exhibit .plate .viewzone .demonstration-link {inset:auto 0 0}
+ .human.exhibit .plate {--height:clamp(200px,55vw,415px);--extra:min(36vw,213px);grid-template-rows:calc(var(--height) + var(--extra) + 40px) auto}
+ .human.exhibit .plate .viewzone {--mid:50%;--pane:min(71%,384px);--rise:calc(var(--height) + 13px)}
+ .human.exhibit .plate .viewzone .space,.human.exhibit .plate .viewzone .demonstration-link {top:0;bottom:auto;height:var(--height)}
+ .human.exhibit .plate .viewzone .demonstration-link {inset:0 0 auto}
  .human.exhibit .workspace-open {height:var(--extra);border-radius:11px}
  .human.exhibit .visual-key span:first-child {left:21%}
  .human.exhibit .visual-key span.robot-label {left:72%}
- .human.exhibit .visual-key span.room-label {left:var(--mid);bottom:auto;top:calc(var(--extra) + 13px)}
+ .human.exhibit .visual-key span.room-label {left:var(--mid);top:auto;bottom:0}
+ .human.exhibit .visual-key span:first-child,.human.exhibit .visual-key span.robot-label {bottom:auto;top:calc(var(--height) - 16px)}
  .human .room-cta {font-size:12px;padding:.48em .7em;gap:.45em}
  #training-room .room-panel, #training-room .room-header {padding:16px}
  #training-room .practice-row {display:grid;gap:12px}
@@ -214,8 +217,6 @@ html:has(#training-room[open]){overflow:hidden}
  #training-room .practice-cue{min-height:2.7em}
 }
 
-.human .field-of-view {stroke:#7cc8ff38;stroke-width:1}
-.human:not(.cloud-on) .field-of-view {opacity:.6;stroke:#134c6840}
 .human.exhibit .room-preview canvas {pointer-events:none}
 @media(min-width:761px) and (max-width:1120px){
  .human.exhibit .mast .hypothesis {max-width:100%;width:100%;justify-self:start;text-wrap:balance}
@@ -224,7 +225,7 @@ html:has(#training-room[open]){overflow:hidden}
  .human.exhibit .workspace-open {max-width:95svh}
  .human.exhibit .plate .viewzone{container:vrViewport / size}
  @container vrViewport (aspect-ratio > 3.1) {
-    .human.exhibit .workspace-open{height:51%;top:6%;width:92cqh}
+    .human.exhibit .workspace-open{height:65%;top:12%;width:min(33%,111cqh)}
  }
 }
 
@@ -237,4 +238,26 @@ html:has(#training-room[open]){overflow:hidden}
 #training-room .practice-grip:focus-visible{outline:2px solid white;outline-offset:3px}
 @media (max-width:760px){
  .human.exhibit .plate .viewzone:has(.backup) .space.backup {top:0;height:100%;background-image:url(../assets/figures/workspace-mobile.jpg)}
+}
+
+/* Fourteen scenes share a single task rail. */
+@media (min-width:761px) {
+ .human.exhibit .plate .runs {--rail:clamp(44px,min(5vw,6.25svh),83px);gap:clamp(3px,.52svh,7px);height:min(96%,57vw);display:grid;grid-template-rows:repeat(14,minmax(0,1fr));align-content:center;width:var(--rail)}
+ .human.exhibit .plate .runs button {width:100%;height:100%;min-height:0;overflow:visible}
+ .human.exhibit .plate .runs button img {height:100%;width:100%;object-fit:cover}
+}
+.human .recorded-data:not([href]) {cursor:default}
+.human.exhibit .micro .replay-tag {white-space:nowrap}
+.human.exhibit .chooser .choice-row small {font-size:12px}
+.human.exhibit .chooser .choice-row:nth-of-type(-n+6) small {color:var(--accent)}
+
+.human .demonstration-link:not(.dual-grip) .second-grip,
+#training-room:not(.dual-grip) .second-grip {display:none}
+.human.cloud-on .demonstration-link .second-grip {--accent:#72e4ff}
+.human:not(.cloud-on) .demonstration-link .second-grip {--accent:#076588}
+#training-room.dual-grip .grip-marker.second-grip {border-color:#6bedff}
+
+.human .viewzone:has(.renderer[data-clip="tray"]) .room-cta {top:12px;bottom:auto;right:12px}
+@media(max-width:760px){
+ .human .viewzone:has(.renderer[data-clip="tray"]) .room-cta {top:7px;right:7px}
 }

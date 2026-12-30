@@ -1,3 +1,4 @@
+import {simulations,simulation} from './factory.js';
 import {createWorkspace} from './workspace.js';
 import {makePlayer,sample} from './avatar.js';
 import {dotShader,depthSurface,wire,dotScale} from './surface.js';
@@ -5,42 +6,29 @@ import {dotShader,depthSurface,wire,dotScale} from './surface.js';
 const appearanceEvent = 'iar:appearance';
 let appearance = new URLSearchParams(location.search).get('view')==='solid'?'solid':'cloud';
 
-function connect(w,h,avatar,tip,t){
- const svg = $('.demonstration-link'), path=svg.querySelector('path');
- const a=(avatar.point.x+1)*w*.5, b=(1-avatar.point.y)*h*.5;
- const c=(tip.x+1)*w*.5,d=(1-tip.y)*h*.5;
- const r=Math.max(7,Math.min(w*.026,h*.076));
- const portal=$('.workspace-open');
- const box=portal.getBoundingClientRect(),rect=svg.getBoundingClientRect();
- const mx=box.left-rect.left+box.width*.5,my=box.bottom-rect.top;
- const eyeX=(avatar.eye.x+1)*w/2,eyeY=(1-avatar.eye.y)*h/2;
- const mobile=innerWidth<=760;
- const beam=svg.querySelector('.field-of-view');
- const ceiling=box.top-rect.top;
- const left=mx-box.width*.5;
- const from=eyeX+','+eyeY+' ';
- const back=mobile?(left+box.width*.28)+','+(my-3):left+','+(my-17);
- beam.setAttribute('points',from+(left+6)+','+(ceiling+12)+' '+back);
- beam.style.visibility=portal.hidden?'hidden':'visible';
- const x1=portal.hidden?a+(c-a)*.36:mx-box.width*.23;
- const x2=portal.hidden?c-(c-a)*.36:mx+box.width*.23;
- const peak=portal.hidden?(b+d)*.5-h*.3:my+(mobile?h*.12:h*.079);
- const y1=mobile?peak:(4*peak-b)/3;
- const y2=mobile?peak:(4*peak-d)/3;
- const line='M '+a+' '+b+' C '+x1+' '+y1+' '+x2+' '+y2+' '+c+' '+d;
+// Both targets are projected from the same time on the current timeline.
+function connect(w,h,avatar,tip,other){
+ const svg=$('.demonstration-link');
+ const grip=clamp(avatar.trigger,0,1);
+ const r=Math.max(8,Math.min(w*(innerWidth<=760?.039:.025),h*.074))*(1.04-.13*grip)*(other?.79:1);
  svg.setAttribute('viewBox','0 0 '+w+' '+h);
- path.setAttribute('d',line);
- svg.classList.toggle('squeezed',avatar.trigger>.15);
- const circle=svg.querySelector('circle');
- circle.setAttribute('cx',a);
- circle.setAttribute('cy',b);
- circle.setAttribute('r',r);
- // Move along the link on the replay clock so pause and scrubbing also freeze the cue.
- const phase=(t*.88)%1, k=1-phase;
- const x=k*k*k*a+3*k*k*phase*x1+3*k*phase*phase*x2+phase**3*c;
- const y=k*k*k*b+3*k*k*phase*y1+3*k*phase*phase*y2+phase**3*d;
- const dot=svg.querySelector('.travel');
- dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',r*.13);
+ svg.classList.toggle('squeezed',grip>.6);
+ svg.classList.toggle('dual-grip',!!other);
+ function linkHand(target,hand,end){
+   const a=(hand.x+1)*w*.5,b=(1-hand.y)*h*.5;
+   const c=(end.x+1)*w*.5,d=(1-end.y)*h*.5;
+   const mark=(el,x,y)=>{
+     el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('r',r);
+   };
+   mark(target.querySelector('.hand-ring'),a,b);
+   mark(target.querySelector('.tip-ring'),c,d);
+   const link=target.querySelector('.motion-sync');
+   const dx=c-a,dy=d-b,len=Math.hypot(dx,dy);
+   const u=r/Math.max(1,len);
+   link.setAttribute('d',len>2*r?'M '+(a+dx*u)+' '+(b+dy*u)+' L '+(c-dx*u)+' '+(d-dy*u):'');
+ }
+ linkHand(svg,avatar.point,tip);
+ if(other)linkHand(svg.querySelector('.second-grip'),avatar.other,other);
 }
 function drawerFigure(){
  const mount=$('#drawer-operator');
@@ -118,20 +106,22 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
 const $=s=>document.querySelector(s), V=(...args)=>new T.Vector3(...args), clamp=T.MathUtils.clamp;
-const clipIds=['bowl','book','stack','drawer','mug','groceries','cheese','wine'];
-const labels=['Move the bowl','Put away a book','Stack the bowls','Fill the drawer','Load the mug','Pack groceries','Pick up cheese','Store the wine'];
+const clipIds=[...simulations.map(s=>s.id),'bowl','book','stack','drawer','mug','groceries','cheese','wine'];
+const labels=[...simulations.map(s=>s.label),'Move the bowl','Put away a book','Stack the bowls','Fill the drawer','Load the mug','Pack groceries','Pick up cheese','Store the wine'];
 const indexOrder=[6,3,4,0,1,2,5,7];
-const slugs=indexOrder.map(i=>window.IARData.replays.replays[i].file.replace('.viser',''));
+const slugs=[...simulations.map(s=>'sim-'+s.id),...indexOrder.map(i=>window.IARData.replays.replays[i].file.replace('.viser',''))];
 const root=document.body.dataset.root;
-const views=[
- [3.5866,.255,-.006,.306,-.05,1.665,2.175],
- [Math.PI-.75,.48,-.05,.34,0,1.71,2.18],
- [Math.PI+.445,.34,-.05,.322,0,1.71,2.16],
- [2.57,.35,.025,.305,.06,1.75,2.14],
- [.63,.33,.038,.312,-.11,1.79,2.17],
- [.53,.36,.007,.302,-.025,1.71,2.14],
- [.53,.365,.019,.302,-.015,1.72,2.14],
- [2.72,.29,-.007,.348,.058,1.69,2.09]
+// The replay's world axes map the player's (x,y,z) to (−z,y,x).
+// A common side view makes forward hand motion read left to right in every task.
+const views=[...simulations.map(s=>s.view),
+ [.49,.16, .03,.29,0,1.93,2.05],
+ [.49,.16, .03,.31,0,1.96,2.03],
+ [.57,.19, .04,.3,0,1.94,2.10],
+ [.49,.18, .025,.305,.04,1.94,2.13],
+ [.49,.19, .03,.31,-.08,1.97,2.16],
+ [.49,.19, .035,.30,-.03,1.93,2.09],
+ [.49,.18, .04,.30,-.03,1.95,2.09],
+ [.49,.16, .013,.316,.06,1.94,2.05]
 ];
  const clips=new Map();
 async function decode(id){
@@ -167,8 +157,8 @@ function surfacePoints(mesh,small){
   geo.setAttribute('position',new T.BufferAttribute(pos,3));
   geo.setAttribute('normal',new T.BufferAttribute(norm,3));
   geo.setAttribute('weight',new T.BufferAttribute(seedArr,1));
-  const hot=/bowl|book|mug|soup|cheese|prop_wine$|14$|16$/i.test(mesh.name);
-  const mat=dotShader(hot);
+  const hot=mesh.userData.hot||/bowl|book|mug|soup|cheese|prop_wine$|robot_(14|16)$/i.test(mesh.name);
+  const mat=dotShader(hot,mesh.userData.dim?.28:mesh.userData.hot?1.6:1);
   const pts=new T.Points(geo,mat);pts.renderOrder=2;
   return pts;
 }
@@ -221,10 +211,10 @@ async function replay(reduced){
  const obsidian=standard(0x242729,.33,.36),sand=standard(0xa99477,.55,.04),satin=standard(0x7e8992,.44,.35),glass=standard(0xa0c6cf,.24,.02);
  glass.transparent=true;glass.opacity=.18;glass.depthWrite=false;
  const casework=standard(0x424548,.42,.16),ochre=standard(0xffb92e,.31,.1);
- const core=depthSurface(),edgeStyle=wire();
+ const core=depthSurface(),cargo=new T.MeshBasicMaterial({color:0x2c421e,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:5}),faint=depthSurface(.46),edgeStyle=wire();
  let defYaw=dark?.53:Math.PI+.445,defPitch=dark?.24:.255;
  let yaw=defYaw,pitch=defPitch,targetYaw=yaw,targetPitch=pitch;
- let current,active=0,pending=0,playing=!reduced,variant=false,t=0,rate=.5,dirty=true,enabled=true,drag;
+ let current,active=0,pending=0,playing=!reduced,variant=false,t=0,rate=1,dirty=true,enabled=true,drag;
  let width,height;
  const workspace=createWorkspace(root,()=>{dirty=true});
  function setup(clip){
@@ -250,9 +240,8 @@ async function replay(reduced){
        contacts.push({m,contact,base,center:bounds.getCenter(V())});
      }
    }
-   const [x,y,z]=model.userData.base;
    const foot=new T.Group();
-   {
+   for(const [x,y,z] of model.userData.bases||[model.userData.base]){
      const h=Math.max(.013,y+.009);
      const disc=new T.Mesh(new T.CylinderGeometry(.122,.13,h,96),rubber);
      disc.position.set(x-.038,h/2-.004,z);disc.castShadow=true;disc.receiveShadow=true;foot.add(disc);
@@ -262,12 +251,15 @@ async function replay(reduced){
    const track=model.userData.path.map(a=>V(...a));
    const motion=new T.Group();
    {
-     const path=new T.CatmullRomCurve3(track);
-     const trackGeo=new T.TubeGeometry(path,200,.0019,5,false);
-     motion.add(new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0xcafa43,transparent:true,opacity:.72})));
+     if(!clip.factory){
+       const path=new T.CatmullRomCurve3(track);
+       const trackGeo=new T.TubeGeometry(path,200,.0019,5,false);
+       motion.add(new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0xcafa43,transparent:true,opacity:.72})));
+     }
      const dot=new T.Sprite(new T.SpriteMaterial({map:soft,color:0xd2fa4b,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));
      dot.scale.setScalar(.078);motion.add(dot);clip.dot=dot;
    }
+   if(clip.factory)meshes.push(...clip.factory.pieces);
    return Object.assign(clip,{points,contacts,meshes,foot,track,motion});
  }
  const modelLabel=$('.style-toggle span');
@@ -276,10 +268,17 @@ async function replay(reduced){
    if(dark&&!current.points.length)for(const m of current.meshes){
       if(m.name==='prop_rackShelf')continue;
       const pt=surfacePoints(m,small);m.add(pt);current.points.push(pt);
+      if(m.name.startsWith('line_')){
+        const edge=new T.LineSegments(new T.EdgesGeometry(m.geometry,35),
+          new T.LineBasicMaterial({color:m.userData.hot?0xd7ff57:0x63bdff,transparent:true,opacity:m.userData.hot?.94:.4,depthWrite:false}));
+        edge.renderOrder=3;
+        m.add(edge);m.userData.cloudEdges=edge;
+      }
    }
    for(const m of current.meshes){
+     if(m.userData.cloudEdges)m.userData.cloudEdges.visible=dark;
      m.visible=!(dark&&m.name==='prop_rackShelf');
-     m.material=dark?core:variant?edgeStyle:m.userData.finish;
+     m.material=dark?(m.userData.hot?cargo:m.userData.dim?faint:core):variant?edgeStyle:m.userData.finish;
      m.castShadow=!dark&&m.userData.finish!==glass;m.receiveShadow=!dark;
    }
    for(const p of current.points)p.visible=dark;
@@ -306,14 +305,14 @@ async function replay(reduced){
    width=host.clientWidth;height=host.clientHeight;
    R.setPixelRatio(Math.min(devicePixelRatio,small?1.6:1.85));R.setSize(width,height,false);
    cam.aspect=width/height;
-   cam.setViewOffset(width,height,-width*(innerWidth<=760?.196:.274),-height*.008,width,height);
+   cam.setViewOffset(width,height,width*(innerWidth<=760?-.203:.039),-height*.008,width,height);
    cam.updateProjectionMatrix();dirty=true;
  }
  new ResizeObserver(resize).observe(host);resize();
  function place(){
    const frame=views[active];
    const focus=V(...frame.slice(2,5));
-   let distance=innerWidth<=760?Math.max(frame[5]*1.01,frame[6]/(cam.aspect*.54)):Math.max(frame[5]*1.12,frame[6]/(cam.aspect*.443));
+   let distance=innerWidth<=760?Math.max(frame[5]*.98,frame[6]/(cam.aspect*.53)):Math.max(frame[5],frame[6]/(cam.aspect*.423));
  // Back off slightly while orbiting so the nearer edge of the work surface remains visible.
    distance+=.23*Math.abs(Math.sin((yaw-defYaw)*.5))+.19*Math.max(0,Math.sin(pitch-defPitch));
    cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(distance).add(focus);
@@ -323,10 +322,23 @@ async function replay(reduced){
  async function pick(i){
    const id=clipIds[i];pending=i;
    $('.scene-load').textContent='Loading 3D…';
-   if(!clips.has(id))clips.set(id,decode(id).then(setup));
+   const sim=i<simulations.length;
+   if(!clips.has(id)){
+     const source=sim?decode('bowl').then(base=>simulation(base,i)):decode(id);
+     clips.set(id,source.then(setup));
+   }
    const data=await clips.get(id);
    if(i!==pending)return;
    current=data;active=i;
+   const rows=data.rows??window.controller[indexOrder[i-simulations.length]];
+   current.rows=rows;
+   $('.robot-label').innerHTML='<i>02</i>'+(id==='tray'?'Robot arms':'Robot arm');
+   $('.tracking-note').textContent=id==='tray'?'Simulated carry. Both angles are measured from level. Water tilt follows the nearer glass.':sim?'Simulated motion. Both rings light up on grip. Drag to rotate the robot.':'Recorded headset and controller motion. Body pose is estimated. Drag to rotate the robot.';
+   $('.replay-tag').textContent=sim?'SIMULATION':'VR REPLAY';
+   $('.recorded-data span').innerHTML='<i>04</i>'+(sim?'Simulated signals':'Training data ↗');
+   if(sim)$('.recorded-data').removeAttribute('href');else $('.recorded-data').href='#datasets';
+   $('.active-task').textContent=sim?'Task library ↗':'Task details ↗';
+   $('#practice-disclosure').textContent=(id==='orange'||id==='handoff'||id==='tray')?'Simulated kitchen task. No training data is collected here.':id==='hockey'?'Simulated air hockey. No training data is collected here.':sim?'Practice with a simulated production line. No training data is collected here.':'Practice the grip timing of a recorded VR demonstration. No training data is collected here.';
    $('.scene-load').textContent='';
    [defYaw,defPitch]=views[i];
    reset();
@@ -334,15 +346,20 @@ async function replay(reduced){
    for(const e of document.querySelectorAll('[data-choose]'))e.setAttribute('aria-pressed',String(+e.dataset.choose===i));
    const strip=document.querySelector('.runs'),thumb=strip?.querySelector('[data-choose="'+i+'"]');
    if(thumb&&strip.scrollWidth>strip.clientWidth+1)strip.scrollTo({left:thumb.offsetLeft-(strip.clientWidth-thumb.offsetWidth)/2,behavior:reduced?'instant':'smooth'});
-   for(const a of document.querySelectorAll('.active-task'))a.href=root+'tasks/index.html#task='+slugs[i];
-   window.traceStart?.(indexOrder[i],current.duration);
+   for(const a of document.querySelectorAll('.active-task')){
+     a.href=root+'tasks/index.html'+(sim?'':'#task='+slugs[i]);
+     if(a.closest('.chooser'))a.textContent=sim?'View task library →':'View task details →';
+   }
+   window.traceStart?.(rows,current.duration,id==='tray');
    const traceLink=document.querySelector('.aside-b .figlabel');
-   if(traceLink)traceLink.href=root+'lab/index.html#replay='+slugs[i];
- film.clear();film.add(data.scene,data.foot,data.motion,...data.contacts.map(c=>c.contact));
-   $('.task-title span').textContent=labels[i];$('.task-title').setAttribute('aria-label',labels[i]+'. Choose a 3D replay');$('.task-index').textContent=`0${i+1}`;
-   $('.total').textContent=data.duration.toFixed(2);t=data.duration*(i===0?.61:.40);
+   if(traceLink)traceLink.href=root+'lab/index.html'+(sim?'':'#replay='+slugs[i]);
+   film.clear();film.add(data.scene,data.foot,data.motion,...data.contacts.map(c=>c.contact));
+   if(data.factory)film.add(data.factory.simple);
+   $('.task-title span').textContent=labels[i];$('.task-title').setAttribute('aria-label',labels[i]+'. Choose a scene');$('.task-index').textContent=String(i+1).padStart(2,'0');
+   $('.total').textContent=data.duration.toFixed(2);const pose={tray:.414,orange:.247,handoff:.224,hockey:.285,pack:.24,'stack-crates':.48,bowl:.61};
+   t=data.duration*(pose[id]??.40);
    renderMode();host.dataset.clip=id;dirty=true;
-   workspace.select(current,id,window.controller[indexOrder[i]],labels[i]);
+   workspace.select(current,id,rows,labels[i]);
  }
  host.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;
@@ -374,8 +391,8 @@ async function replay(reduced){
    clips.delete(clipIds[i]);console.warn(err);
    $('.scene-load').textContent='Replay unavailable. Try another task.';
  });
- $('.prev').onclick=()=>load((pending+7)%8);
- $('.next').onclick=()=>load((pending+1)%8);
+ $('.prev').onclick=()=>load((pending+clipIds.length-1)%clipIds.length);
+ $('.next').onclick=()=>load((pending+1)%clipIds.length);
  document.querySelectorAll('[data-choose]').forEach(btn=>btn.onclick=()=>{
    if(chooser.open)chooser.close();
    load(+btn.dataset.choose);
@@ -412,21 +429,22 @@ async function replay(reduced){
      contact.material.opacity=base?.59:clamp(.55-pt.y*2.65,.03,.51);
    }
    if(current.dot){
-     const i=t*current.scene.userData.hz,k=Math.floor(i),path=current.track;
-     current.dot.position.copy(path[k]).lerp(path[Math.min(k+1,path.length-1)],i-k);
+     const path=current.track,i=Math.min(t*current.scene.userData.hz,path.length-1),k=Math.floor(i);
+     if(current.factory)current.dot.position.copy(current.factory.tip);
+     else current.dot.position.copy(path[k]).lerp(path[Math.min(k+1,path.length-1)],i-k);
    }
    place();R.render(scene,cam);
    R.autoClear=false;
    R.clearDepth();
-   const avatar=player.draw(R,window.controller[indexOrder[active]],t,width/height,innerWidth<=760?.19:.143,1.36,innerWidth<=760?1:.955);
+   const avatar=player.draw(R,current.rows,t,width/height,innerWidth<=760?.186:.123,1.36,innerWidth<=760?1:.965);
    R.autoClear=true;
-   connect(width,height,avatar,current.dot.position.clone().project(cam),t);
+   connect(width,height,avatar,current.dot.position.clone().project(cam),current.factory?.other?.clone().project(cam));
    const hz=current.scene.userData.hz;
    const count=current.track.length;
    frameReadout.textContent=String(Math.min(count,1+Math.floor(t*hz))).padStart(2,'0')+' / '+count;
    dirty=false;
    workspace.paint();
-   window.traceAt?.(t);
+   window.traceAt?.(t,current.factory?avatar.sample:null);
    now.textContent=t.toFixed(2);scrub.value=Math.round(t/current.duration*1000);
    scrub.style.setProperty('--progress',(t/current.duration*100)+'%');
    scrub.setAttribute('aria-valuetext',now.textContent+' seconds');

@@ -82,6 +82,7 @@ function buildSpace(){
  box(back,0,.094,1.46,3.2,.065,.71,pearl);
  box(back,0,.226,1.68,3.2,.035,.22,white);
  const group=new T.Group();scene.add(group);
+ let factory,watch;
  let copies=[],setting,oldW,oldH;
  function target(part){
    if(/bowl|book|mug|soup|prop_wine$/i.test(part))return tomato;
@@ -105,7 +106,12 @@ function buildSpace(){
  function set(clip,id,decor){
    for(const o of group.children)if(!o.userData.shared)o.geometry.dispose();
    group.clear();
-   copies=clip.meshes.map(src=>{
+   if(factory)scene.remove(factory);
+   factory=clip.factory?.full;watch=clip.factory?.watch;
+   back.visible=!factory;
+   scene.background.set(factory?0x132334:0xacc8d4);
+   if(factory)scene.add(factory);
+   copies=clip.meshes.filter(src=>!src.name.startsWith('line_')).map(src=>{
      const twin=new T.Mesh(src.geometry,target(src.name));twin.userData.shared=true;
      twin.matrixAutoUpdate=false;twin.castShadow=twin.receiveShadow=true;
      group.add(twin);return {src,twin};
@@ -116,7 +122,10 @@ function buildSpace(){
      group.add(m);
    }
    if(id==='cheese')box(group,.12,-.035,0,1.35,.06,1.25,oakTop);
-   setting=({
+   setting=id==='tray'?[.81,.352,.211,.0,.115,0,36.8]:
+    id==='orange'?[.736,.504,.538,.088,.076,.024,44]:
+    id==='handoff'?[.794,.433,.382,.164,.166,.026,42]:
+    id==='hockey'?[.90,.70,.35,.236,.066,-.067,44]:factory?[.755,.533,.575,.17,.104,.016,42]:({
      bowl:       [.833,.477,-.51, .237,.115,-.045, 44],
      book:       [.69,.48,-.51, .23,.134,.073, 43],
      stack:      [.82,.55,-.40, .21,.095,-.03, 44],
@@ -136,8 +145,13 @@ function buildSpace(){
    }
    camera.aspect=w/h;
    const [x,y,z,a,b,c,fov]=setting;
-   camera.fov=fov*Math.max(1,1.34/camera.aspect);
-   camera.position.set(x,y,z);camera.lookAt(a,b,c);camera.updateProjectionMatrix();
+   camera.fov=fov*Math.max(1,(watch?1.42:1.34)/camera.aspect);
+   camera.position.set(x,y,z);
+   if(watch){
+     camera.position.addScaledVector(watch,.54);
+     camera.lookAt(.85*watch.x,b+.75*watch.y,.70*watch.z);
+   }else camera.lookAt(a,b,c);
+   camera.updateProjectionMatrix();
    for(const {src,twin} of copies){
       twin.matrix.copy(src.matrixWorld);twin.matrixWorldNeedsUpdate=true;
    }
@@ -149,7 +163,7 @@ function buildSpace(){
 export function createWorkspace(root,invalidate){
  const open=$('.workspace-open'),preview=$('.room-preview'),dialog=$('#training-room');
  const grip=$('.practice-grip'),cue=$('.practice-cue'),bar=$('.room-ruler div');
- const marker=$('.grip-marker');
+ const marker=$('.grip-marker'),otherMarker=$('.grip-marker.second-grip');
  let space,clip,edges,phase,idx,time,pressed,word,redraw,serial=0;
  const instructions={
    reach:['Watch the gripper approach the object.','Get ready'],
@@ -161,7 +175,32 @@ export function createWorkspace(root,invalidate){
  };
  function guide(next){
    phase=dialog.dataset.phase=next;
-   cue.textContent=instructions[next][0];grip.textContent=instructions[next][1];
+   const tips=clip.factory?.dual?{
+     reach:'Line up both grippers with the tray handles.',
+     grip:'Press and hold to grip both handles.',
+     carry:'Keep holding as both arms carry the glasses.',
+     release:'The tray is on the table. Release both handles.',
+     done:'Both glasses delivered. Try again to practice the timing.'
+   }:word==='Catch the orange'?{
+     reach:'Follow the orange as it rolls toward the edge.',
+     grip:'Hold to catch the orange before it falls.',
+     carry:'Keep holding until you reach the fruit basket.',
+     release:'Release the orange over the basket.',
+     done:'Orange caught. Try again to practice the timing.'
+   }:word==='Take the bottle'?{
+     reach:'Watch the hand bring the bottle within reach.',
+     grip:'Hold to grip the neck of the bottle.',
+     carry:'Keep holding as the other hand lets go.',
+     release:'Release the bottle onto the coaster.',
+     done:'Handoff complete. Try again to practice the timing.'
+   }:word==='Air hockey'?{
+     reach:'Watch the arm line up with the striker.',
+     grip:'Press and hold to grip the striker.',
+     carry:'Keep holding through the bank shot.',
+     release:'Release the striker now.',
+     done:'Shot complete. Play again to practice the timing.'
+   }:null;
+   cue.textContent=tips?.[next]||instructions[next][0];grip.textContent=instructions[next][1];
    grip.setAttribute('aria-pressed',String(phase==='carry'||phase==='release'));
    redraw=true;
  }
@@ -198,15 +237,19 @@ export function createWorkspace(root,invalidate){
    clip.mixer.setTime(Math.min(time,clip.duration-.00001));
    clip.scene.updateMatrixWorld(true);space.render();
    const frame=Math.min(time*clip.scene.userData.hz,clip.track.length-1),k=Math.floor(frame);
-   const pt=space.project(clip.track[k].clone().lerp(clip.track[Math.min(k+1,clip.track.length-1)],frame-k));
+   const pt=space.project(clip.factory?clip.factory.tip.clone():clip.track[k].clone().lerp(clip.track[Math.min(k+1,clip.track.length-1)],frame-k));
    marker.style.left=(pt.x+1)*50+'%';marker.style.top=(1-pt.y)*50+'%';
+   if(clip.factory?.dual){
+     const pt2=space.project(clip.factory.other.clone());
+     otherMarker.style.left=(pt2.x+1)*50+'%';otherMarker.style.top=(1-pt2.y)*50+'%';
+   }
    bar.style.transform='scaleX('+time/clip.duration+')';
    redraw=false;
  }
  open.onclick=()=>{
    if(!space||!clip)return;
    $('.practice-scene').append(space.canvas);$('#practice-title').textContent=word;
-   start();dialog.showModal();grip.focus({preventScroll:true});tick(0);
+   dialog.classList.toggle('dual-grip',!!clip.factory?.dual);start();dialog.showModal();grip.focus({preventScroll:true});tick(0);
  };
  $('.practice-close').onclick=()=>dialog.close();
  $('.practice-reset').onclick=start;
@@ -239,7 +282,7 @@ export function createWorkspace(root,invalidate){
    open.hidden=true;
    clip=null;
    try{
-     const data=await loadGeometry(root,id);
+     const data=next.factory?[]:await loadGeometry(root,id);
      if(ticket!==serial)return;
      if(!space){space=buildSpace();preview.append(space.canvas)}
      space.set(next,id,data);

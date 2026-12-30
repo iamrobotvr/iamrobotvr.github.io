@@ -215,7 +215,7 @@ export function makePlayer(environment){
  let mode="cloud";
  const cam=new T.OrthographicCamera(-1,1,1,-1,.01,10);
  function draw(renderer,rows,time,aspect,centerX=.19,centerY=1.36,zoom=1,single=false){
-   const h=Math.max(.893,(single?.82:1.83)/aspect)/zoom;
+   const h=Math.max(.893,(single?.82:innerWidth<=760?1.83:2.21)/aspect)/zoom;
    const w=h*aspect;
    cam.left=-w*centerX;cam.right=w*(1-centerX);
    cam.top=h/2;cam.bottom=-h/2;cam.updateProjectionMatrix();
@@ -226,13 +226,14 @@ export function makePlayer(environment){
    const f=V(0,0,-1).applyQuaternion(head.quaternion);f.y=0;f.normalize();
    torso.position.copy(head.position).add(V(0,-.041,.069).applyQuaternion(head.quaternion));
    torso.rotation.y=Math.atan2(-f.x,-f.z)*.58;
-   let marker;
+   let marker,other;
    for(const side of [-1,1]){
      marker=arms[(side+1)/2](s,torso.localToWorld(V(side*.167,-.229,.007)));
+     if(side===-1&&s.length>26)other=marker.clone().project(cam);
    }
    surface(renderer,mode);
    renderer.render(world,cam);
-   return {eye:head.localToWorld(V(0,.006,-.137)).project(cam),point:marker.clone().project(cam),trigger:s[24]}
+   return {point:marker.clone().project(cam),trigger:s[24],sample:s,other}
  }
  return {draw,setAppearance(next){mode=next}}
 }
